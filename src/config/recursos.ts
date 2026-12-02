@@ -1,4 +1,4 @@
-import { Cross, HeartHandshake, Flame, Calendar, Users, History, ScrollText, FlameKindling, type LucideIcon } from "lucide-react";
+import { Cross, HeartHandshake, Flame, Calendar, Users, History, ScrollText, FlameKindling, Signpost, type LucideIcon } from "lucide-react";
 
 export interface ItemRecurso {
   href: string;
@@ -38,6 +38,12 @@ export const RECURSOS: ItemRecurso[] = [
     icone: Flame,
     titulo: "Catequese",
     descricao: "Artigos sobre os sacramentos e a doutrina da Igreja.",
+  },
+  {
+    href: "/guia",
+    icone: Signpost,
+    titulo: "Guia Prático",
+    descricao: "Requisitos, documentos e passo a passo para os sacramentos e as situações práticas da vida de fé.",
   },
   {
     href: "/calendario",

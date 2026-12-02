@@ -1,10 +1,13 @@
 import { RECURSOS } from "@/config/recursos";
 import { CATEQUESE } from "@/config/catequese";
+import { ARTIGOS_GUIA } from "@/config/guia";
 
 export interface PaginaBusca {
   titulo: string;
   descricao: string;
   href: string;
+  /** Termos extras que encontram a página sem aparecer no título nem na descrição. */
+  palavrasChave?: string[];
 }
 
 const PAGINAS_PRINCIPAIS: PaginaBusca[] = [
@@ -34,8 +37,17 @@ const PAGINAS_CATEQUESE: PaginaBusca[] = CATEQUESE.flatMap((secao) =>
   }))
 );
 
+/** Artigos do Guia Prático, com as palavras-chave do manifesto ("documentos casamento", "extrema-unção"...). */
+const PAGINAS_GUIA: PaginaBusca[] = ARTIGOS_GUIA.map((artigo) => ({
+  titulo: artigo.titulo,
+  descricao: `Guia Prático — ${artigo.resumo}`,
+  href: `/guia/${artigo.slug}`,
+  palavrasChave: artigo.palavrasChave,
+}));
+
 export const PAGINAS_BUSCA: PaginaBusca[] = [
   ...PAGINAS_PRINCIPAIS,
   ...PAGINAS_RECURSOS,
   ...PAGINAS_CATEQUESE,
+  ...PAGINAS_GUIA,
 ];

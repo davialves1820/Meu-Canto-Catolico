@@ -4,6 +4,7 @@ import { getDadosBiblia } from "@/lib/server/services/biblia";
 import { getIndiceCatecismo } from "@/lib/server/services/catecismo";
 import { CONFIG_CAT } from "@/types/oracao";
 import { CATEQUESE } from "@/config/catequese";
+import { ARTIGOS_GUIA } from "@/config/guia";
 import santosData from "@/data/santos.json";
 import oracoesData from "@/data/oracoes.json";
 import type { Oracao } from "@/types/oracao";
@@ -27,6 +28,7 @@ const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[numb
   { path: "/noticias", changeFrequency: "hourly", priority: 0.8 },
   { path: "/recursos", changeFrequency: "monthly", priority: 0.7 },
   { path: "/catequese", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/guia", changeFrequency: "monthly", priority: 0.7 },
   { path: "/confissao", changeFrequency: "monthly", priority: 0.6 },
   { path: "/rosario", changeFrequency: "monthly", priority: 0.6 },
   { path: "/novenas", changeFrequency: "weekly", priority: 0.8 },
@@ -82,6 +84,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
+  const entradasGuia: MetadataRoute.Sitemap = ARTIGOS_GUIA.map((artigo) => ({
+    url: url(`/guia/${artigo.slug}`),
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   const { antigoTestamento, novoTestamento } = await getDadosBiblia();
   const entradasBiblia: MetadataRoute.Sitemap = [...antigoTestamento, ...novoTestamento].flatMap((livro) =>
     livro.capitulos.map((cap) => ({
@@ -109,6 +118,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...entradasOracoes,
     ...entradasPaginasOracoes,
     ...entradasCatequese,
+    ...entradasGuia,
     ...entradasBiblia,
     ...entradasCatecismo,
   ];

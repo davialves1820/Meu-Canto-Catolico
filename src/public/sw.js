@@ -1,7 +1,7 @@
 // sw.js — Service Worker do Meu Canto Católico (PWA)
 // Estratégia: Cache First para assets estáticos, Network First para páginas
 
-const VERSAO = "v4";
+const VERSAO = "v5";
 const PAGINAS_CACHE = `meu-canto-catolico-paginas-${VERSAO}`;
 const STATIC_CACHE = `meu-canto-catolico-static-${VERSAO}`;
 
@@ -24,6 +24,7 @@ const PRECACHE_PAGINAS = [
     "/santos",
     "/confissao",
     "/catequese",
+    "/guia",
     "/recursos",
     "/offline",
 ];

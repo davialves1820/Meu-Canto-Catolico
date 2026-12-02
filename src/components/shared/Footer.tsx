@@ -10,6 +10,7 @@ const LINKS = [
   { label: "Calendário Litúrgico", href: "/calendario" },
   { label: "Catecismo", href: "/catecismo" },
   { label: "Catequese", href: "/catequese" },
+  { label: "Guia Prático", href: "/guia" },
   { label: "Santo Rosário", href: "/rosario" },
   { label: "Confissão", href: "/confissao" },
   { label: "Notícias", href: "/noticias" },
