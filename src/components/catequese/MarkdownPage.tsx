@@ -34,9 +34,26 @@ interface MarkdownPageProps {
   description?: string;
   path?: string;
   breadcrumbItems?: BreadcrumbItem[];
+  /** Nota no fim do artigo. Sem ela, credita a Biblioteca Católica (origem dos textos de catequese). */
+  fonte?: React.ReactNode;
 }
 
-export function MarkdownPage({ content, title, backHref, backLabel, description, path, breadcrumbItems }: MarkdownPageProps) {
+const FONTE_PADRAO = (
+  <>
+    Conteúdo baseado em material da{" "}
+    <a
+      href="https://bibliotecacatolica.com.br/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-primary underline font-semibold hover:no-underline transition-colors"
+    >
+      Biblioteca Católica
+    </a>
+    .
+  </>
+);
+
+export function MarkdownPage({ content, title, backHref, backLabel, description, path, breadcrumbItems, fonte = FONTE_PADRAO }: MarkdownPageProps) {
   // Extract headings for Table of Contents
   const toc = useMemo(() => {
     const headings: { level: number; text: string; id: string }[] = [];
@@ -182,18 +199,7 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
               </ReactMarkdown>
             </article>
 
-            <p className="mt-16 pt-8 border-t border-[#d0c4be]/30 text-sm text-[#736a65]">
-              Conteúdo baseado em material da{" "}
-              <a
-                href="https://bibliotecacatolica.com.br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline font-semibold hover:no-underline transition-colors"
-              >
-                Biblioteca Católica
-              </a>
-              .
-            </p>
+            <div className="mt-16 pt-8 border-t border-[#d0c4be]/30 text-sm text-[#736a65]">{fonte}</div>
           </div>
         </div>
       </div>

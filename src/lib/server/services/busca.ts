@@ -18,7 +18,10 @@ function normalizar(texto: string): string {
 
 function buscarPaginas(q: string): ResultadoBusca[] {
   return PAGINAS_BUSCA.filter(
-    (p) => normalizar(p.titulo).includes(q) || normalizar(p.descricao).includes(q)
+    (p) =>
+      normalizar(p.titulo).includes(q) ||
+      normalizar(p.descricao).includes(q) ||
+      (p.palavrasChave ?? []).some((termo) => normalizar(termo).includes(q))
   )
     .slice(0, LIMITE_POR_CATEGORIA)
     .map((p) => ({ tipo: "pagina" as const, titulo: p.titulo, descricao: p.descricao, href: p.href }));
