@@ -1,6 +1,9 @@
 import Link from "next/link";
-import { Church } from "lucide-react";
+import { Church, PencilLine } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import RodapeTempoLiturgico from "@/components/shared/RodapeTempoLiturgico";
+import BotaoInstalarApp from "@/components/shared/BotaoInstalarApp";
+import IconeGithub from "@/components/shared/IconeGithub";
 
 const LINKS = [
   { label: "Liturgia Diária", href: "/liturgia" },
@@ -18,11 +21,14 @@ const LINKS = [
   { label: "Sobre o projeto", href: "/sobre" },
 ] as const;
 
+const LINK_EXTERNO =
+  "inline-flex items-center gap-2 font-body-sm text-on-surface-variant transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded";
+
 export default function Footer() {
   return (
     <footer className="border-t border-primary/10 bg-background">
       <div className="container mx-auto px-5 md:px-16 py-14">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)]">
           <div className="max-w-sm">
             <Link href="/" className="flex items-center gap-3 group" aria-label={`${siteConfig.name} — Página Inicial`}>
               <Church size={22} className="text-strong" aria-hidden="true" />
@@ -49,6 +55,37 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
+
+          <div>
+            <h2 className="font-label-sm text-[12px] uppercase tracking-widest text-primary mb-4">
+              Hoje e ajuda
+            </h2>
+            <RodapeTempoLiturgico />
+            <ul className="mt-5 space-y-3">
+              <li>
+                <BotaoInstalarApp />
+              </li>
+              <li>
+                <a
+                  href={`${siteConfig.github}/issues/new`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={LINK_EXTERNO}
+                >
+                  <PencilLine size={16} aria-hidden="true" />
+                  Sugerir correção ou ideia
+                  <span className="sr-only">(abre em nova aba)</span>
+                </a>
+              </li>
+              <li>
+                <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" className={LINK_EXTERNO}>
+                  <IconeGithub size={16} />
+                  Contribuir no GitHub
+                  <span className="sr-only">(abre em nova aba)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div className="mt-12 pt-6 border-t border-primary/10 text-center">
@@ -56,6 +93,14 @@ export default function Footer() {
             © {new Date().getFullYear()} {siteConfig.name}. Todos os direitos reservados.
           </p>
           <p className="mt-2 font-label-sm text-[12px] text-on-surface-variant">
+            <Link href="/privacidade" className="hover:text-primary hover:underline underline-offset-2">
+              Privacidade
+            </Link>
+            {" · "}
+            <Link href="/termos" className="hover:text-primary hover:underline underline-offset-2">
+              Termos de uso
+            </Link>
+            {" · "}
             Desenvolvido por{" "}
             <a
               href="https://site-davi-five.vercel.app/"
@@ -64,15 +109,6 @@ export default function Footer() {
               className="text-primary hover:underline underline-offset-2"
             >
               Davi Alves Rodrigues
-            </a>
-            {" · "}
-            <a
-              href={siteConfig.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline underline-offset-2"
-            >
-              Contribua no GitHub
             </a>
           </p>
         </div>
