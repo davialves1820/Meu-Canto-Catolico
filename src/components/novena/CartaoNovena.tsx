@@ -28,7 +28,7 @@ export default function CartaoNovena({ novena, detalhe, diaAtual }: PropsCartaoN
           </div>
         )}
         {diaAtual && (
-          <span className="absolute top-3 left-3 rounded-full bg-primary px-3 py-1 font-label-sm text-[10px] text-on-primary shadow-sm">
+          <span className="absolute top-3 left-3 rounded-full bg-primary px-3 py-1 font-label-sm text-[11px] text-on-primary shadow-sm">
             {diaAtual}º dia hoje
           </span>
         )}

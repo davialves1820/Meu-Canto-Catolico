@@ -44,7 +44,7 @@ export default function GuiaView() {
               type="button"
               onClick={() => setTema(null)}
               aria-pressed={!tema}
-              className={`h-8 px-4 text-[10px] font-bold uppercase tracking-widest transition-all ${
+              className={`h-8 px-4 text-[11px] font-bold uppercase tracking-widest transition-all ${
                 !tema ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-primary"
               }`}
             >
@@ -57,7 +57,7 @@ export default function GuiaView() {
                 type="button"
                 onClick={() => setTema(tema === t ? null : t)}
                 aria-pressed={tema === t}
-                className={`h-8 px-2.5 text-[10px] font-bold uppercase tracking-widest transition-all ${
+                className={`h-8 px-2.5 text-[11px] font-bold uppercase tracking-widest transition-all ${
                   tema === t ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-primary"
                 }`}
               >
@@ -91,7 +91,7 @@ export default function GuiaView() {
                     href={`/guia/${artigo.slug}`}
                     className="group flex flex-col gap-3 rounded-2xl border border-primary/30 bg-card p-6 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-md"
                   >
-                    <span className="font-label-sm text-[10px] uppercase tracking-widest text-secondary">{artigo.tema}</span>
+                    <span className="font-label-sm text-[11px] uppercase tracking-widest text-secondary">{artigo.tema}</span>
                     <h3 className="font-heading text-xl font-semibold text-primary">{artigo.titulo}</h3>
                     <p className="font-body-sm leading-relaxed text-on-surface-variant flex-1">{artigo.resumo}</p>
                     <span className="inline-flex items-center gap-1.5 font-label-sm text-secondary">

@@ -120,7 +120,7 @@ export default async function PaginaDetalheSanto({ params }: PropsPaginaDetalheS
                       {ICONE_CAMPO[c.label] ?? <Cross size={14} />}
                     </div>
                     <div>
-                      <span className="block font-label-sm text-[10px] text-on-surface-variant opacity-60">{c.label}</span>
+                      <span className="block font-label-sm text-[11px] text-on-surface-variant opacity-60">{c.label}</span>
                       <span className="font-body-md text-on-surface font-medium">{c.valor}</span>
                     </div>
                   </div>
@@ -152,7 +152,7 @@ export default async function PaginaDetalheSanto({ params }: PropsPaginaDetalheS
               <div className="space-y-6">
                 {campos.map((c) => (
                   <div key={c.label}>
-                    <span className="block font-label-sm text-[10px] text-on-surface-variant opacity-70 mb-1">{c.label}</span>
+                    <span className="block font-label-sm text-[11px] text-on-surface-variant opacity-70 mb-1">{c.label}</span>
                     <span className="font-body-sm text-on-surface">{c.valor}</span>
                   </div>
                 ))}

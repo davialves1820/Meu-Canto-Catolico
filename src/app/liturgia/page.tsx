@@ -31,7 +31,7 @@ async function LiturgiaContent({ dia, mes, ano }: { dia?: string; mes?: string; 
           Houve um problema ao buscar os dados da liturgia. Por favor, tente novamente em instantes.
         </p>
         <a href="/liturgia"
-          className="px-8 py-4 rounded-xl font-body font-bold text-[10px] uppercase tracking-widest transition-all bg-foreground text-background hover:bg-primary shadow-xl shadow-foreground/10 hover:shadow-primary/20">
+          className="px-8 py-4 rounded-xl font-body font-bold text-[11px] uppercase tracking-widest transition-all bg-foreground text-background hover:bg-primary shadow-xl shadow-foreground/10 hover:shadow-primary/20">
           Tentar Novamente
         </a>
       </div>
@@ -52,7 +52,7 @@ export default async function LiturgiaPage({ searchParams }: PropsPaginaLiturgia
 
   return (
     <div className="flex flex-col bg-background min-h-screen">
-      <main className="flex-1">
+      <div className="flex-1">
         <Breadcrumb items={[{ label: "Liturgia Diária" }]} />
         <DateSelector
           dataInicial={dateForSelector}
@@ -62,7 +62,7 @@ export default async function LiturgiaPage({ searchParams }: PropsPaginaLiturgia
         <Suspense fallback={<LiturgiaSkeleton />}>
           <LiturgiaContent dia={dia} mes={mes} ano={ano} />
         </Suspense>
-      </main>
+      </div>
     </div>
   );
 }

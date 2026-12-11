@@ -91,7 +91,7 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
   return (
     <div className="bg-background text-foreground min-h-screen">
       {articleJsonLd && <JsonLd data={articleJsonLd} />}
-      <div className="w-full bg-surface border-b border-border/20 pt-8 pb-12">
+      <div className="w-full bg-surface-container-low border-b border-border/20 pt-8 pb-12">
         <div className="max-w-container-max mx-auto px-margin-desktop w-full">
           {breadcrumbItems && <Breadcrumb items={breadcrumbItems} className="mb-6" />}
           <Link
@@ -109,7 +109,7 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
 
           {/* Desktop Table of Contents (Sidebar) */}
           {toc.length > 0 && (
-            <aside className="lg:w-80 shrink-0 lg:sticky lg:top-8 bg-surface border border-border/30 rounded-xl p-6 shadow-sm hidden lg:block max-h-[85vh] overflow-y-auto custom-scrollbar">
+            <aside className="lg:w-80 shrink-0 lg:sticky lg:top-8 bg-surface-container-low border border-border/30 rounded-xl p-6 shadow-sm hidden lg:block max-h-[85vh] overflow-y-auto custom-scrollbar">
               <h4 className="font-headline-md text-xl text-strong mb-4 border-b border-border/30 pb-3 flex items-center">
                 Nesta página
               </h4>
@@ -136,7 +136,7 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
 
             {/* Mobile Table of Contents */}
             {toc.length > 0 && (
-              <details className="lg:hidden mb-12 bg-surface border border-border/30 rounded-xl p-6 shadow-sm group">
+              <details className="lg:hidden mb-12 bg-surface-container-low border border-border/30 rounded-xl p-6 shadow-sm group">
                 <summary className="font-headline-md text-lg text-strong cursor-pointer font-semibold list-none flex items-center justify-between">
                   <div className="flex items-center">
                     Nesta página

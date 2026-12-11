@@ -99,7 +99,7 @@ export default function PaginaBuscaBiblia() {
           <Breadcrumb items={[{ label: "Bíblia", href: "/biblia" }, { label: "Pesquisar" }]} className="mb-6" />
           <Link
             href="/biblia"
-            className="inline-flex items-center gap-2 text-[10px] font-body font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors mb-8 group"
+            className="inline-flex items-center gap-2 text-[11px] font-body font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors mb-8 group"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
             Voltar para a Bíblia
@@ -155,7 +155,7 @@ export default function PaginaBuscaBiblia() {
           </AnimatePresence>
 
           {query.length > 0 && query.length < 3 && (
-            <p className="mt-4 text-[10px] font-body font-bold uppercase tracking-widest text-primary/50 animate-pulse">
+            <p className="mt-4 text-[11px] font-body font-bold uppercase tracking-widest text-primary/50 animate-pulse">
               Continue digitando...
             </p>
           )}
@@ -242,7 +242,7 @@ export default function PaginaBuscaBiblia() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-[10px] font-bold font-body uppercase tracking-[0.2em] text-primary/80">{result.book}</span>
+                        <span className="text-[11px] font-bold font-body uppercase tracking-[0.2em] text-primary/80">{result.book}</span>
                         <ChevronRight size={16} className="text-primary opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all shrink-0" />
                       </div>
                       <p className="text-base text-foreground/80 leading-relaxed line-clamp-4 font-reading italic">

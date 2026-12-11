@@ -39,13 +39,13 @@ export function ContasDaEtapa({ secao, passoIndex, concluidos, corDestaque, corT
               aria-label={`${passo.rotulo}${feita ? " — concluída" : ""}`}
               title={passo.rotulo}
               className={`flex items-center justify-center rounded-full border font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card motion-safe:duration-200 ${
-                pequena ? "h-8 w-8 text-[11px]" : "h-10 w-10 text-[11px]"
+                pequena ? "h-8 w-8 text-[12px]" : "h-10 w-10 text-[12px]"
               } ${
                 ativa
                   ? "border-transparent shadow-md motion-safe:scale-110"
                   : feita
                     ? "border-primary/50 bg-primary/15 text-primary"
-                    : "border-border bg-surface text-faint hover:border-primary/50"
+                    : "border-border bg-surface-container-low text-faint hover:border-primary/50"
               }`}
               style={
                 ativa

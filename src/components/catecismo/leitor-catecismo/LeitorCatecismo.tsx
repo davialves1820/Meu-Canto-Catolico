@@ -131,7 +131,7 @@ export default function LeitorCatecismo({ dados, indice, totalParagrafos, paragr
           transition={{ duration: 0.26, ease: "easeInOut" }}
         >
           <header className="text-center mb-12">
-            <p className="font-body text-[10px] font-bold uppercase tracking-[0.4em] mb-4 text-primary opacity-80">
+            <p className="font-body text-[11px] font-bold uppercase tracking-[0.4em] mb-4 text-primary opacity-80">
               {parte.rotulo ? `${parte.rotulo} · ${parte.titulo}` : "Catecismo da Igreja Católica"}
             </p>
             <h1 className={`font-heading text-4xl lg:text-6xl font-medium ${t.texto}`}>{capitulo.titulo}</h1>
@@ -179,13 +179,13 @@ export default function LeitorCatecismo({ dados, indice, totalParagrafos, paragr
         >
           <ChevronLeft size={16} aria-hidden="true" className="shrink-0 group-hover:-translate-x-1 transition-transform" />
           <span className="min-w-0">
-            <span className="block text-[10px] font-body font-bold uppercase tracking-widest opacity-70">Anterior</span>
+            <span className="block text-[11px] font-body font-bold uppercase tracking-widest opacity-70">Anterior</span>
             {anterior && <span className={`hidden md:block font-heading text-sm truncate ${t.texto}`}>{anterior.titulo}</span>}
           </span>
         </button>
 
         <div className="flex flex-col items-center gap-1.5 shrink-0">
-          <p className={`text-[10px] font-bold font-body uppercase tracking-[0.2em] ${t.muted} opacity-60`}>
+          <p className={`text-[11px] font-bold font-body uppercase tracking-[0.2em] ${t.muted} opacity-60`}>
             {posicao + 1} de {todosCapitulos.length}
           </p>
           <div className="flex gap-1" aria-hidden="true">
@@ -212,7 +212,7 @@ export default function LeitorCatecismo({ dados, indice, totalParagrafos, paragr
           }`}
         >
           <span className="min-w-0">
-            <span className="block text-[10px] font-body font-bold uppercase tracking-widest opacity-70">Próximo</span>
+            <span className="block text-[11px] font-body font-bold uppercase tracking-widest opacity-70">Próximo</span>
             {proximo && <span className={`hidden md:block font-heading text-sm truncate ${t.texto}`}>{proximo.titulo}</span>}
           </span>
           <ChevronRight size={16} aria-hidden="true" className="shrink-0 group-hover:translate-x-1 transition-transform" />
@@ -220,7 +220,7 @@ export default function LeitorCatecismo({ dados, indice, totalParagrafos, paragr
       </nav>
 
       <p
-        className="md:hidden text-center py-4 text-[10px] font-body font-bold uppercase tracking-[0.2em] select-none"
+        className="md:hidden text-center py-4 text-[11px] font-body font-bold uppercase tracking-[0.2em] select-none"
         style={{ color: "hsl(var(--primary)/0.3)" }}
         aria-hidden="true"
       >

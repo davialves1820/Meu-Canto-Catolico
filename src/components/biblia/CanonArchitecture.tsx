@@ -38,7 +38,7 @@ export function CanonArchitecture() {
         <div>
           <div className="flex items-center justify-between border-b border-border pb-2 mb-1">
             <h3 className="font-headline-sm text-sm text-primary">Antigo Testamento</h3>
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-label-sm bg-primary/10 text-primary">46 Livros</span>
+            <span className="px-2 py-0.5 rounded-full text-[12px] font-label-sm bg-primary/10 text-primary">46 Livros</span>
           </div>
           {ANTIGO_TESTAMENTO.map((cat) => (
             <div key={cat.label} className="flex items-center justify-between gap-4 py-2 border-b border-border/60 last:border-0">
@@ -51,7 +51,7 @@ export function CanonArchitecture() {
         <div>
           <div className="flex items-center justify-between border-b border-border pb-2 mb-1">
             <h3 className="font-headline-sm text-sm text-primary">Novo Testamento</h3>
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-label-sm bg-primary/10 text-primary">27 Livros</span>
+            <span className="px-2 py-0.5 rounded-full text-[12px] font-label-sm bg-primary/10 text-primary">27 Livros</span>
           </div>
           {NOVO_TESTAMENTO.map((cat) => (
             <div key={cat.label} className="flex items-center justify-between gap-4 py-2 border-b border-border/60 last:border-0">

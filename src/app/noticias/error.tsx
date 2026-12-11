@@ -46,7 +46,7 @@ export default function NoticiasError({ error, reset }: { error: Error & { diges
             </div>
 
             {error.digest && (
-                <p className="mt-8 text-[10px] font-body text-muted-foreground/40 uppercase tracking-widest">
+                <p className="mt-8 text-[11px] font-body text-muted-foreground/40 uppercase tracking-widest">
                     ref: {error.digest}
                 </p>
             )}

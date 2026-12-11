@@ -24,7 +24,7 @@ export default function ConteudoCapitulo({
     return (
       <div className="max-w-3xl mx-auto">
         <p
-          className="text-center font-body text-[10px] font-bold uppercase tracking-[0.4em] mb-16 opacity-40"
+          className="text-center font-body text-[11px] font-bold uppercase tracking-[0.4em] mb-16 opacity-40"
           style={{ color: "hsl(var(--primary))" }}
         >
           Leitura contínua

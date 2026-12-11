@@ -141,7 +141,7 @@ export default function LeitorBiblia({
       )}
 
       <p
-        className="md:hidden text-center py-4 text-[10px] font-body font-bold uppercase tracking-[0.2em] select-none"
+        className="md:hidden text-center py-4 text-[11px] font-body font-bold uppercase tracking-[0.2em] select-none"
         style={{ color: "hsl(var(--primary)/0.3)" }}
         aria-hidden="true"
       >

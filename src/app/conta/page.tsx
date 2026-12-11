@@ -28,7 +28,7 @@ export default async function ContaPage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <main className="flex-1 py-12 md:py-20 px-5 md:px-16">
+      <div className="flex-1 py-12 md:py-20 px-5 md:px-16">
         <Breadcrumb items={[{ label: "Meu Perfil" }]} className="max-w-[1140px] mx-auto mb-8" />
 
         <div className="max-w-[1140px] mx-auto space-y-8">
@@ -55,7 +55,7 @@ export default async function ContaPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

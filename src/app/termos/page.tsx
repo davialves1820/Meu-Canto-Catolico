@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 export default function TermosPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <main className="flex-1 py-16 md:py-24 px-5 md:px-16">
+      <div className="flex-1 py-16 md:py-24 px-5 md:px-16">
         <div className="max-w-2xl mx-auto">
           <Breadcrumb items={[{ label: "Termos de Uso" }]} className="mb-6" />
           <h1 className="font-headline-xl text-primary mb-8">Termos de Uso</h1>
@@ -36,7 +36,7 @@ export default function TermosPage() {
             </p>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Cross, HeartHandshake, Flame, Calendar, Users, History, ScrollText, FlameKindling, Signpost, type LucideIcon } from "lucide-react";
+import { HandHeart, Cross, HeartHandshake, Flame, Calendar, Users, History, ScrollText, FlameKindling, Signpost, type LucideIcon } from "lucide-react";
 
 export interface ItemRecurso {
   href: string;
@@ -9,6 +9,12 @@ export interface ItemRecurso {
 
 /** Ferramentas devocionais e páginas de referência agrupadas em /recursos e no menu do Header. */
 export const RECURSOS: ItemRecurso[] = [
+  {
+    href: "/oracoes",
+    icone: HandHeart,
+    titulo: "Orações",
+    descricao: "As principais orações católicas, por categoria, para rezar e consultar.",
+  },
   {
     href: "/rosario",
     icone: Cross,

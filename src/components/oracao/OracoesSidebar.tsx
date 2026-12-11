@@ -39,7 +39,7 @@ export default function OracoesSidebar({ currentCat }: { currentCat?: string }) 
       <div className="mt-8 p-8 bg-primary text-primary-foreground rounded-2xl relative overflow-hidden shadow-md group">
         <div className="relative z-10">
           <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mb-6">
-            <Quote className="w-5 h-5 text-secondary-fixed" />
+            <Quote className="w-5 h-5 text-primary-foreground/80" />
           </div>
           <p className="font-headline-sm italic leading-relaxed text-white/90 mb-6">
             &quot;A oração é o encontro da sede de Deus com a nossa sede.&quot;

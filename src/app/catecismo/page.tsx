@@ -19,7 +19,7 @@ async function ConteudoCatecismo() {
   const [indice, dados] = await Promise.all([getIndiceCatecismo(), getDadosCatecismo()]);
 
   return (
-    <main className="max-w-[1400px] mx-auto px-6 lg:px-16 py-12 lg:py-20">
+    <div className="max-w-[1400px] mx-auto px-6 lg:px-16 py-12 lg:py-20">
       <Breadcrumb items={[{ label: "Catecismo" }]} className="mb-8" />
 
       <section className="flex flex-col items-center text-center mb-24">
@@ -51,7 +51,7 @@ async function ConteudoCatecismo() {
         </a>
         .
       </p>
-    </main>
+    </div>
   );
 }
 

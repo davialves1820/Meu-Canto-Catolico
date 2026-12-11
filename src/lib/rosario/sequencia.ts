@@ -5,6 +5,9 @@ const ORDINAIS = ["1ª", "2ª", "3ª", "4ª", "5ª", "6ª", "7ª", "8ª", "9ª",
 /** Quantidade de passos da introdução (Sinal da Cruz, Creio, Pai-Nosso, 3 Ave-Marias, Glória). */
 const TAMANHO_INTRODUCAO = 7;
 
+/** Total de passos do terço (introdução + 5 dezenas de 13 + orações finais); ver o teste. */
+export const TOTAL_PASSOS_ROSARIO = TAMANHO_INTRODUCAO + 5 * 13 + 2;
+
 /** Título da seção de um passo fora das dezenas: "Orações Iniciais" ou "Orações Finais". */
 export function tituloOracoesForaDasDezenas(passo: PassoRosario): string {
   return passo.ordem < TAMANHO_INTRODUCAO ? "Orações Iniciais" : "Orações Finais";

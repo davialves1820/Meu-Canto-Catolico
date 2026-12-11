@@ -23,7 +23,7 @@ export default function ItemParagrafo({ paragrafo, t, exibirNotas, estaDestacado
     >
       <a
         href={`#p-${paragrafo.numero}`}
-        className={`mt-1.5 shrink-0 w-9 text-right font-body text-[11px] font-bold select-none ${t.muted} opacity-50 group-hover:opacity-100 hover:text-primary transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded`}
+        className={`mt-1.5 shrink-0 w-9 text-right font-body text-[12px] font-bold select-none ${t.muted} opacity-50 group-hover:opacity-100 hover:text-primary transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded`}
         aria-label={`Link para o parágrafo ${paragrafo.numero}`}
       >
         {paragrafo.numero}

@@ -128,7 +128,7 @@ export function BibleHorizontalTimeline({ eventos }: BibleHorizontalTimelineProp
                 key={f.id}
                 type="button"
                 onClick={() => irPara(f.id)}
-                className={`px-4 py-1.5 rounded-full text-[11px] font-label-sm whitespace-nowrap border transition-colors ${
+                className={`px-4 py-1.5 rounded-full text-[12px] font-label-sm whitespace-nowrap border transition-colors ${
                   ativo
                     ? "bg-primary text-primary-foreground border-primary shadow-sm"
                     : "bg-transparent text-on-surface-variant border-border hover:border-primary hover:text-primary"
@@ -141,7 +141,7 @@ export function BibleHorizontalTimeline({ eventos }: BibleHorizontalTimelineProp
         </div>
 
         <div className="flex items-center gap-3 shrink-0 self-end sm:self-auto">
-          <span className="hidden md:flex items-center gap-1.5 text-[11px] font-label-sm text-outline normal-case tracking-normal">
+          <span className="hidden md:flex items-center gap-1.5 text-[12px] font-label-sm text-outline normal-case tracking-normal">
             <MoveHorizontal size={14} className="text-primary" aria-hidden="true" />
             Arraste ou use as setas
           </span>
@@ -177,7 +177,7 @@ export function BibleHorizontalTimeline({ eventos }: BibleHorizontalTimelineProp
               key={m.id}
               type="button"
               onClick={() => irPara(m.id)}
-              className={`px-2.5 py-1 rounded text-[10px] font-label-sm whitespace-nowrap transition-colors ${
+              className={`px-2.5 py-1 rounded text-[11px] font-label-sm whitespace-nowrap transition-colors ${
                 ativo ? "bg-surface-container-highest text-primary" : "text-outline hover:text-primary"
               }`}
             >
@@ -254,7 +254,7 @@ function EventoCard({ evento }: { evento: TimelineEvento }) {
       <span className={`font-label-sm ${paleta.texto} mb-1.5`}>{evento.eraTag}</span>
 
       {evento.destaque && (
-        <span className="inline-flex items-center gap-1 text-[10px] font-label-sm text-primary mb-1.5">
+        <span className="inline-flex items-center gap-1 text-[11px] font-label-sm text-primary mb-1.5">
           <Sparkles size={11} aria-hidden="true" /> Marco central
         </span>
       )}

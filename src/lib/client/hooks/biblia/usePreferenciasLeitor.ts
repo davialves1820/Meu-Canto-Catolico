@@ -27,6 +27,9 @@ export function usePreferenciasLeitor(): PreferenciasLeitor {
     }
     if (th && TEMAS[th]) {
       setTemaState(th);
+    } else if (document.documentElement.classList.contains("dark")) {
+      // Sem escolha salva: acompanha o modo escuro do site.
+      setTemaState("escuro");
     }
     if (md) {
       setModoLeituraState(md);

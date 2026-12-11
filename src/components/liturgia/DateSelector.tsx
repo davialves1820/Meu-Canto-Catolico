@@ -68,7 +68,7 @@ export default function DateSelector({ parametrosAtuais }: PropsSeletorData) {
               <div className="flex items-center gap-4 px-6 py-2 rounded-xl bg-card/50 border border-border/40 hover:border-primary/30 transition-all">
                 <Calendar size={16} className="text-primary opacity-70" />
                 <div className="flex flex-col">
-                  <span className="text-[9px] uppercase tracking-[0.2em] text-primary font-bold leading-none mb-1">
+                  <span className="text-[11px] uppercase tracking-[0.2em] text-primary font-bold leading-none mb-1">
                     Liturgia do dia
                   </span>
                   <span className="text-sm font-heading font-medium text-foreground capitalize">
@@ -99,7 +99,7 @@ export default function DateSelector({ parametrosAtuais }: PropsSeletorData) {
           {!isToday && (
             <button
               onClick={() => pushDate(router, getBrasiliaNow())}
-              className="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+              className="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-[11px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
             >
               Voltar para hoje
             </button>

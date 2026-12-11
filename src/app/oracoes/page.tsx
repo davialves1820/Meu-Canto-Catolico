@@ -30,7 +30,7 @@ export default function OracoesPage() {
 
     return (
         <div className="min-h-screen bg-background flex flex-col">
-            <main className="flex-1 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-16">
+            <div className="flex-1 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-16">
                 <Breadcrumb items={[{ label: "Orações" }]} className="mb-8" />
                 <OracoesHero />
 
@@ -93,7 +93,7 @@ export default function OracoesPage() {
                         </section>
                     </div>
                 </div>
-            </main>
+            </div>
         </div>
     );
 }

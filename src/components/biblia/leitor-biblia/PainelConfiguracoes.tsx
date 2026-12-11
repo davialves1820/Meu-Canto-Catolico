@@ -29,7 +29,7 @@ export default function PainelConfiguracoes({
           <div className="p-8 grid sm:grid-cols-2 gap-10" style={{ background: bg }}>
             {/* Font size */}
             <div className="space-y-4">
-              <p className={`text-[10px] font-bold font-body uppercase tracking-[0.2em] opacity-60 ${t.muted}`}>
+              <p className={`text-[11px] font-bold font-body uppercase tracking-[0.2em] opacity-60 ${t.muted}`}>
                 Tamanho da Fonte
               </p>
               <div className="flex items-center gap-4" role="group" aria-label="Tamanho da fonte">
@@ -62,7 +62,7 @@ export default function PainelConfiguracoes({
 
             {/* Theme */}
             <div className="space-y-4">
-              <p className={`text-[10px] font-bold font-body uppercase tracking-[0.2em] opacity-60 ${t.muted}`}>
+              <p className={`text-[11px] font-bold font-body uppercase tracking-[0.2em] opacity-60 ${t.muted}`}>
                 Tema de Leitura
               </p>
               <div className="flex gap-3" role="group" aria-label="Tema de leitura">
@@ -72,7 +72,7 @@ export default function PainelConfiguracoes({
                     onClick={() => aoMudarTema(th)}
                     aria-label={`Tema ${LABELS_TEMA[th]}`}
                     aria-pressed={tema === th}
-                    className={`flex-1 py-3 rounded-xl text-[10px] font-bold font-body uppercase tracking-widest border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    className={`flex-1 py-3 rounded-xl text-[11px] font-bold font-body uppercase tracking-widest border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       tema === th ? "border-primary shadow-lg shadow-primary/10" : "border-transparent"
                     }`}
                     style={{

@@ -90,7 +90,7 @@ export default function RedefinirSenhaForm() {
             {mostrarSenha ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
           </button>
         </div>
-        <p className="font-label-sm text-[10px] text-outline">Mínimo de 8 caracteres.</p>
+        <p className="font-label-sm text-[11px] text-outline">Mínimo de 8 caracteres.</p>
       </div>
 
       <div className="space-y-2">

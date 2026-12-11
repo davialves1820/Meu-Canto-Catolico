@@ -24,7 +24,7 @@ export default function LiturgiaInsightsCard({ insights }: PropsInsightsLiturgic
         <div className="bg-card/40 backdrop-blur-sm p-8 md:p-10 border border-border/40 rounded-[2rem] shadow-2xl shadow-foreground/5">
           <div className="flex items-center gap-3 mb-6">
             <Landmark size={16} aria-hidden="true" className="text-primary" />
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
               Contexto Histórico &amp; Cultural
             </h3>
           </div>
@@ -36,7 +36,7 @@ export default function LiturgiaInsightsCard({ insights }: PropsInsightsLiturgic
         <div className="bg-card/40 backdrop-blur-sm p-8 md:p-10 border border-border/40 rounded-[2rem] shadow-2xl shadow-foreground/5">
           <div className="flex items-center gap-3 mb-6">
             <Link2 size={16} aria-hidden="true" className="text-primary" />
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
               Harmonia Litúrgica &amp; Teológica
             </h3>
           </div>
@@ -50,7 +50,7 @@ export default function LiturgiaInsightsCard({ insights }: PropsInsightsLiturgic
         <div className="bg-card/40 backdrop-blur-sm p-8 md:p-10 border border-border/40 rounded-[2rem] shadow-2xl shadow-foreground/5 space-y-8">
           <div className="flex items-center gap-3">
             <Quote size={16} aria-hidden="true" className="text-primary" />
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
               A Voz dos Padres da Igreja
             </h3>
           </div>
@@ -77,7 +77,7 @@ export default function LiturgiaInsightsCard({ insights }: PropsInsightsLiturgic
 
       {insights.aplicacaoPratica.length > 0 && (
         <div className="bg-pearl/40 backdrop-blur-sm p-8 md:p-10 border border-primary/10 rounded-[2rem] space-y-6">
-          <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground">
+          <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-foreground">
             Para Meditar no Dia a Dia (Lectio Divina)
           </h3>
           <ul className="space-y-3">

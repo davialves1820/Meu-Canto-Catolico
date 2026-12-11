@@ -59,9 +59,22 @@
 
   --color-soft: hsl(var(--soft));
   --color-faint: hsl(var(--faint));
-  --color-surface: hsl(var(--surface));
   --color-strong: hsl(var(--strong));
   --color-on-strong: hsl(var(--on-strong));
+
+  /* Paleta "Material" usada nos componentes (antes vinha de um tailwind.config.ts que o
+     Tailwind v4 não carrega). Declarar aqui gera os utilitários COM variantes (hover:, placeholder:). */
+  --color-surface: hsl(var(--background));
+  --color-surface-container-lowest: hsl(var(--card));
+  --color-surface-container-low: hsl(var(--surface-low));
+  --color-surface-container: hsl(var(--pearl));
+  --color-surface-container-high: hsl(var(--surface-high));
+  --color-surface-container-highest: hsl(var(--surface-highest));
+  --color-on-surface: hsl(var(--foreground));
+  --color-on-surface-variant: hsl(var(--soft));
+  --color-on-primary: hsl(var(--primary-foreground));
+  --color-outline: hsl(var(--outline));
+  --color-outline-variant: hsl(var(--border));
 
   --color-saint: hsl(var(--saint));
   --color-saint-light: hsl(var(--saint-light));
@@ -80,7 +93,7 @@
     --primary-foreground: 48 25% 97%;
     --secondary: 27 9% 28%; /* #4d4540 */
     --secondary-foreground: 48 25% 97%;
-    --muted: 27 9% 45%;
+    --muted: 27 9% 40%; /* contraste >= 5:1 */
     --muted-foreground: 27 9% 35%;
     --accent: 42 89% 42%;
     --accent-foreground: 48 25% 97%;
@@ -121,11 +134,10 @@
     /* Tons de superfície/texto que antes eram hex soltos nos componentes. */
     --soft: 27 9% 28%; /* #4d4540 — texto secundário */
     --faint: 22 7% 42%; /* #736a65 — texto terciário */
-    --surface: 45 22% 95%; /* #f5f3ee — cartões sobre o fundo */
     --surface-low: 36 29% 95%; /* #f7f3ee */
     --surface-high: 40 18% 90%; /* #e9e6e0 */
     --surface-highest: 48 11% 88%; /* #e4e2dd */
-    --outline: 22 12% 48%; /* #85746b */
+    --outline: 22 12% 40%; /* contraste 5.4:1 sobre o fundo */
     --strong: 0 0% 0%; /* texto/botão de maior contraste */
     --on-strong: 0 0% 100%;
     color-scheme: light;
@@ -172,7 +184,6 @@
 
     --soft: 35 14% 72%;
     --faint: 35 10% 60%;
-    --surface: 30 14% 13%;
     --surface-low: 30 14% 14%;
     --surface-high: 30 14% 18%;
     --surface-highest: 30 14% 22%;
@@ -443,7 +454,21 @@
     50% { transform: translate(-2.5rem, 2.5rem); opacity: 1; }
   }
 
+  /* Entrada suave da página a cada navegação (ver app/template.tsx). */
+  @keyframes page-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .page-enter {
+    animation: page-enter 220ms ease-out backwards;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .page-enter {
+      animation: none;
+    }
+
     *, *::before, *::after {
       scroll-behavior: auto !important;
       transition-duration: 0.01ms !important;
@@ -687,17 +712,5 @@
   .gap-gutter {
     gap: 2rem;
   }
-
-  /* ─── Surface Tokens ─── */
-  .bg-surface-container-lowest { background-color: hsl(var(--card)); }
-  .bg-surface-container-low { background-color: hsl(var(--surface-low)); }
-  .bg-surface-container { background-color: hsl(var(--pearl)); }
-  .bg-surface-container-high { background-color: hsl(var(--surface-high)); }
-  .bg-surface-container-highest { background-color: hsl(var(--surface-highest)); }
-
-  .text-on-surface { color: hsl(var(--foreground)); }
-  .text-on-surface-variant { color: hsl(var(--soft)); }
-  .text-outline { color: hsl(var(--outline)); }
-  .text-outline-variant { color: hsl(var(--border)); }
 }
 

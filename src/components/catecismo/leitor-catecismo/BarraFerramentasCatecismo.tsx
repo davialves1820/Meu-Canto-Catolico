@@ -58,7 +58,7 @@ export default function BarraFerramentasCatecismo({
 
         <div className="min-w-0">
           <p className={`font-heading font-medium text-base sm:text-lg leading-tight truncate ${t.texto}`}>{titulo}</p>
-          <p className={`text-[10px] font-body font-bold uppercase tracking-widest opacity-60 ${t.muted}`}>
+          <p className={`text-[11px] font-body font-bold uppercase tracking-widest opacity-60 ${t.muted}`}>
             §{inicio}–{fim}
           </p>
         </div>

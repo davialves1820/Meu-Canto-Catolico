@@ -29,7 +29,7 @@ export default function AlfabetoSantos({ inicialAtiva }: PropsAlfabetoSantos) {
       <div className="flex items-center gap-1 min-w-max mx-auto w-fit">
         <button
           onClick={() => handleInicial("")}
-          className={`h-8 px-4 text-[10px] font-bold uppercase tracking-widest transition-all ${
+          className={`h-8 px-4 text-[11px] font-bold uppercase tracking-widest transition-all ${
             !inicialAtiva ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-primary"
           }`}
         >
