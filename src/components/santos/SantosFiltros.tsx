@@ -32,7 +32,7 @@ export default function FiltrosSantos({ tipoAtivo }: PropsFiltrosSantos) {
           <button
             key={opt.value}
             onClick={() => handleTipo(opt.value)}
-            className={`px-8 py-2 text-[10px] font-bold uppercase tracking-widest transition-all border ${isActive
+            className={`px-8 py-2 text-[11px] font-bold uppercase tracking-widest transition-all border ${isActive
                 ? "bg-primary text-on-primary border-primary shadow-sm"
                 : "bg-transparent text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary"
               }`}

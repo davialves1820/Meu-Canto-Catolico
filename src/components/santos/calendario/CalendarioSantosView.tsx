@@ -71,7 +71,7 @@ export default function CalendarioSantosView({
             value={mes}
             onChange={(e) => setMes(Number(e.target.value))}
             aria-label="Selecionar mês"
-            className="border border-outline-variant bg-transparent px-3 py-2 text-[11px] font-bold uppercase tracking-widest text-on-surface capitalize focus:outline-none focus:border-primary"
+            className="border border-outline-variant bg-transparent px-3 py-2 text-[12px] font-bold uppercase tracking-widest text-on-surface capitalize focus:outline-none focus:border-primary"
           >
             {MESES.map((nome, idx) => (
               <option key={nome} value={idx + 1} className="capitalize">
@@ -87,7 +87,7 @@ export default function CalendarioSantosView({
             value={diaBusca}
             onChange={(e) => setDiaBusca(e.target.value)}
             aria-label="Pesquisar dia"
-            className="w-20 border border-outline-variant bg-transparent px-3 py-2 text-[11px] font-bold text-on-surface focus:outline-none focus:border-primary"
+            className="w-20 border border-outline-variant bg-transparent px-3 py-2 text-[12px] font-bold text-on-surface focus:outline-none focus:border-primary"
           />
           <button
             type="submit"
@@ -134,7 +134,7 @@ export default function CalendarioSantosView({
       <div className="border border-primary/20 bg-card p-8 md:p-10">
         <div className="flex items-center gap-2 mb-6">
           <Sparkles size={13} className="text-primary/60" />
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/60">
+          <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary/60">
             {diaSelecionado} de {MESES[mes - 1]}
           </span>
         </div>
@@ -151,7 +151,7 @@ export default function CalendarioSantosView({
                   href={`/santos/${santo.slug}`}
                   className="group flex items-center gap-4 p-3 -m-3 hover:bg-pearl transition-colors"
                 >
-                  <div className="relative w-14 h-14 shrink-0 overflow-hidden bg-surface border border-outline-variant/30">
+                  <div className="relative w-14 h-14 shrink-0 overflow-hidden bg-surface-container-low border border-outline-variant/30">
                     {santo.imagem_url ? (
                       <Image
                         src={santo.imagem_url}
@@ -173,11 +173,11 @@ export default function CalendarioSantosView({
                     <p className="font-heading text-lg text-foreground group-hover:text-primary transition-colors truncate">
                       {santo.nome}
                     </p>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-primary/50">
                       {santo.tipo}
                     </p>
                     {santo.padroeiro_de && (
-                      <p className="text-[11px] text-on-surface-variant truncate mt-0.5">
+                      <p className="text-[12px] text-on-surface-variant truncate mt-0.5">
                         Padroeiro(a) de {santo.padroeiro_de}
                       </p>
                     )}

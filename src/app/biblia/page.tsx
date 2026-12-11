@@ -24,7 +24,7 @@ async function ConteudoBiblia() {
   const data = await getDadosBiblia();
 
   return (
-    <main className="max-w-[1400px] mx-auto px-6 lg:px-16 py-12 lg:py-20">
+    <div className="max-w-[1400px] mx-auto px-6 lg:px-16 py-12 lg:py-20">
       <Breadcrumb items={[{ label: "Bíblia" }]} className="mb-8" />
       {/* Hero & Search Section */}
       <section className="flex flex-col items-center text-center mb-24">
@@ -59,7 +59,7 @@ async function ConteudoBiblia() {
           books={resumir(data.novoTestamento)}
         />
       </div>
-    </main>
+    </div>
   );
 }
 

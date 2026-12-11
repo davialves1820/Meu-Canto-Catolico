@@ -227,7 +227,7 @@ export default function BuscaGlobal() {
               <div id="busca-global-resultados" className="min-h-0 flex-1 overflow-y-auto p-2">
                 {state.valor.trim().length < 2 && (
                   <div className="p-4">
-                    <p className="mb-3 font-label-sm text-[11px] uppercase tracking-widest text-on-surface-variant">
+                    <p className="mb-3 font-label-sm text-[12px] uppercase tracking-widest text-on-surface-variant">
                       Sugestões
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -258,7 +258,7 @@ export default function BuscaGlobal() {
 
                   return (
                     <div key={tipo} className="mb-2">
-                      <p className="px-3 pt-3 pb-1 font-label-sm text-[11px] uppercase tracking-widest text-on-surface-variant">
+                      <p className="px-3 pt-3 pb-1 font-label-sm text-[12px] uppercase tracking-widest text-on-surface-variant">
                         {label}
                       </p>
                       <ul role="listbox" aria-label={label}>

@@ -94,7 +94,7 @@ export default function PaginaBuscaCatecismo() {
           <Breadcrumb items={[{ label: "Catecismo", href: "/catecismo" }, { label: "Pesquisar" }]} className="mb-6" />
           <Link
             href="/catecismo"
-            className="inline-flex items-center gap-2 text-[10px] font-body font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors mb-8 group"
+            className="inline-flex items-center gap-2 text-[11px] font-body font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors mb-8 group"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
             Voltar para o Catecismo
@@ -151,7 +151,7 @@ export default function PaginaBuscaCatecismo() {
           </AnimatePresence>
 
           {query.trim().length > 0 && query.trim().length < 3 && numero === null && (
-            <p className="mt-4 text-[10px] font-body font-bold uppercase tracking-widest text-primary/50 animate-pulse">
+            <p className="mt-4 text-[11px] font-body font-bold uppercase tracking-widest text-primary/50 animate-pulse">
               Continue digitando...
             </p>
           )}
@@ -238,7 +238,7 @@ export default function PaginaBuscaCatecismo() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-3 mb-3">
-                        <span className="text-[10px] font-bold font-body uppercase tracking-[0.2em] text-primary/80">{result.capitulo}</span>
+                        <span className="text-[11px] font-bold font-body uppercase tracking-[0.2em] text-primary/80">{result.capitulo}</span>
                         <ChevronRight size={16} className="text-primary opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all shrink-0" />
                       </div>
                       <p className="text-base text-foreground/80 leading-relaxed line-clamp-5 font-reading">

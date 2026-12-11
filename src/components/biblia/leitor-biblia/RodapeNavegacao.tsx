@@ -26,7 +26,7 @@ export default function RodapeNavegacao({
       </button>
 
       <div className="flex flex-col items-center gap-1.5">
-        <p className={`text-[10px] font-bold font-body uppercase tracking-[0.2em] ${t.muted} opacity-60`}>
+        <p className={`text-[11px] font-bold font-body uppercase tracking-[0.2em] ${t.muted} opacity-60`}>
           Capítulo {indexCapitulo + 1} de {total}
         </p>
         <div className="flex gap-1" aria-hidden="true">

@@ -89,7 +89,7 @@ export default function BuscaVersiculo({
         >
           <div className="p-6 sm:p-8" style={{ background: t.bg }}>
             <div className="flex items-center justify-between mb-4">
-              <p className={`text-[10px] font-bold font-body uppercase tracking-[0.2em] opacity-60 ${t.muted}`}>
+              <p className={`text-[11px] font-bold font-body uppercase tracking-[0.2em] opacity-60 ${t.muted}`}>
                 Ir para um versículo
               </p>
               <button

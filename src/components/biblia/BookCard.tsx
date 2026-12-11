@@ -12,7 +12,7 @@ export function BookCard({ name, chapters }: PropsBookCard) {
         <h4 className="font-heading text-lg md:text-xl text-foreground mb-2 group-hover:text-primary transition-colors wrap-break-word leading-tight">
           {name}
         </h4>
-        <p className="font-body text-[10px] font-bold text-muted-foreground/60 uppercase tracking-[0.2em]">
+        <p className="font-body text-[11px] font-bold text-muted-foreground/60 uppercase tracking-[0.2em]">
           {chapters} Capítulos
         </p>
       </div>

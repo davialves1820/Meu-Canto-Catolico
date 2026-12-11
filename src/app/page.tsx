@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getLiturgiaDiaria } from "@/lib/server/services/liturgia";
 import { buscarNoticias } from "@/lib/server/services/noticias";
+import { getNovenasResumo } from "@/lib/server/services/novenas";
 import { TODAS_AS_FONTES } from "@/config/feeds";
 import NoticiaCard from "@/components/noticias/NoticiaCard";
 import SantoDoDia from "@/components/santos/SantoDoDia";
@@ -35,17 +36,20 @@ export default async function Home() {
   const monthNumeric = (brDate.getMonth() + 1).toString();
   const year = brDate.getFullYear().toString();
 
-  const [liturgia, noticiasBrutas] = await Promise.all([
+  const [liturgia, noticiasBrutas, novenasResumo] = await Promise.all([
     getLiturgiaDiaria(day.toString(), monthNumeric, year),
-    buscarNoticias(TODAS_AS_FONTES, 3)
+    buscarNoticias(TODAS_AS_FONTES, 3),
+    getNovenasResumo(),
   ]);
+  // Só o necessário para o "Continuar de onde parei" (identifica a novena em andamento).
+  const novenasBasicas = novenasResumo.map(({ slug, titulo, totalDias }) => ({ slug, titulo, totalDias }));
   // buscarNoticias busca até 3 por fonte antes de misturar — corta pra exatamente
   // 3 no total, pra manter a grade de destaque da home em 3 colunas.
   const noticias = noticiasBrutas.slice(0, 3);
 
   return (
     <div>
-      <main className="max-w-[1200px] mx-auto pb-24">
+      <div className="max-w-[1200px] mx-auto pb-24">
         <h1 className="sr-only">
           Meu Canto Católico — Liturgia Diária, Bíblia, Santos e Orações
         </h1>
@@ -107,7 +111,7 @@ export default async function Home() {
         </section>
 
         {/* Retomar a última leitura (some se o visitante nunca leu nada) */}
-        <ContinuarLeitura />
+        <ContinuarLeitura novenas={novenasBasicas} />
 
         {/* Atalhos */}
         <section className="px-5 md:px-16 py-12">
@@ -115,7 +119,7 @@ export default async function Home() {
             {ATALHOS.map(({ href, rotulo, Icone }) => (
               <Link
                 key={href}
-                className="flex flex-col items-center p-6 md:p-8 bg-surface hover:bg-pearl transition-all group border border-primary/30 motion-safe:hover:-translate-y-1 duration-300"
+                className="flex flex-col items-center p-6 md:p-8 bg-surface-container-low hover:bg-pearl transition-all group border border-primary/30 motion-safe:hover:-translate-y-1 duration-300"
                 href={href}
               >
                 <Icone size={32} className="text-primary mb-4 motion-safe:group-hover:scale-110 transition-transform" />
@@ -163,7 +167,7 @@ export default async function Home() {
           <Leaf size={18} className="text-primary mx-6" />
           <div className="h-px w-32 bg-gradient-to-l from-transparent to-primary/40"></div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

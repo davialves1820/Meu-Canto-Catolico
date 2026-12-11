@@ -47,7 +47,7 @@ export default function CalendarioListView({
           >
             {/* Date Info */}
             <div className="flex flex-col items-center w-12 shrink-0">
-              <span className="text-[10px] font-label-sm text-on-surface-variant tracking-widest mb-1">
+              <span className="text-[11px] font-label-sm text-on-surface-variant tracking-widest mb-1">
                 {diaSemana}
               </span>
               <span className={`text-xl font-body-md ${isToday ? "font-bold text-primary" : "text-on-surface"}`}>

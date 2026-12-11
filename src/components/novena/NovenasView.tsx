@@ -123,7 +123,7 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
               type="button"
               onClick={() => escolherFiltro(null)}
               aria-pressed={!filtro}
-              className={`h-8 px-4 text-[10px] font-bold uppercase tracking-widest transition-all ${
+              className={`h-8 px-4 text-[11px] font-bold uppercase tracking-widest transition-all ${
                 !filtro ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-primary"
               }`}
             >
@@ -136,7 +136,7 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
                 type="button"
                 onClick={() => escolherFiltro(valor)}
                 aria-pressed={filtro === valor}
-                className={`h-8 px-2.5 text-[10px] font-bold uppercase tracking-widest transition-all ${
+                className={`h-8 px-2.5 text-[11px] font-bold uppercase tracking-widest transition-all ${
                   filtro === valor ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-primary"
                 }`}
               >

@@ -77,7 +77,7 @@ export default function FiltroTempoLiturgico({
               type="button"
               aria-pressed={ativo}
               onClick={() => aoSelecionarTempo(tempo)}
-              className={`shrink-0 whitespace-nowrap px-3 py-1.5 md:px-4 md:py-2 rounded-full font-label-sm text-[11px] md:text-label-sm uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
+              className={`shrink-0 whitespace-nowrap px-3 py-1.5 md:px-4 md:py-2 rounded-full font-label-sm text-[12px] md:text-label-sm uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
                 ${ativo ? "bg-primary text-background" : "ghost-border bg-card text-on-surface-variant hover:bg-surface-container-low"}`}
             >
               {rotulo}

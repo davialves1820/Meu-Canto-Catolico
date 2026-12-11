@@ -107,7 +107,7 @@ export default async function NoticiasPage({ searchParams }: PropsPaginaNoticias
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <main className="flex-1">
+      <div className="flex-1">
         <section className="relative overflow-hidden bg-surface-container-low py-16 md:py-24">
           <div
             className="absolute inset-0 opacity-[0.03] pointer-events-none"
@@ -132,7 +132,7 @@ export default async function NoticiasPage({ searchParams }: PropsPaginaNoticias
             <NoticiasContent busca={busca} fonte={fonte} />
           </Suspense>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

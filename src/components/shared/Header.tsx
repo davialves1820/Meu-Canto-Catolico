@@ -80,7 +80,7 @@ const Header = () => {
           aria-label="Meu Canto Católico — Página Inicial"
         >
           <Church size={24} className="text-strong" />
-          <h1 className="font-sans text-[14px] leading-[20px] tracking-[0.2em] font-bold uppercase text-strong">MEU CANTO CATÓLICO</h1>
+          <span className="font-sans text-[14px] leading-[20px] tracking-[0.2em] font-bold uppercase text-strong">MEU CANTO CATÓLICO</span>
         </Link>
 
         <div className="flex items-center gap-1 md:gap-8">

@@ -15,7 +15,7 @@ function ListaSecoes({ slug, secoes }: { slug: string; secoes: DivisaoCatecismo[
             href={hrefDivisao(slug, s)}
             className="flex gap-2 rounded-md py-0.5 font-body text-sm text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span className="w-7 shrink-0 text-right text-[11px] font-bold text-primary/60 pt-px">{s.rotulo}.</span>
+            <span className="w-7 shrink-0 text-right text-[12px] font-bold text-primary/60 pt-px">{s.rotulo}.</span>
             <span>{s.titulo}</span>
           </Link>
         </li>
@@ -31,7 +31,7 @@ function SecoesRecolhidas({ slug, secoes }: { slug: string; secoes: DivisaoCatec
   }
   return (
     <details className="group/secoes mt-1" suppressHydrationWarning>
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded font-body text-[10px] font-bold uppercase tracking-[0.15em] text-primary/70 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded font-body text-[11px] font-bold uppercase tracking-[0.15em] text-primary/70 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
         <ChevronDown size={12} aria-hidden="true" className="transition-transform group-open/secoes:rotate-180" />
         {secoes.length} tópico{secoes.length !== 1 ? "s" : ""}
       </summary>
@@ -50,7 +50,7 @@ function ItemDivisao({ slug, divisao }: { slug: string; divisao: DivisaoCatecism
         href={hrefDivisao(slug, divisao)}
         className="group/div block rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
-        <span className="block font-body text-[10px] font-bold uppercase tracking-[0.2em] text-primary/70">
+        <span className="block font-body text-[11px] font-bold uppercase tracking-[0.2em] text-primary/70">
           {divisao.rotulo} · §{divisao.inicio}
         </span>
         <span className="block font-heading text-base text-foreground group-hover/div:text-primary transition-colors leading-snug">
@@ -73,7 +73,7 @@ function ItemDivisao({ slug, divisao }: { slug: string; divisao: DivisaoCatecism
                 href={hrefDivisao(slug, p)}
                 className="group/par flex gap-2 rounded-md font-body text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <span className="w-5 shrink-0 text-right text-[11px] font-bold text-primary/60 pt-px">{p.rotulo.replace("Parágrafo ", "")}.</span>
+                <span className="w-5 shrink-0 text-right text-[12px] font-bold text-primary/60 pt-px">{p.rotulo.replace("Parágrafo ", "")}.</span>
                 <span className="text-foreground/80 group-hover/par:text-primary transition-colors">{p.titulo}</span>
               </Link>
               <SecoesRecolhidas slug={slug} secoes={p.subdivisoes} />
@@ -99,7 +99,7 @@ function CapituloCard({ capitulo }: { capitulo: ResumoCapitulo }) {
           {capitulo.titulo}
         </Link>
       </h3>
-      <p className="font-body text-[10px] font-bold text-muted-foreground/60 uppercase tracking-[0.2em]">
+      <p className="font-body text-[11px] font-bold text-muted-foreground/60 uppercase tracking-[0.2em]">
         §{capitulo.inicio}–{capitulo.fim} · {quantidade} parágrafo{quantidade !== 1 ? "s" : ""}
         {capitulo.divisoes.length > 0 && (
           <span className="text-primary/70">

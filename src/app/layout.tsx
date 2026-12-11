@@ -170,6 +170,12 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA_ESCURO }} />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} ${ebGaramond.variable} ${montserrat.variable} ${crimsonText.variable} antialiased bg-background text-foreground min-h-screen flex flex-col`}>
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-strong focus:px-4 focus:py-2 focus:font-semibold focus:text-on-strong"
+        >
+          Pular para o conteúdo
+        </a>
         <div className="liturgical-bg" aria-hidden="true">
           <span />
           <span />
@@ -179,7 +185,7 @@ export default function RootLayout({
         <JsonLd data={websiteJsonLd} />
         <AuthProvider>
           <Header />
-          <main className="flex-1">
+          <main id="conteudo" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
           <Footer />

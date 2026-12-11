@@ -1,19 +1,24 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, Book, BookMarked } from "lucide-react";
-import { CHAVE_PROGRESSO_CATECISMO } from "@/lib/client/hooks/catecismo/useProgressoCatecismo";
+import { useSession } from "next-auth/react";
+import { ArrowRight, Book, BookMarked, Cross, FlameKindling, type LucideIcon } from "lucide-react";
+import {
+  CHAVE_BIBLIA,
+  CHAVE_CATECISMO,
+  interpretarProgresso,
+  type EntradaArmazenada,
+  type NovenaBasica,
+  type TipoAtalho,
+} from "@/lib/client/continuarLeitura";
 
-const CHAVE_BIBLIA = "progresso-biblia";
-
-interface Atalho {
-  href: string;
-  rotulo: string;
-  titulo: string;
-  dataHora: number;
-  Icone: typeof Book;
-}
+const ICONES: Record<TipoAtalho, LucideIcon> = {
+  biblia: Book,
+  catecismo: BookMarked,
+  rosario: Cross,
+  novena: FlameKindling,
+};
 
 // O snapshot é uma string (estável entre leituras iguais); o parse fica no useMemo.
 function assinar(aoMudar: () => void) {
@@ -21,84 +26,71 @@ function assinar(aoMudar: () => void) {
   return () => window.removeEventListener("storage", aoMudar);
 }
 
-function lerBruto() {
+function lerArmazenamento(): string {
+  const vazio: EntradaArmazenada = { biblia: null, catecismo: null, devocoes: [] };
   try {
-    return `${localStorage.getItem(CHAVE_BIBLIA) ?? ""}\u0000${localStorage.getItem(CHAVE_PROGRESSO_CATECISMO) ?? ""}`;
+    const entrada: EntradaArmazenada = {
+      ...vazio,
+      biblia: localStorage.getItem(CHAVE_BIBLIA),
+      catecismo: localStorage.getItem(CHAVE_CATECISMO),
+    };
+    for (let i = 0; i < localStorage.length; i++) {
+      const chave = localStorage.key(i);
+      if (chave && (chave.startsWith("novena-progresso:") || chave.startsWith("rosario-progresso"))) {
+        entrada.devocoes.push([chave, localStorage.getItem(chave) ?? ""]);
+      }
+    }
+    return JSON.stringify(entrada);
   } catch {
-    return "";
+    return JSON.stringify(vazio);
   }
 }
 
-function interpretar(bruto: string): Atalho[] {
-  const [biblia, catecismo] = bruto.split("\u0000");
-  const atalhos: Atalho[] = [];
+/** Atalhos para retomar a Bíblia, o Catecismo, um terço ou uma novena em andamento; some se não houver nenhum. */
+export default function ContinuarLeitura({ novenas }: { novenas: NovenaBasica[] }) {
+  const { data: sessao, status } = useSession();
+  const dono = sessao?.user?.id ?? null;
 
-  try {
-    const b = biblia ? JSON.parse(biblia) : null;
-    if (b && typeof b.nomeLivro === "string" && Number.isInteger(b.capitulo)) {
-      atalhos.push({
-        href: `/biblia/${encodeURIComponent(b.nomeLivro)}/${b.capitulo}`,
-        rotulo: "Bíblia",
-        titulo: `${b.nomeLivro} ${b.capitulo}`,
-        dataHora: Number(b.dataHora) || 0,
-        Icone: Book,
-      });
-    }
-  } catch {
-    // dado corrompido: ignora
-  }
+  const lerAgora = useCallback(() => lerArmazenamento(), []);
+  const bruto = useSyncExternalStore(assinar, lerAgora, () => "");
 
-  try {
-    const c = catecismo ? JSON.parse(catecismo) : null;
-    if (c && typeof c.slug === "string" && typeof c.titulo === "string") {
-      atalhos.push({
-        href: `/catecismo/${encodeURIComponent(c.slug)}`,
-        rotulo: "Catecismo",
-        titulo: c.titulo,
-        dataHora: Number(c.dataHora) || 0,
-        Icone: BookMarked,
-      });
-    }
-  } catch {
-    // dado corrompido: ignora
-  }
-
-  return atalhos.sort((a, b) => b.dataHora - a.dataHora);
-}
-
-/** Atalhos para retomar a última leitura da Bíblia e do Catecismo; some se não houver nenhuma. */
-export default function ContinuarLeitura() {
-  const bruto = useSyncExternalStore(assinar, lerBruto, () => "");
-  const atalhos = useMemo(() => interpretar(bruto), [bruto]);
+  const atalhos = useMemo(
+    () => (bruto ? interpretarProgresso(JSON.parse(bruto) as EntradaArmazenada, novenas, dono, status !== "loading") : []),
+    [bruto, novenas, dono, status]
+  );
 
   if (atalhos.length === 0) return null;
 
   return (
     <section className="px-5 md:px-16 pt-4 pb-2" aria-labelledby="continuar-leitura">
       <h2 id="continuar-leitura" className="text-[12px] font-semibold text-primary uppercase tracking-[0.3em] mb-4">
-        Continuar leitura
+        Continuar de onde parei
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {atalhos.map(({ href, rotulo, titulo, Icone }) => (
-          <Link
-            key={href}
-            href={href}
-            className="group flex items-center gap-4 p-5 bg-card border border-primary/30 hover:border-primary transition-colors"
-          >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <Icone size={20} aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-semibold uppercase tracking-widest text-faint">{rotulo}</span>
-              <span className="block truncate font-heading text-xl text-foreground">{titulo}</span>
-            </span>
-            <ArrowRight
-              size={18}
-              aria-hidden="true"
-              className="shrink-0 text-primary motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
-            />
-          </Link>
-        ))}
+        {atalhos.map(({ tipo, href, rotulo, titulo, detalhe }) => {
+          const Icone = ICONES[tipo];
+          return (
+            <Link
+              key={`${tipo}:${href}`}
+              href={href}
+              className="group flex items-center gap-4 p-5 bg-card border border-primary/30 hover:border-primary transition-colors"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Icone size={20} aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[12px] font-semibold uppercase tracking-widest text-faint">{rotulo}</span>
+                <span className="block truncate font-heading text-xl text-foreground">{titulo}</span>
+                {detalhe && <span className="block truncate font-body-sm text-on-surface-variant">{detalhe}</span>}
+              </span>
+              <ArrowRight
+                size={18}
+                aria-hidden="true"
+                className="shrink-0 text-primary motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+              />
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

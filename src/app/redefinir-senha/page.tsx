@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 export default function RedefinirSenhaPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <main className="flex-1 py-12 md:py-20 px-5 md:px-16">
+      <div className="flex-1 py-12 md:py-20 px-5 md:px-16">
         <Breadcrumb items={[{ label: "Redefinir senha" }]} className="max-w-md mx-auto mb-8" />
 
         <div className="max-w-md mx-auto bg-surface-container-lowest border border-secondary/10 rounded-2xl shadow-xl p-8 sm:p-12">
@@ -29,7 +29,7 @@ export default function RedefinirSenhaPage() {
             <RedefinirSenhaForm />
           </Suspense>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

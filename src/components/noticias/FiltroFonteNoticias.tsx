@@ -36,7 +36,7 @@ export default function FiltroFonteNoticias({ fonteAtiva }: Props) {
             type="button"
             onClick={() => handleFonte(opt.value)}
             aria-pressed={isActive}
-            className={`px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all border ${isActive
+            className={`px-6 py-2 rounded-full text-[11px] font-bold uppercase tracking-widest transition-all border ${isActive
               ? "bg-primary text-primary-foreground border-primary shadow-sm"
               : "bg-transparent text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary"
               }`}

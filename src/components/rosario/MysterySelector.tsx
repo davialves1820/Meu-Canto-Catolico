@@ -37,7 +37,7 @@ export function MysterySelector({
           >
             {recomendadoHoje && (
               <span
-                className="absolute -top-2 -right-2 rounded-full bg-primary px-2 py-0.5 font-label-sm text-[9px] text-primary-foreground shadow-sm"
+                className="absolute -top-2 -right-2 rounded-full bg-primary px-2 py-0.5 font-label-sm text-[11px] text-primary-foreground shadow-sm"
                 aria-label="Recomendado para hoje"
               >
                 hoje
@@ -47,7 +47,7 @@ export function MysterySelector({
               {grupo.emoji}
             </span>
             <span className="font-body-sm font-semibold leading-tight">{grupo.nome.replace("Mistérios ", "")}</span>
-            <span className={`font-label-sm text-[10px] ${ativo ? "opacity-80" : "text-faint"}`}>
+            <span className={`font-label-sm text-[11px] ${ativo ? "opacity-80" : "text-faint"}`}>
               {grupo.dias.map(abreviar).join(" · ")}
             </span>
           </button>

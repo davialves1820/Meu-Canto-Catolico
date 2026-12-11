@@ -215,7 +215,7 @@ export default function CadastroForm() {
           <label htmlFor="senha" className="block font-label-sm text-on-surface uppercase tracking-wider">
             Senha
           </label>
-          <span className={`font-label-sm text-[11px] ${forca.cor}`}>{forca.label}</span>
+          <span className={`font-label-sm text-[12px] ${forca.cor}`}>{forca.label}</span>
         </div>
         <div className="relative flex items-center">
           <Lock size={18} className="absolute left-4 text-outline pointer-events-none" aria-hidden="true" />

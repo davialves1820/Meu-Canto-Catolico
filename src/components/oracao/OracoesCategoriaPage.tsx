@@ -74,7 +74,7 @@ export default function OracoesCategoriaPage({ slug }: OracoesCategoriaPageProps
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <main className="flex-1 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-16">
+      <div className="flex-1 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-16">
         <HeroCategoria nomeCat={nomeCat} config={config} quantidadeOracoes={oracoes.length} />
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
@@ -101,7 +101,7 @@ export default function OracoesCategoriaPage({ slug }: OracoesCategoriaPageProps
             )}
           </div>
         </div>
-      </main>
+      </div>
 
       {oracaoSelecionada && indiceSelecionado !== null && (
         <DetalheOracao

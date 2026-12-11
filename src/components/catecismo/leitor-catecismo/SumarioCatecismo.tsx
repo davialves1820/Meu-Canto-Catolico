@@ -24,7 +24,7 @@ function DivisoesCapituloAtual({ divisoes, t, aoFechar }: { divisoes: DivisaoCat
             onClick={aoFechar}
             className={`block rounded-lg px-2 py-1.5 text-[13px] font-body leading-snug transition-all hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${t.texto}`}
           >
-            <span className="mr-1.5 text-[10px] font-bold text-primary/70">{/^[IVX]+$/.test(d.rotulo) ? `${d.rotulo}.` : d.rotulo}</span>
+            <span className="mr-1.5 text-[11px] font-bold text-primary/70">{/^[IVX]+$/.test(d.rotulo) ? `${d.rotulo}.` : d.rotulo}</span>
             {d.titulo}
           </a>
           {d.subdivisoes.some((s) => !/^[IVX]+$/.test(s.rotulo)) && (
@@ -92,7 +92,7 @@ export default function SumarioCatecismo({ t, indice, slugAtual, estaAberto, aoF
             <nav className="p-4 space-y-6">
               {indice.map((parte) => (
                 <div key={parte.numero}>
-                  <p className="px-3 mb-2 font-body text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
+                  <p className="px-3 mb-2 font-body text-[11px] font-bold uppercase tracking-[0.25em] text-primary">
                     {parte.rotulo || parte.titulo}
                   </p>
                   {parte.rotulo && (
@@ -112,7 +112,7 @@ export default function SumarioCatecismo({ t, indice, slugAtual, estaAberto, aoF
                             }`}
                           >
                             <span>{cap.titulo}</span>
-                            <span className={`shrink-0 text-[10px] font-bold ${atual ? "opacity-80" : "opacity-50"}`}>
+                            <span className={`shrink-0 text-[11px] font-bold ${atual ? "opacity-80" : "opacity-50"}`}>
                               {cap.inicio}–{cap.fim}
                             </span>
                           </Link>

@@ -128,7 +128,7 @@ export default async function PaginaDetalheNovena({ params }: PropsPaginaDetalhe
                 <div key={c.label} className="flex gap-3">
                   <div className="mt-1 text-primary/60">{c.icone}</div>
                   <div>
-                    <span className="block font-label-sm text-[10px] text-on-surface-variant opacity-60">{c.label}</span>
+                    <span className="block font-label-sm text-[11px] text-on-surface-variant opacity-60">{c.label}</span>
                     <span className="font-body-md text-on-surface font-medium">{c.valor}</span>
                   </div>
                 </div>
@@ -137,7 +137,7 @@ export default async function PaginaDetalheNovena({ params }: PropsPaginaDetalhe
             {santo && (
               <Link
                 href={`/santos/${santo.slug}`}
-                className="inline-flex items-center gap-1.5 mt-8 font-label-sm text-[11px] text-secondary hover:text-primary transition-colors"
+                className="inline-flex items-center gap-1.5 mt-8 font-label-sm text-[12px] text-secondary hover:text-primary transition-colors"
               >
                 Conheça a vida de {santo.nome}
                 <ChevronRight size={14} aria-hidden="true" />

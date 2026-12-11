@@ -74,7 +74,7 @@ export default function CalendarioGridView({
                   className={`w-full h-1 ${classeFundoCor(cor)}`}
                   title={main.nome}
                 />
-                <span className="hidden md:block text-[10px] leading-tight font-body-md text-on-surface-variant line-clamp-1">
+                <span className="hidden md:block text-[11px] leading-tight font-body-md text-on-surface-variant line-clamp-1">
                   {main.nome}
                 </span>
               </div>

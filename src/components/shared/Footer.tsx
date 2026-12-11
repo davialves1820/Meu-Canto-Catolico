@@ -36,7 +36,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Links do rodapé">
-            <h2 className="font-label-sm text-[11px] uppercase tracking-widest text-primary mb-4">
+            <h2 className="font-label-sm text-[12px] uppercase tracking-widest text-primary mb-4">
               Explorar
             </h2>
             <ul className="grid grid-cols-2 gap-x-10 gap-y-3">
@@ -52,10 +52,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-primary/10 text-center">
-          <p className="font-label-sm text-[11px] text-on-surface-variant">
+          <p className="font-label-sm text-[12px] text-on-surface-variant">
             © {new Date().getFullYear()} {siteConfig.name}. Todos os direitos reservados.
           </p>
-          <p className="mt-2 font-label-sm text-[11px] text-on-surface-variant">
+          <p className="mt-2 font-label-sm text-[12px] text-on-surface-variant">
             Desenvolvido por{" "}
             <a
               href="https://site-davi-five.vercel.app/"

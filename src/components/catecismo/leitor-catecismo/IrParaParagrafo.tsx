@@ -43,7 +43,7 @@ export default function IrParaParagrafo({ t, estaAberto, totalParagrafos, aoIrPa
               }
             }}
           >
-            <label htmlFor="ir-para-paragrafo" className={`text-[10px] font-bold font-body uppercase tracking-[0.2em] opacity-60 ${t.muted}`}>
+            <label htmlFor="ir-para-paragrafo" className={`text-[11px] font-bold font-body uppercase tracking-[0.2em] opacity-60 ${t.muted}`}>
               Ir para o parágrafo
             </label>
             <input

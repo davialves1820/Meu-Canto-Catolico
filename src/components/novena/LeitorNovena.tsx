@@ -64,7 +64,7 @@ export default function LeitorNovena({ novena }: PropsLeitorNovena) {
     <div className="space-y-10">
       {novena.versoes.length > 1 && (
         <div>
-          <p className="font-label-sm text-[10px] text-on-surface-variant opacity-70 mb-3">Versão da novena</p>
+          <p className="font-label-sm text-[11px] text-on-surface-variant opacity-70 mb-3">Versão da novena</p>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Versão da novena">
             {novena.versoes.map((v) => (
               <button
@@ -108,7 +108,7 @@ export default function LeitorNovena({ novena }: PropsLeitorNovena) {
       <section aria-label="Dias da novena">
         <div className="flex items-end justify-between gap-4 mb-4">
           <div>
-            <p className="font-label-sm text-[10px] text-on-surface-variant opacity-70">Seu progresso</p>
+            <p className="font-label-sm text-[11px] text-on-surface-variant opacity-70">Seu progresso</p>
             <p className="font-body-md text-on-surface">
               <strong className="text-primary">{rezados.size}</strong> de {total} dias rezados
             </p>
@@ -118,7 +118,7 @@ export default function LeitorNovena({ novena }: PropsLeitorNovena) {
               type="button"
               onClick={reiniciar}
               disabled={!pronto}
-              className="inline-flex items-center gap-1.5 font-label-sm text-[11px] text-on-surface-variant hover:text-primary transition-colors"
+              className="inline-flex items-center gap-1.5 font-label-sm text-[12px] text-on-surface-variant hover:text-primary transition-colors"
             >
               <RotateCcw size={13} aria-hidden="true" />
               Recomeçar

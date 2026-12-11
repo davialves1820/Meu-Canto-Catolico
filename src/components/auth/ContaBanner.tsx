@@ -58,7 +58,7 @@ export default function ContaBanner({ nomeInicial, email, avatarUrlInicial, memb
             <div>
               <h1 className="font-headline-lg text-on-surface">{nome}</h1>
               <p className="font-body-sm text-on-surface-variant mt-0.5">{email}</p>
-              <p className="font-label-sm text-[11px] text-outline uppercase tracking-wider mt-1">
+              <p className="font-label-sm text-[12px] text-outline uppercase tracking-wider mt-1">
                 Membro desde {membroDesde}
               </p>
             </div>

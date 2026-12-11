@@ -33,7 +33,7 @@ export default function LiturgiaView({ liturgia, insights }: { liturgia: Liturgi
           >
             <div className="flex items-center gap-4 mb-2">
               <div className="w-12 h-[1px] bg-primary/30"></div>
-              <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-primary">Liturgia Diária</span>
+              <span className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary">Liturgia Diária</span>
               <div className="w-12 h-[1px] bg-primary/30"></div>
             </div>
 
@@ -41,12 +41,12 @@ export default function LiturgiaView({ liturgia, insights }: { liturgia: Liturgi
               {liturgia.liturgia}
             </h1>
 
-            <p className="font-body text-[10px] font-bold text-muted-foreground/60 uppercase tracking-[0.3em]">{liturgia.data}</p>
+            <p className="font-body text-[11px] font-bold text-muted-foreground/60 uppercase tracking-[0.3em]">{liturgia.data}</p>
 
             {insights && (
               <a
                 href="#exegese-meditacao"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-primary/30 bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-primary/30 bg-primary/5 text-primary text-[11px] font-bold uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-all"
               >
                 <Sparkles size={14} aria-hidden="true" />
                 Ver Exegese &amp; Meditação
@@ -86,7 +86,7 @@ export default function LiturgiaView({ liturgia, insights }: { liturgia: Liturgi
 
                 {/* Orações do Dia */}
                 <div className="bg-card/50 backdrop-blur-sm border border-border/40 p-10 rounded-3xl shadow-xl shadow-foreground/5 space-y-10">
-                  <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary border-b border-border/40 pb-6">
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary border-b border-border/40 pb-6">
                     Orações do Dia
                   </h3>
                   {[
@@ -95,7 +95,7 @@ export default function LiturgiaView({ liturgia, insights }: { liturgia: Liturgi
                     { label: "Depois da Comunhão", text: liturgia.comunhao },
                   ].map(({ label, text }) => (
                     <div key={label} className="space-y-4">
-                      <h4 className="text-[9px] font-bold uppercase tracking-widest text-primary/60">
+                      <h4 className="text-[11px] font-bold uppercase tracking-widest text-primary/60">
                         {label}
                       </h4>
                       <p className="text-base text-foreground/80 leading-relaxed font-reading italic">
@@ -109,14 +109,14 @@ export default function LiturgiaView({ liturgia, insights }: { liturgia: Liturgi
                 <div className="bg-pearl/40 backdrop-blur-sm border border-primary/10 p-10 rounded-3xl shadow-xl shadow-primary/5 space-y-10">
                   <div className="flex items-center gap-3 border-b border-primary/10 pb-6">
                     <Quote size={16} aria-hidden="true" className="text-primary" />
-                    <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground">Antífonas</h3>
+                    <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-foreground">Antífonas</h3>
                   </div>
                   {[
                     { label: "Entrada", text: liturgia.antifonas.entrada },
                     { label: "Comunhão", text: liturgia.antifonas.comunhao },
                   ].map(({ label, text }) => (
                     <div key={label} className="space-y-4">
-                      <h4 className="text-[9px] font-bold uppercase tracking-widest text-primary/60">
+                      <h4 className="text-[11px] font-bold uppercase tracking-widest text-primary/60">
                         {label}
                       </h4>
                       <p className="text-base text-foreground/80 leading-relaxed font-reading italic">

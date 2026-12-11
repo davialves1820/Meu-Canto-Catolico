@@ -18,7 +18,7 @@ export default function ItemVersiculo({
       aria-label={`Versículo ${versiculo.versiculo}`}
     >
       <span
-        className={`mt-2 shrink-0 text-[10px] font-body font-bold select-none w-6 text-right ${t.muted} opacity-40 group-hover:opacity-100 transition-opacity`}
+        className={`mt-2 shrink-0 text-[11px] font-body font-bold select-none w-6 text-right ${t.muted} opacity-40 group-hover:opacity-100 transition-opacity`}
       >
         {versiculo.versiculo}
       </span>

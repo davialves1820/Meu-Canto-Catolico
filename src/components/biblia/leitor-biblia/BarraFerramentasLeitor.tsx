@@ -44,7 +44,7 @@ export default function BarraFerramentasLeitor({
 
         <div>
           <p className={`font-heading font-medium text-lg leading-tight ${t.texto}`}>{nomeLivro}</p>
-          <p className={`text-[10px] font-body font-bold uppercase tracking-widest opacity-60 ${t.muted}`}>
+          <p className={`text-[11px] font-body font-bold uppercase tracking-widest opacity-60 ${t.muted}`}>
             Capítulo {numeroCapitulo} · {quantidadeVersiculos} Versículos
           </p>
         </div>

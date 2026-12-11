@@ -103,7 +103,7 @@ export function InstallAppBanner() {
             </p>
             <button
               onClick={handleInstall}
-              className="mt-3 rounded-full bg-strong px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-on-strong transition-colors hover:bg-primary"
+              className="mt-3 rounded-full bg-strong px-4 py-2 text-[12px] font-bold uppercase tracking-widest text-on-strong transition-colors hover:bg-primary"
             >
               Instalar
             </button>

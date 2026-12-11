@@ -101,7 +101,7 @@ export default async function PaginaSantos({ searchParams }: PropsPaginaSantos) 
         </p>
         <Link
           href="/santos/calendario"
-          className="inline-flex items-center gap-2 mt-4 text-[11px] font-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors"
+          className="inline-flex items-center gap-2 mt-4 text-[12px] font-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors"
         >
           <CalendarDays size={14} />
           Ver calendário dos santos

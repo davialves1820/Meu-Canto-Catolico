@@ -19,7 +19,7 @@ export function BooksGrid({ title, subtitle, books }: PropsBooksGrid) {
         </div>
         <button 
           onClick={() => setShowAll(!showAll)}
-          className="font-body text-[10px] font-bold text-primary uppercase tracking-widest hover:underline underline-offset-4"
+          className="font-body text-[11px] font-bold text-primary uppercase tracking-widest hover:underline underline-offset-4"
         >
           {showAll ? "Ver menos" : `Ver todos os ${books.length} livros`}
         </button>

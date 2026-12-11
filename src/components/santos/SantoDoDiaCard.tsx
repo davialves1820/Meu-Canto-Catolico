@@ -31,7 +31,7 @@ export default function SantoDoDiaCard({ santos }: { santos: Santo[] }) {
       />
 
       {/* Image */}
-      <div className="relative w-full md:w-56 aspect-[3/2] md:aspect-auto shrink-0 overflow-hidden bg-surface">
+      <div className="relative w-full md:w-56 aspect-[3/2] md:aspect-auto shrink-0 overflow-hidden bg-surface-container-low">
         {santo.imagem_url ? (
           <Image
             src={santo.imagem_url}
@@ -62,7 +62,7 @@ export default function SantoDoDiaCard({ santos }: { santos: Santo[] }) {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Sparkles size={13} className="text-primary/60" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/60">
+              <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary/60">
                 {santo.tipo}
               </span>
             </div>
@@ -77,7 +77,7 @@ export default function SantoDoDiaCard({ santos }: { santos: Santo[] }) {
                 >
                   <ChevronLeft size={14} />
                 </button>
-                <span className="text-[10px] font-bold text-primary/50 tabular-nums w-10 text-center">
+                <span className="text-[11px] font-bold text-primary/50 tabular-nums w-10 text-center">
                   {indice + 1} / {santos.length}
                 </span>
                 <button
@@ -99,7 +99,7 @@ export default function SantoDoDiaCard({ santos }: { santos: Santo[] }) {
 
           {/* Feast day */}
           {santo.data_festa && (
-            <p className="text-[11px] font-bold uppercase tracking-widest text-primary/50 mb-5">
+            <p className="text-[12px] font-bold uppercase tracking-widest text-primary/50 mb-5">
               {santo.data_festa}
             </p>
           )}
@@ -114,7 +114,7 @@ export default function SantoDoDiaCard({ santos }: { santos: Santo[] }) {
 
         {/* CTA */}
         <div className="mt-8 flex items-center gap-3">
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary group-hover:gap-4 transition-all flex items-center gap-2">
+          <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-primary group-hover:gap-4 transition-all flex items-center gap-2">
             Ler hagiografia
             <ChevronRight
               size={14}
