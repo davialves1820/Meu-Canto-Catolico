@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Book, Sparkles, Link2 } from "lucide-react";
 import { PropsDetalheOracao } from "@/types/oracao";
 import { useFocusTrap } from "@/lib/client/hooks/utils/useFocusTrap";
+import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
+import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
 
 function TextoOracao({ text, title }: { text: string; title: string }) {
   const paragraphs = text.split(/\n\n+/);
@@ -119,6 +121,12 @@ export default function DetalheOracao({
             >
               <ChevronRight size={20} />
             </button>
+            <BotaoCompartilhar
+              variante="icone"
+              caminho={`/oracoes/${prayer.slug}`}
+              titulo={prayer.titulo}
+              texto={resumirParaCompartilhar(prayer.texto)}
+            />
             <Link
               href={`/oracoes/${prayer.slug}`}
               className="p-2 hover:bg-black/5 rounded-full transition-colors text-on-surface-variant"

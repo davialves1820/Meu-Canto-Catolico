@@ -6,6 +6,8 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import ReadingSection from "./ReadingSection";
 import PsalmSection from "./PsalmSection";
 import LiturgiaInsightsCard from "./LiturgiaInsightsCard";
+import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
+import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
 
 const sectionVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -43,15 +45,21 @@ export default function LiturgiaView({ liturgia, insights }: { liturgia: Liturgi
 
             <p className="font-body text-[11px] font-bold text-muted-foreground/60 uppercase tracking-[0.3em]">{liturgia.data}</p>
 
-            {insights && (
-              <a
-                href="#exegese-meditacao"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-primary/30 bg-primary/5 text-primary text-[11px] font-bold uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-all"
-              >
-                <Sparkles size={14} aria-hidden="true" />
-                Ver Exegese &amp; Meditação
-              </a>
-            )}
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {insights && (
+                <a
+                  href="#exegese-meditacao"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-primary/30 bg-primary/5 text-primary text-[11px] font-bold uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-all"
+                >
+                  <Sparkles size={14} aria-hidden="true" />
+                  Ver Exegese &amp; Meditação
+                </a>
+              )}
+              <BotaoCompartilhar
+                titulo={`${liturgia.liturgia} — Evangelho ${liturgia.evangelho.referencia}`}
+                texto={`Evangelho ${liturgia.evangelho.referencia}: “${resumirParaCompartilhar(liturgia.evangelho.texto)}”`}
+              />
+            </div>
           </motion.div>
 
           {/* Main grid */}
