@@ -12,11 +12,10 @@ import BuscaGlobal from "@/components/shared/BuscaGlobal";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 
 const NAV = [
-  { label: "Início", href: "/" },
+  { label: "Sobre", href: "/sobre" },
   { label: "Recursos", href: "/recursos" },
   { label: "Bíblia", href: "/biblia" },
   { label: "Liturgia", href: "/liturgia" },
-  { label: "Orações", href: "/oracoes" },
   { label: "Notícias", href: "/noticias" },
 ] as const;
 

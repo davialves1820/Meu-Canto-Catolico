@@ -8,6 +8,8 @@ export const siteConfig = {
   url: "https://www.meucantocatolico.com.br",
   description:
     "Portal católico com Liturgia Diária, Bíblia, Santos, Orações, Calendário Litúrgico e conteúdos da Igreja Católica.",
+  /** Repositório público do projeto, para quem quiser contribuir. */
+  github: "https://github.com/davialves1820/Meu-Canto-Catolico",
   locale: "pt_BR",
   themeColor: "#c9a84c",
   backgroundColor: "#fbf9f4",
