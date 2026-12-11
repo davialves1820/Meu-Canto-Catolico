@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { CONFIG_CAT, Oracao } from "@/types/oracao";
+import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
+import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
 
 interface PropsPaginaOracao {
   oracao: Oracao;
@@ -27,7 +29,15 @@ export default function PaginaOracao({ oracao, relacionadas }: PropsPaginaOracao
           <Sparkles size={16} aria-hidden="true" />
           <span className="font-label-sm">{oracao.categoria}</span>
         </div>
-        <h1 className="font-headline-xl text-4xl md:text-headline-xl text-primary mb-10">{oracao.titulo}</h1>
+        <h1 className="font-headline-xl text-4xl md:text-headline-xl text-primary mb-6">{oracao.titulo}</h1>
+        <div className="mb-10">
+          <BotaoCompartilhar
+            caminho={`/oracoes/${oracao.slug}`}
+            titulo={oracao.titulo}
+            texto={resumirParaCompartilhar(paragrafos[0])}
+            className="py-2 px-4"
+          />
+        </div>
         <div className="space-y-8">
           {paragrafos.map((para, i) => (
             <p

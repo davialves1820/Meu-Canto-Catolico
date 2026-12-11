@@ -9,6 +9,8 @@ import SantoDoDia from "@/components/santos/SantoDoDia";
 import NovenasDoDia from "@/components/novena/NovenasDoDia";
 import ExegeseButton from "@/components/liturgia/ExegeseButton";
 import ContinuarLeitura from "@/components/home/ContinuarLeitura";
+import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
+import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
 import { Leaf, Sparkles, BookOpenText, Book, ArrowRight, Newspaper, Compass, FlameKindling, Users, Cross } from "lucide-react";
 import { Suspense } from "react";
 import { SantoDoDiaSkeleton } from "@/components/ui/skeletons";
@@ -88,6 +90,13 @@ export default async function Home() {
                   <Suspense fallback={null}>
                     <ExegeseButton liturgia={liturgia} />
                   </Suspense>
+
+                  <BotaoCompartilhar
+                    caminho="/liturgia"
+                    titulo={`${liturgia.liturgia} — Evangelho ${liturgia.evangelho.referencia}`}
+                    texto={`Evangelho ${liturgia.evangelho.referencia}: “${resumirParaCompartilhar(liturgia.evangelho.texto)}”`}
+                    className="px-10 py-4 text-[13px] tracking-[0.2em]"
+                  />
                 </div>
               </div>
             ) : (
