@@ -17,7 +17,7 @@ export default function CartaoNovena({ novena, detalhe, diaAtual }: PropsCartaoN
             src={novena.imagem_url}
             alt={`Imagem de ${novena.santo}`}
             fill
-            className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+            className="w-full h-full object-cover transition-all duration-500 motion-safe:group-hover:scale-105"
             style={{ objectPosition: novena.posicao_imagem ?? "center" }}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             unoptimized

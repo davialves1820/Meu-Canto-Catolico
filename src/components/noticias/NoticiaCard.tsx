@@ -13,7 +13,7 @@ export default function NoticiaCard({ noticia }: { noticia: Noticia }) {
             src={noticia.imagem}
             alt={noticia.titulo}
             fill
-            className="object-cover transition-all duration-1000 group-hover:scale-110"
+            className="object-cover transition-all duration-1000 motion-safe:group-hover:scale-110"
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">

@@ -89,7 +89,7 @@ export default function CalendarioView({ calendarioInicial, devocoes }: PropsVis
           <div className="mt-12 flex flex-wrap gap-8 items-center justify-center p-8 ghost-border rounded-lg bg-surface">
             {[
               { cor: "bg-green-700", label: "Tempo Comum" },
-              { cor: "bg-white border border-outline-variant", label: "Festas e Solenidades" },
+              { cor: "bg-card border border-outline-variant", label: "Festas e Solenidades" },
               { cor: "bg-red-700", label: "Paixão e Mártires" },
               { cor: "bg-purple-700", label: "Penitência e Advento" },
             ].map(({ cor, label }) => (

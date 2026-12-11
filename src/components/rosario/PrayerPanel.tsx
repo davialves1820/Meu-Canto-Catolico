@@ -4,64 +4,89 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen } from "lucide-react";
 import type { PropsPrayerPanel } from "@/types/rosario";
 import { tituloOracoesForaDasDezenas } from "@/lib/rosario/sequencia";
-import { PrayerCard } from "./PrayerCard";
+import { corDoTextoSobre } from "@/lib/rosario/cores";
+import { ContasDaEtapa } from "./ContasDaEtapa";
 
-export function PrayerPanel({ grupo, passo, oracao, tamanhoFonte }: PropsPrayerPanel) {
-  if (!passo || !oracao) {
-    return (
-      <div className="rounded-2xl border border-[#c9a84c]/25 bg-white p-6 text-center">
-        <p aria-hidden="true" className="mb-3 text-3xl">
-          {grupo.emoji}
-        </p>
-        <h3 className="font-heading text-xl font-semibold mb-2 text-primary">{grupo.nome}</h3>
-        <p className="font-body-md text-on-surface-variant">{grupo.descricao}</p>
-        <p className="mt-4 font-body-sm text-on-surface-variant">
-          Toque em &ldquo;Sinal da Cruz&rdquo; na lista ao lado, ou no botão Começar, para iniciar.
-        </p>
-      </div>
-    );
-  }
-
-  const misterio = passo.grupoIndex !== undefined ? grupo.misterios[passo.grupoIndex] : null;
-  const tituloSecao = misterio ? null : tituloOracoesForaDasDezenas(passo);
+/** Palco do terço: mistério e meditação, contas da etapa e o texto da oração atual. */
+export function PrayerPanel({
+  grupo,
+  passo,
+  oracao,
+  tamanhoFonte,
+  secao,
+  passoIndex,
+  concluidos,
+  onSelecionarPasso,
+}: PropsPrayerPanel) {
+  const misterio = passo?.grupoIndex !== undefined ? grupo.misterios[passo.grupoIndex] : null;
+  const titulo = misterio
+    ? `${misterio.numero}º Mistério — ${misterio.nome}`
+    : passo
+      ? tituloOracoesForaDasDezenas(passo)
+      : grupo.nome;
 
   return (
-    <div className="rounded-2xl border border-[#c9a84c]/25 bg-white p-5 space-y-4">
-      <div>
+    <div className="rounded-2xl border border-primary/25 bg-card p-5 md:p-8 space-y-6">
+      <header className="text-center">
         <p className="font-label-sm text-secondary">{grupo.nome}</p>
+        <h2 className="mt-1 font-heading text-2xl md:text-3xl font-semibold text-primary">{titulo}</h2>
         {misterio ? (
-          <>
-            <h3 className="font-heading text-xl font-semibold mt-1 text-primary">
-              {misterio.numero}º Mistério — {misterio.nome}
-            </h3>
-            <p className="mt-0.5 font-body-sm italic text-on-surface-variant">Fruto: {misterio.fruto}</p>
-          </>
+          <p className="mt-1 font-body-sm italic text-on-surface-variant">Fruto: {misterio.fruto}</p>
         ) : (
-          <h3 className="font-heading text-xl font-semibold mt-1 text-primary">{tituloSecao}</h3>
+          !passo && <p className="mt-2 font-body-md text-on-surface-variant">{grupo.descricao}</p>
+        )}
+      </header>
+
+      {misterio && (
+        <div
+          className="flex gap-3 rounded-xl border p-4"
+          style={{
+            backgroundColor: `color-mix(in srgb, ${grupo.cor} 12%, transparent)`,
+            borderColor: `color-mix(in srgb, ${grupo.cor} 35%, transparent)`,
+          }}
+        >
+          <BookOpen size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+          <p className="font-body-sm leading-relaxed text-on-surface">{misterio.meditacao}</p>
+        </div>
+      )}
+
+      <ContasDaEtapa
+        secao={secao}
+        passoIndex={passoIndex}
+        concluidos={concluidos}
+        corDestaque={grupo.cor}
+        corTextoDestaque={corDoTextoSobre(grupo.cor)}
+        onSelecionarPasso={onSelecionarPasso}
+      />
+
+      <div aria-live="polite" className="border-t border-border pt-6">
+        {!passo || !oracao ? (
+          <p className="text-center font-body-md text-on-surface-variant">
+            Toque em <strong>Começar</strong> para iniciar o terço, ou escolha uma conta acima.
+          </p>
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={passo.ordem}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+            >
+              <p className="text-center font-label-sm text-secondary">Rezando agora</p>
+              <h3 className="mt-1 mb-4 text-center font-heading text-xl font-semibold text-on-surface">
+                {passo.rotulo}
+              </h3>
+              <p
+                className="whitespace-pre-line font-reading leading-relaxed text-on-surface"
+                style={{ fontSize: `${tamanhoFonte}px` }}
+              >
+                {oracao.texto}
+              </p>
+            </motion.div>
+          </AnimatePresence>
         )}
       </div>
-
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={misterio ? `${misterio.numero}` : tituloSecao}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2 }}
-        >
-          {misterio && (
-            <div className="flex gap-2 rounded-lg border border-[#c9a84c]/25 p-3 mb-4" style={{ backgroundColor: grupo.bgCor }}>
-              <BookOpen size={16} className="mt-0.5 shrink-0" style={{ color: grupo.cor }} aria-hidden="true" />
-              <p className="font-body-sm leading-relaxed text-on-surface">{misterio.meditacao}</p>
-            </div>
-          )}
-
-          <p className="mb-1.5 font-label-sm text-secondary">Rezando agora</p>
-          <p className="mb-3 font-body-sm font-semibold text-on-surface">{passo.rotulo}</p>
-
-          <PrayerCard oracao={oracao} tamanhoFonte={tamanhoFonte} />
-        </motion.div>
-      </AnimatePresence>
     </div>
   );
 }

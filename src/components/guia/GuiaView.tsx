@@ -24,7 +24,7 @@ export default function GuiaView() {
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Ex.: documentos para casamento, padrinho, hospital..."
             aria-label="Buscar no guia"
-            className="w-full rounded-full border border-outline-variant bg-white py-3.5 pl-12 pr-12 font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary transition-colors"
+            className="w-full rounded-full border border-outline-variant bg-card py-3.5 pl-12 pr-12 font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary transition-colors"
           />
           {buscando && (
             <button
@@ -89,7 +89,7 @@ export default function GuiaView() {
                   <Link
                     key={artigo.slug}
                     href={`/guia/${artigo.slug}`}
-                    className="group flex flex-col gap-3 rounded-2xl border border-primary/30 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                    className="group flex flex-col gap-3 rounded-2xl border border-primary/30 bg-card p-6 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-md"
                   >
                     <span className="font-label-sm text-[10px] uppercase tracking-widest text-secondary">{artigo.tema}</span>
                     <h3 className="font-heading text-xl font-semibold text-primary">{artigo.titulo}</h3>

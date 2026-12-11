@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, EB_Garamond, Montserrat } from "next/font/google";
+import { Geist, Geist_Mono, EB_Garamond, Montserrat, Crimson_Text } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -26,11 +26,23 @@ const geistMono = Geist_Mono({
 const ebGaramond = EB_Garamond({
   variable: "--font-eb-garamond",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Fonte do leitor (Bíblia, Catecismo, novenas): antes vinha de um @import bloqueante do CSS.
+const crimsonText = Crimson_Text({
+  variable: "--font-crimson",
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -127,7 +139,10 @@ const websiteJsonLd = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#c9a84c",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#c9a84c" },
+    { media: "(prefers-color-scheme: dark)", color: "#171412" },
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -139,6 +154,8 @@ export const viewport: Viewport = {
 // (ex.: a home) define o próprio. O teto mantém atualizado o ano do rodapé.
 export const revalidate = 604800;
 
+const SCRIPT_TEMA_ESCURO = `(function(){try{var t=localStorage.getItem("tema");if(t==="escuro"||(t!=="claro"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
@@ -149,8 +166,10 @@ export default function RootLayout({
         {/* Síncrono de propósito: aplica a cor do dia antes da pintura, sem piscar o tema padrão. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/tema-liturgico.js" />
+        {/* Tema claro/escuro: também antes da pintura. Sem escolha salva, segue o sistema. */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA_ESCURO }} />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${ebGaramond.variable} ${montserrat.variable} antialiased bg-[#fbf9f4] text-[#1b1c19] min-h-screen flex flex-col`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${ebGaramond.variable} ${montserrat.variable} ${crimsonText.variable} antialiased bg-background text-foreground min-h-screen flex flex-col`}>
         <div className="liturgical-bg" aria-hidden="true">
           <span />
           <span />

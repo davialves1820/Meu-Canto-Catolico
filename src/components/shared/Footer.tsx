@@ -19,13 +19,13 @@ const LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-primary/10 bg-[#fbf9f4]">
+    <footer className="border-t border-primary/10 bg-background">
       <div className="container mx-auto px-5 md:px-16 py-14">
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
           <div className="max-w-sm">
             <Link href="/" className="flex items-center gap-3 group" aria-label={`${siteConfig.name} — Página Inicial`}>
-              <Church size={22} className="text-[#000000]" aria-hidden="true" />
-              <span className="font-sans text-[13px] leading-[20px] tracking-[0.2em] font-bold uppercase text-[#000000]">
+              <Church size={22} className="text-strong" aria-hidden="true" />
+              <span className="font-sans text-[13px] leading-[20px] tracking-[0.2em] font-bold uppercase text-strong">
                 {siteConfig.name}
               </span>
             </Link>

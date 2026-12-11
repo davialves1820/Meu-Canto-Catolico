@@ -41,7 +41,7 @@ function Sheet({
       animate={{ y: 0 }}
       exit={{ y: "100%" }}
       transition={{ type: "spring", damping: 30, stiffness: 320 }}
-      className="fixed lg:hidden inset-x-0 bottom-0 z-50 rounded-t-3xl border-t border-outline-variant/30 bg-white shadow-[0_-20px_50px_-15px_rgba(0,0,0,0.15)] overflow-hidden"
+      className="fixed lg:hidden inset-x-0 bottom-0 z-50 rounded-t-3xl border-t border-outline-variant/30 bg-card shadow-[0_-20px_50px_-15px_rgba(0,0,0,0.15)] overflow-hidden"
       role="dialog"
       aria-label="Detalhes litúrgicos do dia"
       style={{ maxHeight: "90vh" }}

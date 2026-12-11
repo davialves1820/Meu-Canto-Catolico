@@ -223,7 +223,7 @@ export default function PaginaBuscaBiblia() {
 
               {results.length === 0 && (
                 <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-16 space-y-3">
-                  <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto" style={{ background: "hsl(var(--secondary))" }}>
+                  <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto" style={{ background: "hsl(var(--surface-high))" }}>
                     <Search size={26} className="text-muted-foreground/40" />
                   </div>
                   <p className="font-heading text-lg font-semibold text-foreground/40">Nenhum versículo encontrado</p>

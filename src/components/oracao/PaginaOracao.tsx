@@ -59,7 +59,7 @@ export default function PaginaOracao({ oracao, relacionadas }: PropsPaginaOracao
               <li key={o.slug}>
                 <Link
                   href={`/oracoes/${o.slug}`}
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-outline-variant/40 bg-white px-5 py-4 hover:border-primary transition-colors"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-outline-variant/40 bg-card px-5 py-4 hover:border-primary transition-colors"
                 >
                   <span className="font-body-md text-on-surface group-hover:text-primary transition-colors">{o.titulo}</span>
                   <ChevronRight size={16} className="shrink-0 text-on-surface-variant group-hover:text-primary" aria-hidden="true" />

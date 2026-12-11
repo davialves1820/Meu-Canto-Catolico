@@ -26,7 +26,7 @@ export default function OracoesSidebar({ currentCat }: { currentCat?: string }) 
                   : "text-on-surface-variant hover:bg-surface-container-low"
               } px-6 py-5 flex items-center gap-4 transition-all duration-200 group`}
             >
-              <span className={`transition-transform duration-200 ${isActive ? "scale-110" : "group-hover:scale-110 text-outline-variant"}`}>
+              <span className={`transition-transform duration-200 ${isActive ? "scale-110" : "motion-safe:group-hover:scale-110 text-outline-variant"}`}>
                 {sidebarIcons[cat] || <Sparkles className="w-5 h-5" />}
               </span>
               <span className="font-label-md">{cat}</span>
@@ -36,7 +36,7 @@ export default function OracoesSidebar({ currentCat }: { currentCat?: string }) 
       </nav>
 
       {/* Daily Inspiration Card */}
-      <div className="mt-8 p-8 bg-primary text-white rounded-2xl relative overflow-hidden shadow-md group">
+      <div className="mt-8 p-8 bg-primary text-primary-foreground rounded-2xl relative overflow-hidden shadow-md group">
         <div className="relative z-10">
           <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mb-6">
             <Quote className="w-5 h-5 text-secondary-fixed" />

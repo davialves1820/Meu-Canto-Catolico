@@ -13,7 +13,7 @@ export default function Error({ error, reset, }: {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
       <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 border border-border"
-        style={{ background: "hsl(var(--secondary))", color: "hsl(var(--crimson-light))" }}>
+        style={{ background: "hsl(var(--surface-high))", color: "hsl(var(--crimson-light))" }}>
         <AlertCircle size={28} aria-hidden="true" />
       </div>
       <h2 className="font-heading text-3xl font-bold text-foreground mb-4">

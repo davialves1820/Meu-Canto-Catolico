@@ -9,6 +9,7 @@ import type { CapituloComContexto, ItemCabecalho as TipoItemCabecalho, ResumoPar
 import { usePreferenciasLeitor } from "@/lib/client/hooks/biblia/usePreferenciasLeitor";
 import { useDestaqueVersiculo } from "@/lib/client/hooks/biblia/useDestaqueVersiculo";
 import { useNavegacaoCatecismo } from "@/lib/client/hooks/catecismo/useNavegacaoCatecismo";
+import { useProgressoCatecismo } from "@/lib/client/hooks/catecismo/useProgressoCatecismo";
 import PainelConfiguracoes from "@/components/biblia/leitor-biblia/PainelConfiguracoes";
 import BarraProgressoLeitor from "@/components/biblia/leitor-biblia/BarraProgressoLeitor";
 import BarraFerramentasCatecismo from "./BarraFerramentasCatecismo";
@@ -40,6 +41,8 @@ export default function LeitorCatecismo({ dados, indice, totalParagrafos, paragr
   const { tamanhoFonte, tema, setTamanhoFonte, setTema } = usePreferenciasLeitor();
   const { versiculoDestaque, destacarVersiculo, refsVersiculo } = useDestaqueVersiculo(paragrafoDestaque, 0);
   const { direcaoEntrada, navegar, manipuladoresToque } = useNavegacaoCatecismo({ anterior, proximo });
+
+  useProgressoCatecismo(capitulo.slug, capitulo.titulo);
 
   const todosCapitulos = indice.flatMap((p) => p.capitulos);
   const posicao = todosCapitulos.findIndex((c) => c.slug === capitulo.slug);

@@ -89,9 +89,9 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
     : null;
 
   return (
-    <div className="bg-[#fbf9f4] text-[#1b1c19] min-h-screen">
+    <div className="bg-background text-foreground min-h-screen">
       {articleJsonLd && <JsonLd data={articleJsonLd} />}
-      <div className="w-full bg-[#f5f3ee] border-b border-[#d0c4be]/20 pt-8 pb-12">
+      <div className="w-full bg-surface border-b border-border/20 pt-8 pb-12">
         <div className="max-w-container-max mx-auto px-margin-desktop w-full">
           {breadcrumbItems && <Breadcrumb items={breadcrumbItems} className="mb-6" />}
           <Link
@@ -101,7 +101,7 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
             <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
             {backLabel}
           </Link>
-          <h1 className="font-headline-xl text-headline-xl text-[#000000]">{title}</h1>
+          <h1 className="font-headline-xl text-headline-xl text-strong">{title}</h1>
         </div>
       </div>
       <div className="max-w-container-max mx-auto px-margin-desktop py-16">
@@ -109,8 +109,8 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
 
           {/* Desktop Table of Contents (Sidebar) */}
           {toc.length > 0 && (
-            <aside className="lg:w-80 shrink-0 lg:sticky lg:top-8 bg-[#f5f3ee] border border-[#d0c4be]/30 rounded-xl p-6 shadow-sm hidden lg:block max-h-[85vh] overflow-y-auto custom-scrollbar">
-              <h4 className="font-headline-md text-xl text-[#000000] mb-4 border-b border-[#d0c4be]/30 pb-3 flex items-center">
+            <aside className="lg:w-80 shrink-0 lg:sticky lg:top-8 bg-surface border border-border/30 rounded-xl p-6 shadow-sm hidden lg:block max-h-[85vh] overflow-y-auto custom-scrollbar">
+              <h4 className="font-headline-md text-xl text-strong mb-4 border-b border-border/30 pb-3 flex items-center">
                 Nesta página
               </h4>
               <nav className="flex flex-col space-y-3">
@@ -118,7 +118,7 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
                   <a
                     key={i}
                     href={`#${heading.id}`}
-                    className={`text-sm transition-colors hover:text-primary leading-snug ${heading.level === 2 ? 'font-semibold text-[#4d4540] mt-2' : 'pl-4 text-[#736a65]'
+                    className={`text-sm transition-colors hover:text-primary leading-snug ${heading.level === 2 ? 'font-semibold text-soft mt-2' : 'pl-4 text-faint'
                       }`}
                   >
                     {heading.text}
@@ -129,25 +129,25 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
           )}
 
           {/* Main Article Container */}
-          <div className="flex-1 w-full max-w-4xl bg-[#ffffff] shadow-[0_10px_40px_-10px_rgba(201,168,76,0.15)] border border-[#c9a84c]/30 rounded-2xl p-8 md:p-16 lg:p-20 relative overflow-hidden">
+          <div className="flex-1 w-full max-w-4xl bg-card shadow-[0_10px_40px_-10px_rgba(201,168,76,0.15)] border border-[#c9a84c]/30 rounded-2xl p-8 md:p-16 lg:p-20 relative overflow-hidden">
             {/* Subtle decoration in corners */}
             <div className="absolute top-0 left-0 w-24 h-24 border-t border-l border-[#c9a84c]/20 rounded-tl-2xl m-4 pointer-events-none"></div>
             <div className="absolute bottom-0 right-0 w-24 h-24 border-b border-r border-[#c9a84c]/20 rounded-br-2xl m-4 pointer-events-none"></div>
 
             {/* Mobile Table of Contents */}
             {toc.length > 0 && (
-              <details className="lg:hidden mb-12 bg-[#f5f3ee] border border-[#d0c4be]/30 rounded-xl p-6 shadow-sm group">
-                <summary className="font-headline-md text-lg text-[#000000] cursor-pointer font-semibold list-none flex items-center justify-between">
+              <details className="lg:hidden mb-12 bg-surface border border-border/30 rounded-xl p-6 shadow-sm group">
+                <summary className="font-headline-md text-lg text-strong cursor-pointer font-semibold list-none flex items-center justify-between">
                   <div className="flex items-center">
                     Nesta página
                   </div>
                 </summary>
-                <nav className="flex flex-col space-y-3 mt-4 pt-4 border-t border-[#d0c4be]/30">
+                <nav className="flex flex-col space-y-3 mt-4 pt-4 border-t border-border/30">
                   {toc.map((heading, i) => (
                     <a
                       key={i}
                       href={`#${heading.id}`}
-                      className={`text-sm transition-colors hover:text-primary leading-snug ${heading.level === 2 ? 'font-semibold text-[#4d4540]' : 'pl-4 text-[#736a65]'
+                      className={`text-sm transition-colors hover:text-primary leading-snug ${heading.level === 2 ? 'font-semibold text-soft' : 'pl-4 text-faint'
                         }`}
                     >
                       {heading.text}
@@ -159,12 +159,12 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
 
             <article className="
               prose prose-stone lg:prose-xl max-w-none
-              prose-p:font-body-lg prose-p:text-[#4d4540] prose-p:leading-relaxed prose-p:mb-6 prose-p:text-justify
+              prose-p:font-body-lg prose-p:text-soft prose-p:leading-relaxed prose-p:mb-6 prose-p:text-justify
               prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-a:font-semibold
-              prose-strong:text-[#000000] prose-strong:font-semibold
-              prose-blockquote:border-l-4 prose-blockquote:border-[#c9a84c] prose-blockquote:bg-[#fbf9f4] prose-blockquote:px-8 prose-blockquote:py-6 prose-blockquote:italic prose-blockquote:text-[#584400] prose-blockquote:rounded-r-xl prose-blockquote:shadow-sm prose-blockquote:my-10
+              prose-strong:text-strong prose-strong:font-semibold
+              prose-blockquote:border-l-4 prose-blockquote:border-[#c9a84c] prose-blockquote:bg-background prose-blockquote:px-8 prose-blockquote:py-6 prose-blockquote:italic prose-blockquote:text-[#584400] prose-blockquote:rounded-r-xl prose-blockquote:shadow-sm prose-blockquote:my-10
               prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6
-              prose-li:marker:text-[#c9a84c] prose-li:text-[#4d4540] prose-li:mb-2
+              prose-li:marker:text-[#c9a84c] prose-li:text-soft prose-li:mb-2
               prose-hr:border-[#c9a84c]/30 prose-hr:my-12
               [&>p:first-of-type]:first-letter:float-left [&>p:first-of-type]:first-letter:text-7xl [&>p:first-of-type]:first-letter:font-headline-xl [&>p:first-of-type]:first-letter:text-primary [&>p:first-of-type]:first-letter:pr-4 [&>p:first-of-type]:first-letter:-mt-2 [&>p:first-of-type]:first-letter:mb-[-12px]
             ">
@@ -173,11 +173,11 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
                   // Demovido para h2: o h1 da página já é exibido no cabeçalho (título curto),
                   // evitar dois <h1> mantém a hierarquia de headings correta para SEO/acessibilidade.
                   h1: ({ children, ...props }) => (
-                    <h2 className="font-headline-xl text-4xl text-center mb-12 text-[#000000]" {...props}>{children}</h2>
+                    <h2 className="font-headline-xl text-4xl text-center mb-12 text-strong" {...props}>{children}</h2>
                   ),
                   h2: ({ children, ...props }) => {
                     const text = extractText(children);
-                    return <h3 id={generateId(text)} className="font-headline-lg text-3xl mt-16 mb-6 border-b border-[#d0c4be]/30 pb-4 text-[#000000] scroll-mt-[100px]" {...props}>{children}</h3>;
+                    return <h3 id={generateId(text)} className="font-headline-lg text-3xl mt-16 mb-6 border-b border-border/30 pb-4 text-strong scroll-mt-[100px]" {...props}>{children}</h3>;
                   },
                   h3: ({ children, ...props }) => {
                     const text = extractText(children);
@@ -199,7 +199,7 @@ export function MarkdownPage({ content, title, backHref, backLabel, description,
               </ReactMarkdown>
             </article>
 
-            <div className="mt-16 pt-8 border-t border-[#d0c4be]/30 text-sm text-[#736a65]">{fonte}</div>
+            <div className="mt-16 pt-8 border-t border-border/30 text-sm text-faint">{fonte}</div>
           </div>
         </div>
       </div>

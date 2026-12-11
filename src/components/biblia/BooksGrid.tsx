@@ -46,7 +46,7 @@ export function BooksGrid({ title, subtitle, books }: PropsBooksGrid) {
             className="bg-pearl/50 border border-primary/10 border-dashed p-8 rounded-2xl flex flex-col items-center justify-center group cursor-pointer hover:bg-pearl transition-all hover:border-primary/30 min-h-[140px]"
           >
             <span className="font-body text-xs font-bold text-primary uppercase tracking-widest mb-2">Ver menos</span>
-            <ChevronUp className="w-4 h-4 text-primary opacity-50 group-hover:opacity-100 group-hover:-translate-y-1 transition-all" />
+            <ChevronUp className="w-4 h-4 text-primary opacity-50 group-hover:opacity-100 motion-safe:group-hover:-translate-y-1 transition-all" />
           </button>
         )}
       </div>

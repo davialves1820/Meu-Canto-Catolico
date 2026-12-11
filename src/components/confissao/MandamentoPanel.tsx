@@ -6,7 +6,7 @@ import { PerguntaItem } from "./PerguntaItem";
 
 export function MandamentoPanel({ mandamento, perguntas, marcados, onAlternar }: PropsMandamentoPanel) {
   return (
-    <div className="rounded-2xl border border-[#c9a84c]/25 bg-white p-5">
+    <div className="rounded-2xl border border-[#c9a84c]/25 bg-card p-5">
       <p className="font-label-sm text-secondary">{mandamento.rotulo}</p>
       <h3 className="font-heading text-xl font-semibold mt-1 text-primary">{mandamento.titulo}</h3>
       <p className="mt-0.5 mb-4 font-body-sm italic text-on-surface-variant">{mandamento.resumo}</p>

@@ -41,7 +41,7 @@ function CartaoSanto({ santo }: PropsCartaoSanto) {
             src={santo.imagem_url}
             alt={`Imagem de ${santo.nome}`}
             fill
-            className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+            className="w-full h-full object-cover transition-all duration-500 motion-safe:group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             unoptimized
           />

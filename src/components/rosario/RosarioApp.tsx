@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { PartyPopper, Sparkles } from "lucide-react";
 import misteriosData from "@/data/misterios.json";
 import type { GrupoMisterio } from "@/types/rosario";
 import { obterOracao, misterioDeHoje } from "@/config/rosario";
-import { gerarSequenciaRosario } from "@/lib/rosario/sequencia";
+import { agruparPorSecao, gerarSequenciaRosario } from "@/lib/rosario/sequencia";
+import { corDoTextoSobre } from "@/lib/rosario/cores";
 import { useRosarioProgresso } from "@/lib/client/hooks/rosario/useRosarioProgresso";
 import { useRosarioPreferencias } from "@/lib/client/hooks/rosario/useRosarioPreferencias";
-import { PrayerList } from "./PrayerList";
 import { PrayerPanel } from "./PrayerPanel";
 import { MysterySelector } from "./MysterySelector";
 import { ProgressBar } from "./ProgressBar";
+import { EtapasTerco } from "./EtapasTerco";
+import { Ferramentas } from "./Ferramentas";
 import { Controls } from "./Controls";
 
 const GRUPOS = misteriosData.grupos as GrupoMisterio[];
@@ -21,31 +23,48 @@ export function RosarioApp() {
   const slugDeHoje = useMemo(() => misterioDeHoje(), []);
   const preferencias = useRosarioPreferencias();
   const progresso = useRosarioProgresso(slugDeHoje);
+  const [finalizado, setFinalizado] = useState(false);
 
   const grupoAtual = GRUPOS.find((g) => g.slug === progresso.misterioSlug) ?? GRUPOS[0];
   const sequencia = useMemo(() => gerarSequenciaRosario(grupoAtual), [grupoAtual]);
+  const secoes = useMemo(() => agruparPorSecao(sequencia, grupoAtual), [sequencia, grupoAtual]);
 
   const total = sequencia.length;
-  const passoAtual = progresso.passoIndex >= 0 ? sequencia[progresso.passoIndex] : null;
+  const iniciado = progresso.passoIndex >= 0;
+  const passoAtual = iniciado ? sequencia[progresso.passoIndex] : null;
   const oracaoAtual = passoAtual ? obterOracao(passoAtual.tipo) : null;
-  const concluido = progresso.passoIndex === total - 1 && progresso.concluidos.has(progresso.passoIndex);
+  const ultimo = progresso.passoIndex === total - 1;
+  // Sem passo iniciado, o palco mostra a primeira etapa (orações iniciais).
+  const secaoAtual = secoes.find((s) => s.itens.some((i) => i.indice === progresso.passoIndex)) ?? secoes[0];
+
+  const concluirTerco = () => setFinalizado(true);
+  const reiniciar = () => {
+    setFinalizado(false);
+    progresso.reiniciar();
+  };
+  const selecionarMisterio = (slug: GrupoMisterio["slug"]) => {
+    setFinalizado(false);
+    progresso.selecionarMisterio(slug);
+  };
 
   // Atalhos de teclado: setas para navegar entre as orações
   useEffect(() => {
     const aoTeclar = (e: KeyboardEvent) => {
       const alvo = e.target as HTMLElement;
-      if (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA") return;
+      if (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA" || finalizado) return;
       if (e.key === "ArrowRight") progresso.avancar(total);
       if (e.key === "ArrowLeft") progresso.voltar();
     };
     window.addEventListener("keydown", aoTeclar);
     return () => window.removeEventListener("keydown", aoTeclar);
-  }, [progresso, total]);
+  }, [progresso, total, finalizado]);
+
+  const nomeSalvo = GRUPOS.find((g) => g.slug === progresso.progressoSalvo?.misterioSlug)?.nome;
 
   return (
-    <div className="min-h-screen bg-[#fbf9f4]">
+    <div className="min-h-screen bg-background">
       {!preferencias.modoFoco && (
-        <section className="relative overflow-hidden bg-surface-container-low py-16 md:py-24">
+        <section className="relative overflow-hidden bg-surface-container-low py-10 md:py-16">
           <div
             className="absolute inset-0 opacity-[0.03] pointer-events-none"
             style={{
@@ -55,25 +74,29 @@ export function RosarioApp() {
           />
           <div className="relative max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
             <p className="font-label-sm mb-2 text-secondary">Oração Interativa</p>
-            <h1 className="font-headline-xl text-primary mb-6">Santo Rosário</h1>
+            <h1 className="font-headline-xl text-primary mb-4">Santo Rosário</h1>
             <p className="font-body-lg text-on-surface-variant max-w-xl mx-auto leading-relaxed">
-              Acompanhe o terço oração por oração. Escolha os mistérios do dia e reze no seu ritmo.
+              Reze o terço oração por oração, no seu ritmo. Hoje, tradicionalmente, rezam-se os{" "}
+              <strong className="text-primary">
+                {GRUPOS.find((g) => g.slug === slugDeHoje)?.nome ?? "mistérios"}
+              </strong>
+              .
             </p>
           </div>
         </section>
       )}
 
-      <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12">
-        {progresso.progressoSalvo && progresso.passoIndex === -1 && (
-          <div className="mb-6 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-[#c9a84c]/25 bg-white px-5 py-3">
+      {/* pb-28: espaço para a barra fixa de navegação no celular */}
+      <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6 md:py-10 pb-28 md:pb-12 space-y-6">
+        {progresso.progressoSalvo && !iniciado && (
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-primary/25 bg-card px-5 py-3">
             <p className="font-body-sm text-on-surface">
-              Você tinha uma oração em andamento nos {" "}
-              <strong>{GRUPOS.find((g) => g.slug === progresso.progressoSalvo?.misterioSlug)?.nome}</strong>.
+              Você tinha uma oração em andamento nos <strong>{nomeSalvo}</strong>.
             </p>
             <button
               type="button"
               onClick={progresso.continuarDeOndeParou}
-              className="shrink-0 rounded-lg bg-primary px-4 py-1.5 font-body-sm font-semibold text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+              className="shrink-0 rounded-lg bg-primary px-4 py-2 font-body-sm font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Continuar de onde parei
             </button>
@@ -81,57 +104,67 @@ export function RosarioApp() {
         )}
 
         {!preferencias.modoFoco && (
-          <div className="mb-8">
-            <MysterySelector
-              grupos={GRUPOS}
-              misterioSlug={progresso.misterioSlug}
-              slugRecomendadoHoje={slugDeHoje}
-              onSelecionar={progresso.selecionarMisterio}
-            />
-          </div>
+          <MysterySelector
+            grupos={GRUPOS}
+            misterioSlug={progresso.misterioSlug}
+            slugRecomendadoHoje={slugDeHoje}
+            onSelecionar={selecionarMisterio}
+          />
         )}
 
-        <div className="mb-6">
-          <ProgressBar concluidosCount={progresso.concluidos.size} total={total} />
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-8 items-start">
-          <div className="rounded-2xl border border-[#c9a84c]/25 bg-white p-4 md:p-6">
-            <PrayerList
-              sequencia={sequencia}
-              grupo={grupoAtual}
-              passoIndex={progresso.passoIndex}
-              concluidos={progresso.concluidos}
-              onSelecionarPasso={progresso.selecionarPasso}
-            />
-          </div>
-
-          <div className="lg:sticky lg:top-8">
-            <PrayerPanel
-              grupo={grupoAtual}
-              passo={passoAtual}
-              oracao={oracaoAtual}
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="min-w-[12rem] flex-1">
+              <ProgressBar concluidosCount={progresso.concluidos.size} total={total} />
+            </div>
+            <Ferramentas
+              modoFoco={preferencias.modoFoco}
+              podeContinuar={!!progresso.progressoSalvo}
+              iniciado={iniciado}
               tamanhoFonte={preferencias.tamanhoFonte}
+              onAumentarFonte={preferencias.aumentarFonte}
+              onDiminuirFonte={preferencias.diminuirFonte}
+              onAlternarModoFoco={preferencias.alternarModoFoco}
+              onReiniciar={reiniciar}
+              onContinuar={progresso.continuarDeOndeParou}
             />
           </div>
+
+          <EtapasTerco
+            secoes={secoes}
+            passoIndex={progresso.passoIndex}
+            concluidos={progresso.concluidos}
+            corDestaque={grupoAtual.cor}
+            corTextoDestaque={corDoTextoSobre(grupoAtual.cor)}
+            onSelecionarPasso={progresso.selecionarPasso}
+          />
         </div>
 
-        <div className="mt-8">
+        <div className="mx-auto max-w-3xl space-y-6">
+          <PrayerPanel
+            grupo={grupoAtual}
+            passo={passoAtual}
+            oracao={oracaoAtual}
+            tamanhoFonte={preferencias.tamanhoFonte}
+            secao={secaoAtual}
+            passoIndex={progresso.passoIndex}
+            concluidos={progresso.concluidos}
+            onSelecionarPasso={progresso.selecionarPasso}
+          />
+
           <Controls
             temAnterior={progresso.passoIndex > 0}
-            temProxima={progresso.passoIndex < total - 1}
-            iniciado={progresso.passoIndex >= 0}
-            podeContinuar={!!progresso.progressoSalvo}
+            ultimo={ultimo}
+            iniciado={iniciado}
             onProxima={() => progresso.avancar(total)}
             onAnterior={progresso.voltar}
-            onReiniciar={progresso.reiniciar}
-            onContinuar={progresso.continuarDeOndeParou}
+            onConcluir={concluirTerco}
           />
         </div>
       </div>
 
       <AnimatePresence>
-        {concluido && (
+        {finalizado && (
           <motion.div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
             initial={{ opacity: 0 }}
@@ -146,9 +179,9 @@ export function RosarioApp() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 22 }}
-              className="max-w-sm w-full rounded-2xl border border-[#c9a84c]/25 bg-white p-8 text-center shadow-xl"
+              className="max-w-sm w-full rounded-2xl border border-primary/25 bg-card p-8 text-center shadow-xl"
             >
-              <PartyPopper className="mx-auto mb-3 text-[#c9a84c]" size={40} aria-hidden="true" />
+              <PartyPopper className="mx-auto mb-3 text-primary" size={40} aria-hidden="true" />
               <h2 className="font-heading text-2xl font-semibold mb-2 text-primary">Terço concluído!</h2>
               <p className="font-body-sm mb-6 text-on-surface-variant">
                 <Sparkles className="inline-block -mt-0.5 mr-1" size={14} aria-hidden="true" />
@@ -157,18 +190,18 @@ export function RosarioApp() {
               <div className="flex flex-col gap-2">
                 <button
                   type="button"
-                  onClick={progresso.reiniciar}
-                  className="rounded-lg bg-primary px-4 py-2 font-body-sm font-semibold text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                  onClick={reiniciar}
+                  className="rounded-lg bg-primary px-4 py-2.5 font-body-sm font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   Rezar novamente
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    progresso.reiniciar();
+                    reiniciar();
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className="rounded-lg border border-secondary/20 px-4 py-2 font-body-sm font-semibold text-on-surface hover:bg-secondary/5"
+                  className="rounded-lg border border-border px-4 py-2.5 font-body-sm font-semibold text-on-surface hover:bg-pearl"
                 >
                   Escolher outro mistério
                 </button>
