@@ -159,7 +159,7 @@ export default async function PaginaDetalheSanto({ params }: PropsPaginaDetalheS
               </div>
             </div>
             {novenas.length > 0 && (
-              <div className="bg-white p-8 rounded-2xl border border-[#c9a84c]/30">
+              <div className="bg-card p-8 rounded-2xl border border-[#c9a84c]/30">
                 <p className="font-label-sm text-primary mb-4 flex items-center gap-2">
                   <FlameKindling size={14} aria-hidden="true" />
                   {novenas.length > 1 ? "Rezar as novenas" : "Rezar a novena"}

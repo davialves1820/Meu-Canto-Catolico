@@ -9,6 +9,7 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { useSession } from "next-auth/react";
 import { RECURSOS } from "@/config/recursos";
 import BuscaGlobal from "@/components/shared/BuscaGlobal";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 
 const NAV = [
   { label: "Início", href: "/" },
@@ -67,8 +68,8 @@ const Header = () => {
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 border-b ${scrolled
-        ? "bg-[#fbf9f4]/98 backdrop-blur-md shadow-sm border-primary/20"
-        : "bg-[#fbf9f4]/95 backdrop-blur-sm border-primary/10"
+        ? "bg-background/98 backdrop-blur-md shadow-sm border-primary/20"
+        : "bg-background/95 backdrop-blur-sm border-primary/10"
         }`}
     >
       <div className="container mx-auto flex items-center justify-between py-4 px-5 md:px-16">
@@ -79,8 +80,8 @@ const Header = () => {
           className="flex items-center gap-3 group focus-visible:outline-none rounded-lg"
           aria-label="Meu Canto Católico — Página Inicial"
         >
-          <Church size={24} className="text-[#000000]" />
-          <h1 className="font-sans text-[14px] leading-[20px] tracking-[0.2em] font-bold uppercase text-[#000000]">MEU CANTO CATÓLICO</h1>
+          <Church size={24} className="text-strong" />
+          <h1 className="font-sans text-[14px] leading-[20px] tracking-[0.2em] font-bold uppercase text-strong">MEU CANTO CATÓLICO</h1>
         </Link>
 
         <div className="flex items-center gap-1 md:gap-8">
@@ -105,8 +106,8 @@ const Header = () => {
                     aria-haspopup="true"
                     aria-controls="recursos-menu"
                     className={`flex items-center gap-1 relative py-1 text-[12px] uppercase tracking-widest font-bold transition-all duration-300 focus-visible:outline-none ${active
-                      ? "text-[#000000] border-b-2 border-primary"
-                      : "text-[#4d4540] font-medium hover:text-primary"
+                      ? "text-strong border-b-2 border-primary"
+                      : "text-soft font-medium hover:text-primary"
                       }`}
                   >
                     {label}
@@ -127,7 +128,7 @@ const Header = () => {
                         animate="open"
                         exit="closed"
                         transition={{ duration: 0.18, ease: "easeOut" }}
-                        className="absolute left-1/2 top-full z-50 mt-3 w-[560px] -translate-x-1/2 rounded-2xl border border-[#c9a84c]/25 bg-white p-6 shadow-xl"
+                        className="absolute left-1/2 top-full z-50 mt-3 w-[560px] -translate-x-1/2 rounded-2xl border border-[#c9a84c]/25 bg-card p-6 shadow-xl"
                       >
                         <p className="font-heading text-lg font-semibold text-primary">Recursos</p>
                         <p className="mt-1 mb-5 font-body-sm text-on-surface-variant">
@@ -177,8 +178,8 @@ const Header = () => {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={`relative py-1 text-[12px] uppercase tracking-widest font-bold transition-all duration-300 focus-visible:outline-none ${active
-                  ? "text-[#000000] border-b-2 border-primary"
-                  : "text-[#4d4540] font-medium hover:text-primary"
+                  ? "text-strong border-b-2 border-primary"
+                  : "text-soft font-medium hover:text-primary"
                   }`}
               >
                 {label}
@@ -190,10 +191,12 @@ const Header = () => {
 
         <BuscaGlobal />
 
+        <ThemeToggle />
+
         <Link
           href={sessao ? "/conta" : "/entrar"}
           aria-label={sessao ? "Minha conta" : "Entrar"}
-          className="flex items-center gap-2 p-2 rounded-lg text-[#1b1c19] hover:bg-[#f0eee9] transition-colors focus-visible:outline-none"
+          className="flex items-center gap-2 p-2 rounded-lg text-foreground hover:bg-pearl transition-colors focus-visible:outline-none"
         >
           {sessao?.user?.image ? (
             <span className="relative w-6 h-6 rounded-full overflow-hidden block">
@@ -210,7 +213,7 @@ const Header = () => {
           aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="md:hidden p-2 rounded-lg text-[#1b1c19] hover:bg-[#f0eee9] transition-colors focus-visible:outline-none"
+          className="md:hidden p-2 rounded-lg text-foreground hover:bg-pearl transition-colors focus-visible:outline-none"
         >
           <AnimatePresence mode="wait" initial={false}>
             {menuOpen ? (
@@ -238,7 +241,7 @@ const Header = () => {
             animate="open"
             exit="closed"
             transition={{ duration: 0.22, ease: "easeInOut" }}
-            className="md:hidden overflow-hidden border-t border-[#d0c4be] bg-[#fbf9f4]"
+            className="md:hidden overflow-hidden border-t border-border bg-background"
             aria-label="Menu mobile"
           >
             <div className="container mx-auto px-5 py-6 flex flex-col gap-4">
@@ -250,7 +253,7 @@ const Header = () => {
                       href={href}
                       onClick={() => setMenuOpen(false)}
                       aria-current={active ? "page" : undefined}
-                      className={`block py-3 text-[14px] uppercase tracking-widest font-bold transition-all ${active ? "text-primary" : "text-[#1b1c19] hover:text-primary"
+                      className={`block py-3 text-[14px] uppercase tracking-widest font-bold transition-all ${active ? "text-primary" : "text-foreground hover:text-primary"
                         }`}
                     >
                       {label}

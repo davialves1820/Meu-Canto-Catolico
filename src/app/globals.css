@@ -1,11 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700;900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
 @import "tailwindcss";
+
+/* `dark:` segue a classe .dark em <html> (botão de tema), não só o sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-heading: var(--font-eb-garamond), "EB Garamond", serif;
   --font-body: var(--font-montserrat), "Montserrat", sans-serif;
-  --font-reading: "Crimson Text", Georgia, serif;
+  --font-reading: var(--font-crimson), "Crimson Text", Georgia, serif;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -55,6 +56,12 @@
 
   --color-emerald: hsl(var(--emerald));
   --color-emerald-light: hsl(var(--emerald-light));
+
+  --color-soft: hsl(var(--soft));
+  --color-faint: hsl(var(--faint));
+  --color-surface: hsl(var(--surface));
+  --color-strong: hsl(var(--strong));
+  --color-on-strong: hsl(var(--on-strong));
 
   --color-saint: hsl(var(--saint));
   --color-saint-light: hsl(var(--saint-light));
@@ -110,11 +117,22 @@
     --emerald-light: 160 84% 55%;
     --saint: 28 100% 51%;
     --saint-light: 28 100% 62%;
+
+    /* Tons de superfície/texto que antes eram hex soltos nos componentes. */
+    --soft: 27 9% 28%; /* #4d4540 — texto secundário */
+    --faint: 22 7% 42%; /* #736a65 — texto terciário */
+    --surface: 45 22% 95%; /* #f5f3ee — cartões sobre o fundo */
+    --surface-low: 36 29% 95%; /* #f7f3ee */
+    --surface-high: 40 18% 90%; /* #e9e6e0 */
+    --surface-highest: 48 11% 88%; /* #e4e2dd */
+    --outline: 22 12% 48%; /* #85746b */
+    --strong: 0 0% 0%; /* texto/botão de maior contraste */
+    --on-strong: 0 0% 100%;
+    color-scheme: light;
   }
 
+  /* Tema escuro: ativado pela classe .dark em <html> (ver ThemeToggle). */
   .dark {
-    /* Keep the old dark theme as a .dark class for compatibility if needed, 
-       but the default is now the light Revelatio theme. */
     --background: 30 14% 9%;
     --foreground: 40 29% 91%;
     --card: 30 15% 12%;
@@ -123,9 +141,10 @@
     --popover-foreground: 40 29% 91%;
     --primary: 42 89% 42%;
     --primary-foreground: 30 14% 9%;
-    --secondary: 30 16% 15%;
-    --secondary-foreground: 40 29% 91%;
-    --muted: 30 16% 15%;
+    /* Claro de propósito: `secondary` é usado como cor de texto/ícone (text-secondary). */
+    --secondary: 35 14% 72%;
+    --secondary-foreground: 30 14% 9%;
+    --muted: 35 12% 58%; /* usado como cor de texto (text-muted) */
     --muted-foreground: 35 12% 55%;
     --accent: 214 58% 41%;
     --accent-foreground: 40 29% 91%;
@@ -150,6 +169,17 @@
     --emerald-light: 160 84% 60%;
     --saint: 28 100% 55%;
     --saint-light: 28 100% 65%;
+
+    --soft: 35 14% 72%;
+    --faint: 35 10% 60%;
+    --surface: 30 14% 13%;
+    --surface-low: 30 14% 14%;
+    --surface-high: 30 14% 18%;
+    --surface-highest: 30 14% 22%;
+    --outline: 35 12% 58%;
+    --strong: 40 29% 96%;
+    --on-strong: 30 14% 9%;
+    color-scheme: dark;
   }
 
   /* ─── Tema litúrgico ───────────────────────────────────────────────────
@@ -199,6 +229,28 @@
     --gold-dark: 0 0% 8%;
     --accent: 0 0% 15%;
     --ring: 0 0% 15%;
+  }
+
+  /* No escuro as cores litúrgicas precisam de mais luminosidade para manterem contraste. */
+  :root.dark[data-liturgical-color="roxo"] {
+    --primary: 262 60% 72%; --gold: 262 60% 72%; --gold-light: 262 60% 80%; --gold-dark: 262 45% 50%;
+    --accent: 262 60% 72%; --ring: 262 60% 72%; --primary-foreground: 30 14% 9%;
+  }
+  :root.dark[data-liturgical-color="verde"] {
+    --primary: 152 50% 52%; --gold: 152 50% 52%; --gold-light: 152 50% 66%; --gold-dark: 152 45% 36%;
+    --accent: 152 50% 52%; --ring: 152 50% 52%; --primary-foreground: 30 14% 9%;
+  }
+  :root.dark[data-liturgical-color="vermelho"] {
+    --primary: 0 72% 66%; --gold: 0 72% 66%; --gold-light: 0 70% 74%; --gold-dark: 0 60% 46%;
+    --accent: 0 72% 66%; --ring: 0 72% 66%; --primary-foreground: 30 14% 9%;
+  }
+  :root.dark[data-liturgical-color="rosa"] {
+    --primary: 336 60% 72%; --gold: 336 60% 72%; --gold-light: 336 60% 80%; --gold-dark: 336 45% 50%;
+    --accent: 336 60% 72%; --ring: 336 60% 72%; --primary-foreground: 30 14% 9%;
+  }
+  :root.dark[data-liturgical-color="preto"] {
+    --primary: 40 10% 78%; --gold: 40 10% 78%; --gold-light: 40 10% 88%; --gold-dark: 40 8% 55%;
+    --accent: 40 10% 78%; --ring: 40 10% 78%; --primary-foreground: 30 14% 9%;
   }
 }
 
@@ -392,6 +444,16 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .hover-lift:hover,
+    .pastoral-card:hover {
+      transform: none;
+    }
+
     .gold-divider,
     .gold-divider::before,
     .liturgical-glow,
@@ -627,15 +689,15 @@
   }
 
   /* ─── Surface Tokens ─── */
-  .bg-surface-container-lowest { background-color: #ffffff; }
-  .bg-surface-container-low { background-color: #f7f3ee; }
-  .bg-surface-container { background-color: #f0eee9; }
-  .bg-surface-container-high { background-color: #e9e6e0; }
-  .bg-surface-container-highest { background-color: #e4e2dd; }
+  .bg-surface-container-lowest { background-color: hsl(var(--card)); }
+  .bg-surface-container-low { background-color: hsl(var(--surface-low)); }
+  .bg-surface-container { background-color: hsl(var(--pearl)); }
+  .bg-surface-container-high { background-color: hsl(var(--surface-high)); }
+  .bg-surface-container-highest { background-color: hsl(var(--surface-highest)); }
 
-  .text-on-surface { color: #1b1c19; }
-  .text-on-surface-variant { color: #4d4540; }
-  .text-outline { color: #85746b; }
-  .text-outline-variant { color: #d0c4be; }
+  .text-on-surface { color: hsl(var(--foreground)); }
+  .text-on-surface-variant { color: hsl(var(--soft)); }
+  .text-outline { color: hsl(var(--outline)); }
+  .text-outline-variant { color: hsl(var(--border)); }
 }
-
+

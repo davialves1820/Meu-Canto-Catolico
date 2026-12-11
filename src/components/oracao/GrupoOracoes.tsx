@@ -40,7 +40,7 @@ export default function GruposOracoes({ visiveis: visible, setIndiceSelecionado:
                                 onClick={() => setSelectedIdx(idx)}
                                 className="flex items-center gap-6 p-6 text-left border border-outline-variant/30 rounded-2xl hover:border-secondary/40 hover:bg-white transition-all group shadow-sm bg-surface-container-lowest"
                             >
-                                <div className="w-14 h-14 rounded-xl flex items-center justify-center font-headline-sm text-primary bg-primary/5 border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                <div className="w-14 h-14 rounded-xl flex items-center justify-center font-headline-sm text-primary bg-primary/5 border border-primary/10 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                                     {oracao.titulo.charAt(0).toUpperCase()}
                                 </div>
 

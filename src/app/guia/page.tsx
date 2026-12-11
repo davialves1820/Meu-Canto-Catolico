@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function GuiaPage() {
   return (
-    <div className="min-h-screen bg-[#fbf9f4]">
+    <div className="min-h-screen bg-background">
       <section className="relative overflow-hidden bg-surface-container-low py-16 md:py-24">
         <div
           className="absolute inset-0 opacity-[0.03] pointer-events-none"

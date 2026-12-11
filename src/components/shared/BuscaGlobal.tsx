@@ -164,7 +164,7 @@ export default function BuscaGlobal() {
         type="button"
         onClick={() => dispatch({ type: "ABRIR" })}
         aria-label="Abrir pesquisa global"
-        className="flex items-center gap-2 p-2 rounded-lg text-[#1b1c19] hover:bg-[#f0eee9] transition-colors focus-visible:outline-none"
+        className="flex items-center gap-2 p-2 rounded-lg text-foreground hover:bg-pearl transition-colors focus-visible:outline-none"
       >
         <Search size={20} aria-hidden="true" />
       </button>
@@ -193,7 +193,7 @@ export default function BuscaGlobal() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
-              className="w-full max-w-2xl max-h-[70vh] flex flex-col overflow-hidden rounded-2xl border border-[#c9a84c]/25 bg-white shadow-xl"
+              className="w-full max-w-2xl max-h-[70vh] flex flex-col overflow-hidden rounded-2xl border border-[#c9a84c]/25 bg-card shadow-xl"
             >
               <div className="flex items-center gap-3 border-b border-outline-variant px-5 py-4">
                 {state.carregando

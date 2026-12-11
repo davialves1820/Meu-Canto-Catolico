@@ -20,7 +20,7 @@ export default function NoticiaDestaque({ noticia }: { noticia: Noticia }) {
             src={noticia.imagem}
             alt={noticia.titulo}
             fill
-            className="object-cover transition duration-1000 group-hover:scale-110"
+            className="object-cover transition duration-1000 motion-safe:group-hover:scale-110"
             unoptimized
             priority
           />

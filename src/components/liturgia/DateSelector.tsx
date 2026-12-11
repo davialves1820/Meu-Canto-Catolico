@@ -99,7 +99,7 @@ export default function DateSelector({ parametrosAtuais }: PropsSeletorData) {
           {!isToday && (
             <button
               onClick={() => pushDate(router, getBrasiliaNow())}
-              className="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
+              className="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
             >
               Voltar para hoje
             </button>

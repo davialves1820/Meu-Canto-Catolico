@@ -151,7 +151,7 @@ export default function CalendarioSantosView({
                   href={`/santos/${santo.slug}`}
                   className="group flex items-center gap-4 p-3 -m-3 hover:bg-pearl transition-colors"
                 >
-                  <div className="relative w-14 h-14 shrink-0 overflow-hidden bg-[#f5f3ee] border border-outline-variant/30">
+                  <div className="relative w-14 h-14 shrink-0 overflow-hidden bg-surface border border-outline-variant/30">
                     {santo.imagem_url ? (
                       <Image
                         src={santo.imagem_url}
@@ -170,7 +170,7 @@ export default function CalendarioSantosView({
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-heading text-lg text-[#1b1c19] group-hover:text-primary transition-colors truncate">
+                    <p className="font-heading text-lg text-foreground group-hover:text-primary transition-colors truncate">
                       {santo.nome}
                     </p>
                     <p className="text-[10px] font-bold uppercase tracking-widest text-primary/50">

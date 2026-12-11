@@ -3,7 +3,7 @@ import { cn } from "@/lib/server/utils/utils";
 function Shimmer({ className }: { className?: string }) {
     return (
         <div className={cn("rounded-lg animate-pulse", className)}
-            style={{ background: "hsl(var(--secondary))" }} />
+            style={{ background: "hsl(var(--surface-high))" }} />
     );
 }
 
@@ -138,7 +138,7 @@ export function NoticiasSkeleton() {
             {/* Destaque */}
             <div
                 className="rounded-2xl border border-border h-96 animate-pulse"
-                style={{ background: "hsl(var(--secondary))" }}
+                style={{ background: "hsl(var(--surface-high))" }}
             />
             {/* Grid */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -148,7 +148,7 @@ export function NoticiasSkeleton() {
                         className="rounded-xl border border-border overflow-hidden animate-pulse"
                         style={{ background: "hsl(var(--card))" }}
                     >
-                        <div className="h-44" style={{ background: "hsl(var(--secondary))" }} />
+                        <div className="h-44" style={{ background: "hsl(var(--surface-high))" }} />
                         <div className="p-5 space-y-3">
                             <div className="h-3 rounded w-24" style={{ background: "hsl(var(--border))" }} />
                             <div className="h-5 rounded w-full" style={{ background: "hsl(var(--border))" }} />
@@ -165,14 +165,14 @@ export function NoticiasSkeleton() {
 export function SantoDoDiaSkeleton() {
     return (
         <section className="px-5 md:px-16 py-12">
-            <div className="flex flex-col md:flex-row justify-between items-baseline mb-8 border-b border-[#d0c4be] pb-4">
+            <div className="flex flex-col md:flex-row justify-between items-baseline mb-8 border-b border-border pb-4">
                 <div className="space-y-2">
                     <div className="h-3 w-28 bg-primary/10 rounded animate-pulse" />
                     <div className="h-8 w-40 bg-primary/10 rounded animate-pulse" />
                 </div>
             </div>
-            <div className="flex flex-col md:flex-row bg-white border border-primary/20 overflow-hidden animate-pulse">
-                <div className="w-full md:w-56 aspect-[3/2] md:aspect-auto bg-[#f0eee9]" />
+            <div className="flex flex-col md:flex-row bg-card border border-primary/20 overflow-hidden animate-pulse">
+                <div className="w-full md:w-56 aspect-[3/2] md:aspect-auto bg-pearl" />
                 <div className="flex-1 p-10 space-y-4">
                     <div className="h-3 w-20 bg-primary/10 rounded" />
                     <div className="h-8 w-64 bg-primary/10 rounded" />
@@ -183,5 +183,30 @@ export function SantoDoDiaSkeleton() {
                 </div>
             </div>
         </section>
+    );
+}
+
+/** Fallback genérico de navegação: título + grade de cartões, para qualquer rota sem skeleton próprio. */
+export function PaginaSkeleton() {
+    return (
+        <div className="max-w-[1200px] mx-auto px-5 md:px-16 py-12 space-y-10 animate-in fade-in duration-300" role="status" aria-busy="true" aria-label="Carregando">
+            <div className="space-y-3">
+                <Shimmer className="h-3 w-28" />
+                <Shimmer className="h-10 w-72 max-w-full" />
+                <Shimmer className="h-4 w-96 max-w-full" />
+            </div>
+            <Shimmer className="h-12 w-full max-w-xl rounded-full" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[...Array(6)].map((_, i) => (
+                    <div key={i} className="rounded-2xl border border-border p-6 space-y-3" style={{ background: "hsl(var(--card))" }}>
+                        <Shimmer className="h-10 w-10 rounded-full" />
+                        <Shimmer className="h-5 w-3/4" />
+                        <Shimmer className="h-3 w-full" />
+                        <Shimmer className="h-3 w-5/6" />
+                    </div>
+                ))}
+            </div>
+            <span className="sr-only">Carregando…</span>
+        </div>
     );
 }

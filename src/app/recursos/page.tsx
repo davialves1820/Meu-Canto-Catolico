@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function RecursosPage() {
   return (
-    <div className="min-h-screen bg-[#fbf9f4]">
+    <div className="min-h-screen bg-background">
       <section className="relative overflow-hidden bg-surface-container-low py-16 md:py-24">
         <div
           className="absolute inset-0 opacity-[0.03] pointer-events-none"
@@ -40,9 +40,9 @@ export default function RecursosPage() {
             <Link
               key={href}
               href={href}
-              className="group flex flex-col gap-3 rounded-2xl border border-primary/30 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+              className="group flex flex-col gap-3 rounded-2xl border border-primary/30 bg-card p-6 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-md"
             >
-              <Icone size={28} className="text-primary transition-transform group-hover:scale-110" aria-hidden="true" />
+              <Icone size={28} className="text-primary transition-transform motion-safe:group-hover:scale-110" aria-hidden="true" />
               <h2 className="font-heading text-xl font-semibold text-primary">{titulo}</h2>
               <p className="font-body-sm leading-relaxed text-on-surface-variant flex-1">{descricao}</p>
               <span className="inline-flex items-center gap-1.5 font-label-sm text-secondary">

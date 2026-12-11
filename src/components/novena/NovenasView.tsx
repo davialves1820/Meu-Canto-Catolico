@@ -104,7 +104,7 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar novena por santo ou devoção..."
             aria-label="Buscar novena"
-            className="w-full rounded-full border border-outline-variant bg-white py-3.5 pl-12 pr-12 font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary transition-colors"
+            className="w-full rounded-full border border-outline-variant bg-card py-3.5 pl-12 pr-12 font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary transition-colors"
           />
           {buscando && (
             <button

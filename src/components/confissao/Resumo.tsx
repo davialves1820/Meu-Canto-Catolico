@@ -25,14 +25,14 @@ export function Resumo({ mandamentos, perguntasPorMandamento, marcados }: PropsR
       <AvisoPrivacidade />
 
       {itens.length === 0 ? (
-        <div className="rounded-2xl border border-[#c9a84c]/25 bg-white p-8 text-center">
+        <div className="rounded-2xl border border-[#c9a84c]/25 bg-card p-8 text-center">
           <ClipboardList className="mx-auto mb-3 text-secondary" size={28} aria-hidden="true" />
           <p className="font-body-md text-on-surface-variant">
             Nenhum ponto marcado ainda. Volte para o exame e marque o que fizer sentido para você.
           </p>
         </div>
       ) : (
-        <div className="rounded-2xl border border-[#c9a84c]/25 bg-white p-5 md:p-6 space-y-5">
+        <div className="rounded-2xl border border-[#c9a84c]/25 bg-card p-5 md:p-6 space-y-5">
           <h3 className="font-heading text-xl font-semibold text-primary">Seu resumo para a confissão</h3>
           {itens.map(({ mandamento, marcadas }) => (
             <div key={mandamento.numero}>

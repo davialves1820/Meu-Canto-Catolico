@@ -82,28 +82,28 @@ export function InstallAppBanner() {
     <div
       role="dialog"
       aria-label="Instalar aplicativo"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-start gap-4 rounded-2xl border border-[#c9a84c]/30 bg-white p-4 shadow-xl md:inset-x-auto md:right-6 md:left-auto"
+      className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-start gap-4 rounded-2xl border border-[#c9a84c]/30 bg-card p-4 shadow-xl md:inset-x-auto md:right-6 md:left-auto"
     >
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#c9a84c]/10 text-primary">
         <Download size={20} aria-hidden="true" />
       </div>
 
       <div className="min-w-0 flex-1">
-        <p className="font-body-sm font-semibold text-[#1b1c19]">Instalar {siteConfig.shortName}</p>
+        <p className="font-body-sm font-semibold text-foreground">Instalar {siteConfig.shortName}</p>
 
         {showIOSBanner ? (
-          <p className="mt-0.5 text-xs leading-snug text-[#4d4540]">
+          <p className="mt-0.5 text-xs leading-snug text-soft">
             Toque em <Share size={12} className="inline -mt-0.5" aria-hidden="true" /> Compartilhar e depois em
             &quot;Adicionar à Tela de Início&quot;.
           </p>
         ) : (
           <>
-            <p className="mt-0.5 text-xs leading-snug text-[#4d4540]">
+            <p className="mt-0.5 text-xs leading-snug text-soft">
               Acesse a liturgia, a Bíblia e as orações direto da tela inicial, mesmo offline.
             </p>
             <button
               onClick={handleInstall}
-              className="mt-3 rounded-full bg-[#000000] px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-primary"
+              className="mt-3 rounded-full bg-strong px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-on-strong transition-colors hover:bg-primary"
             >
               Instalar
             </button>
@@ -114,7 +114,7 @@ export function InstallAppBanner() {
       <button
         onClick={handleDismiss}
         aria-label="Fechar aviso de instalação"
-        className="shrink-0 text-[#736a65] transition-colors hover:text-primary"
+        className="shrink-0 text-faint transition-colors hover:text-primary"
       >
         <X size={16} aria-hidden="true" />
       </button>

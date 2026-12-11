@@ -46,7 +46,7 @@ export default function LiturgiaView({ liturgia, insights }: { liturgia: Liturgi
             {insights && (
               <a
                 href="#exegese-meditacao"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-primary/30 bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-primary/30 bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-all"
               >
                 <Sparkles size={14} aria-hidden="true" />
                 Ver Exegese &amp; Meditação

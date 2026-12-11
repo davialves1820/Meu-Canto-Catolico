@@ -13,7 +13,7 @@ export default function NoticiasError({ error, reset }: { error: Error & { diges
         <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4 text-center">
             <div
                 className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 border border-border"
-                style={{ background: "hsl(var(--secondary))" }}
+                style={{ background: "hsl(var(--surface-high))" }}
             >
                 <Newspaper size={28} className="text-muted-foreground" aria-hidden="true" />
             </div>

@@ -31,13 +31,13 @@ export default function SantoDoDiaCard({ santos }: { santos: Santo[] }) {
       />
 
       {/* Image */}
-      <div className="relative w-full md:w-56 aspect-[3/2] md:aspect-auto shrink-0 overflow-hidden bg-[#f5f3ee]">
+      <div className="relative w-full md:w-56 aspect-[3/2] md:aspect-auto shrink-0 overflow-hidden bg-surface">
         {santo.imagem_url ? (
           <Image
             src={santo.imagem_url}
             alt={`Imagem de ${santo.nome}`}
             fill
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            className="object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, 224px"
             unoptimized
           />
@@ -93,7 +93,7 @@ export default function SantoDoDiaCard({ santos }: { santos: Santo[] }) {
           </div>
 
           {/* Name */}
-          <h3 className="font-heading text-3xl md:text-4xl text-[#1b1c19] group-hover:text-primary transition-colors duration-300 mb-3 leading-tight">
+          <h3 className="font-heading text-3xl md:text-4xl text-foreground group-hover:text-primary transition-colors duration-300 mb-3 leading-tight">
             {santo.nome}
           </h3>
 
@@ -106,7 +106,7 @@ export default function SantoDoDiaCard({ santos }: { santos: Santo[] }) {
 
           {/* Summary */}
           {santo.resumo && (
-            <p className="text-[#4d4540] font-reading italic text-base md:text-lg leading-relaxed line-clamp-3 md:line-clamp-4">
+            <p className="text-soft font-reading italic text-base md:text-lg leading-relaxed line-clamp-3 md:line-clamp-4">
               {santo.resumo}
             </p>
           )}

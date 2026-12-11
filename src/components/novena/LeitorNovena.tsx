@@ -163,7 +163,7 @@ export default function LeitorNovena({ novena }: PropsLeitorNovena) {
 
       <div
         ref={leituraRef}
-        className="scroll-mt-24 bg-white border border-[#c9a84c]/30 rounded-2xl p-6 sm:p-10 md:p-14 shadow-[0_10px_40px_-10px_rgba(201,168,76,0.15)]"
+        className="scroll-mt-24 bg-card border border-[#c9a84c]/30 rounded-2xl p-6 sm:p-10 md:p-14 shadow-[0_10px_40px_-10px_rgba(201,168,76,0.15)]"
       >
         {versao.oracao_inicial && (
           <section>

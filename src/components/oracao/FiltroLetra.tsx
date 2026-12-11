@@ -17,7 +17,7 @@ export default function FiltroLetra({ letras, letraAtiva, setLetraAtiva, visivei
                     onClick={() => setLetraAtiva(null)}
                     className={`px-5 py-2.5 rounded-xl text-label-md font-bold transition-all border ${
                         letraAtiva === null
-                            ? "bg-primary text-white border-primary shadow-md"
+                            ? "bg-primary text-primary-foreground border-primary shadow-md"
                             : "bg-surface-container-low text-on-surface-variant border-outline-variant/30 hover:border-secondary/40"
                     }`}
                 >
@@ -34,7 +34,7 @@ export default function FiltroLetra({ letras, letraAtiva, setLetraAtiva, visivei
                             onClick={() => setLetraAtiva(isAtiva ? null : letra)}
                             className={`w-11 h-11 rounded-xl font-headline-sm text-headline-sm transition-all border flex items-center justify-center ${
                                 isAtiva
-                                    ? "bg-secondary text-white border-secondary shadow-md"
+                                    ? "bg-secondary text-secondary-foreground border-secondary shadow-md"
                                     : "bg-surface-container-low text-primary border-outline-variant/30 hover:border-secondary/40"
                             }`}
                         >

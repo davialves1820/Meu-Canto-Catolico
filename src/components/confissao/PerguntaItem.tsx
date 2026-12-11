@@ -13,7 +13,7 @@ export function PerguntaItem({ texto, marcado, onAlternar }: PropsPerguntaItem) 
     >
       <span
         className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
-          marcado ? "border-primary bg-primary text-white" : "border-secondary/30"
+          marcado ? "border-primary bg-primary text-primary-foreground" : "border-secondary/30"
         }`}
         aria-hidden="true"
       >
