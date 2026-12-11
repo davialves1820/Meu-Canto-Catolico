@@ -32,6 +32,7 @@ const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[numb
   { path: "/confissao", changeFrequency: "monthly", priority: 0.6 },
   { path: "/rosario", changeFrequency: "monthly", priority: 0.6 },
   { path: "/novenas", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/sobre", changeFrequency: "yearly", priority: 0.4 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

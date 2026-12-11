@@ -15,6 +15,7 @@ const LINKS = [
   { label: "Confissão", href: "/confissao" },
   { label: "Notícias", href: "/noticias" },
   { label: "Recursos", href: "/recursos" },
+  { label: "Sobre o projeto", href: "/sobre" },
 ] as const;
 
 export default function Footer() {
@@ -63,6 +64,15 @@ export default function Footer() {
               className="text-primary hover:underline underline-offset-2"
             >
               Davi Alves Rodrigues
+            </a>
+            {" · "}
+            <a
+              href={siteConfig.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline underline-offset-2"
+            >
+              Contribua no GitHub
             </a>
           </p>
         </div>
