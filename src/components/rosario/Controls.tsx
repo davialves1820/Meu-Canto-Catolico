@@ -1,68 +1,46 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, RotateCcw, History } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import type { PropsControls } from "@/types/rosario";
 
-function BotaoIcone({
-  aoClicar,
-  rotulo,
-  desabilitado,
-  children,
-}: {
-  aoClicar: () => void;
-  rotulo: string;
-  desabilitado?: boolean;
-  children: React.ReactNode;
-}) {
+/**
+ * Barra de navegação entre as orações. No celular fica fixa no rodapé da tela, ao alcance
+ * do polegar, para quem reza sem precisar rolar a página até o botão.
+ */
+export function Controls({ temAnterior, ultimo, iniciado, onProxima, onAnterior, onConcluir }: PropsControls) {
   return (
-    <button
-      type="button"
-      onClick={aoClicar}
-      disabled={desabilitado}
-      aria-label={rotulo}
-      title={rotulo}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-secondary/20 text-on-surface transition-colors hover:bg-secondary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt disabled:opacity-30 disabled:cursor-not-allowed"
+    <div
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:static md:z-auto md:border-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none"
+      role="group"
+      aria-label="Navegação entre orações"
     >
-      {children}
-    </button>
-  );
-}
+      <div className="mx-auto flex max-w-container-max items-center gap-3">
+        <button
+          type="button"
+          onClick={onAnterior}
+          disabled={!temAnterior}
+          aria-label="Oração anterior"
+          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-on-surface transition-colors hover:bg-pearl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-30"
+        >
+          <ChevronLeft size={22} aria-hidden="true" />
+        </button>
 
-export function Controls({
-  temAnterior,
-  temProxima,
-  iniciado,
-  podeContinuar,
-  onProxima,
-  onAnterior,
-  onReiniciar,
-  onContinuar,
-}: PropsControls) {
-  return (
-    <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Navegação entre orações">
-      <BotaoIcone aoClicar={onAnterior} rotulo="Oração anterior" desabilitado={!temAnterior}>
-        <ChevronLeft size={18} aria-hidden="true" />
-      </BotaoIcone>
-
-      <button
-        type="button"
-        onClick={onProxima}
-        disabled={!temProxima}
-        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 font-body-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt disabled:opacity-30 disabled:cursor-not-allowed"
-      >
-        {iniciado ? "Próxima oração" : "Começar"}
-        <ChevronRight size={16} aria-hidden="true" />
-      </button>
-
-      <BotaoIcone aoClicar={onReiniciar} rotulo="Reiniciar terço">
-        <RotateCcw size={16} aria-hidden="true" />
-      </BotaoIcone>
-
-      {podeContinuar && (
-        <BotaoIcone aoClicar={onContinuar} rotulo="Continuar de onde parei">
-          <History size={16} aria-hidden="true" />
-        </BotaoIcone>
-      )}
+        <button
+          type="button"
+          onClick={ultimo ? onConcluir : onProxima}
+          className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-body-md font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          {ultimo ? (
+            <>
+              Concluir terço <Check size={18} aria-hidden="true" />
+            </>
+          ) : (
+            <>
+              {iniciado ? "Próxima oração" : "Começar"} <ChevronRight size={18} aria-hidden="true" />
+            </>
+          )}
+        </button>
+      </div>
     </div>
   );
 }

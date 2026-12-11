@@ -1,3 +1,5 @@
+import type { SecaoSequencia } from "@/lib/rosario/sequencia";
+
 /**
  * Modelo de dados do Rosário Interativo.
  * O conteúdo (mistérios e orações) vive em src/data/*.json e src/config/rosario.ts;
@@ -72,21 +74,6 @@ export interface PreferenciasRosario {
   modoFoco: boolean;
 }
 
-export interface PropsPrayerListItem {
-  passo: PassoRosario;
-  ativo: boolean;
-  concluido: boolean;
-  onSelecionar: () => void;
-}
-
-export interface PropsPrayerList {
-  sequencia: PassoRosario[];
-  grupo: GrupoMisterio;
-  passoIndex: number;
-  concluidos: Set<number>;
-  onSelecionarPasso: (indice: number) => void;
-}
-
 export interface PropsMysterySelector {
   grupos: GrupoMisterio[];
   misterioSlug: SlugMisterio;
@@ -99,25 +86,36 @@ export interface PropsProgressBar {
   total: number;
 }
 
-export interface PropsPrayerCard {
-  oracao: Oracao;
-  tamanhoFonte: number;
-}
-
 export interface PropsPrayerPanel {
   grupo: GrupoMisterio;
   passo: PassoRosario | null;
   oracao: Oracao | null;
   tamanhoFonte: number;
+  /** Seção (introdução, dezena ou orações finais) à qual o passo atual pertence. */
+  secao: SecaoSequencia;
+  passoIndex: number;
+  concluidos: Set<number>;
+  onSelecionarPasso: (indice: number) => void;
 }
 
 export interface PropsControls {
   temAnterior: boolean;
-  temProxima: boolean;
+  /** Já está na última oração: o botão principal passa a "Concluir terço". */
+  ultimo: boolean;
   iniciado: boolean;
-  podeContinuar: boolean;
   onProxima: () => void;
   onAnterior: () => void;
+  onConcluir: () => void;
+}
+
+export interface PropsFerramentas {
+  modoFoco: boolean;
+  podeContinuar: boolean;
+  iniciado: boolean;
+  tamanhoFonte: number;
+  onAumentarFonte: () => void;
+  onDiminuirFonte: () => void;
+  onAlternarModoFoco: () => void;
   onReiniciar: () => void;
   onContinuar: () => void;
 }

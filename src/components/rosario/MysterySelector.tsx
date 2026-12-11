@@ -1,6 +1,10 @@
 "use client";
 
 import type { PropsMysterySelector } from "@/types/rosario";
+import { corDoTextoSobre } from "@/lib/rosario/cores";
+
+/** "Segunda-feira" -> "Seg". */
+const abreviar = (dia: string) => dia.slice(0, 3);
 
 export function MysterySelector({
   grupos,
@@ -10,7 +14,7 @@ export function MysterySelector({
 }: PropsMysterySelector) {
   return (
     <div
-      className="grid grid-cols-2 gap-2 sm:gap-3"
+      className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4"
       role="tablist"
       aria-label="Escolha dos mistérios do terço"
     >
@@ -24,15 +28,16 @@ export function MysterySelector({
             role="tab"
             aria-selected={ativo}
             onClick={() => onSelecionar(grupo.slug)}
-            className={`relative flex flex-col items-center gap-1 rounded-xl border px-3 py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cobalt ${ativo
-              ? "border-transparent text-white shadow-md scale-[1.02]"
-              : "border-secondary/15 text-on-surface hover:scale-[1.01] hover:shadow-sm"
-              }`}
-            style={ativo ? { backgroundColor: grupo.cor } : undefined}
+            className={`relative flex flex-col items-center gap-1 rounded-xl border px-3 py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+              ativo
+                ? "border-transparent shadow-md"
+                : "border-border bg-card text-on-surface hover:border-primary/40 hover:shadow-sm"
+            }`}
+            style={ativo ? { backgroundColor: grupo.cor, color: corDoTextoSobre(grupo.cor) } : undefined}
           >
             {recomendadoHoje && (
               <span
-                className="absolute -top-2 -right-2 rounded-full bg-primary px-1.5 py-0.5 font-label-sm text-[9px] text-white shadow-sm"
+                className="absolute -top-2 -right-2 rounded-full bg-primary px-2 py-0.5 font-label-sm text-[9px] text-primary-foreground shadow-sm"
                 aria-label="Recomendado para hoje"
               >
                 hoje
@@ -42,6 +47,9 @@ export function MysterySelector({
               {grupo.emoji}
             </span>
             <span className="font-body-sm font-semibold leading-tight">{grupo.nome.replace("Mistérios ", "")}</span>
+            <span className={`font-label-sm text-[10px] ${ativo ? "opacity-80" : "text-faint"}`}>
+              {grupo.dias.map(abreviar).join(" · ")}
+            </span>
           </button>
         );
       })}
