@@ -40,6 +40,12 @@ export default function PrivacidadePage() {
               funcionar e não é usado para rastreamento entre sites.
             </p>
             <p>
+              Para saber quantas pessoas usam o site e como ele se comporta, usamos o Vercel Analytics e o
+              Vercel Speed Insights. Eles medem o uso (páginas visitadas) e o desempenho (tempo de carregamento)
+              de forma agregada e anônima: não usam cookies, não guardam dados pessoais e não identificam você
+              nem acompanham você entre sites. Isso vale também para quem instala o site como aplicativo.
+            </p>
+            <p>
               Você pode pedir a exclusão da sua conta e dos seus dados a qualquer momento entrando em
               contato com a equipe do site.
             </p>
