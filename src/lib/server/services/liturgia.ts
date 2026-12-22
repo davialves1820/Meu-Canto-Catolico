@@ -1,8 +1,9 @@
 import { LiturgiaDiaria } from "@/types/liturgia";
 import { cache } from "react";
+import { adaptarLiturgiaV3 } from "./liturgiaV3";
 
 const TIMEOUT_MS = 5000;
-const BASE_URL = "https://liturgia.up.railway.app/";
+const BASE_URL = "https://liturgia.up.railway.app/v3/";
 
 async function fetchComTimeout(url: string): Promise<Response> {
   const controller = new AbortController();
@@ -38,8 +39,11 @@ export const getLiturgiaDiaria = cache(async (day?: string, month?: string, year
       throw new Error(`Liturgia API retornou ${response.status}`);
     }
 
-    const data: LiturgiaDiaria = await response.json();
-    return data;
+    const liturgia = adaptarLiturgiaV3(await response.json());
+    if (!liturgia) {
+      throw new Error("Resposta da Liturgia API V3 sem as leituras esperadas");
+    }
+    return liturgia;
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
       console.error("[liturgia] Timeout após", TIMEOUT_MS, "ms");
