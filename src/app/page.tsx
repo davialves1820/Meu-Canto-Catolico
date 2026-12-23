@@ -9,6 +9,8 @@ import SantoDoDia from "@/components/santos/SantoDoDia";
 import NovenasDoDia from "@/components/novena/NovenasDoDia";
 import ExegeseButton from "@/components/liturgia/ExegeseButton";
 import ContinuarLeitura from "@/components/home/ContinuarLeitura";
+import OracoesFavoritas from "@/components/oracao/OracoesFavoritas";
+import { TITULOS_ORACOES } from "@/lib/shared/titulosOracoes";
 import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
 import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
 import { Leaf, Sparkles, BookOpenText, Book, ArrowRight, Newspaper, Compass, FlameKindling, Users, Cross } from "lucide-react";
@@ -121,6 +123,9 @@ export default async function Home() {
 
         {/* Retomar a última leitura (some se o visitante nunca leu nada) */}
         <ContinuarLeitura novenas={novenasBasicas} />
+
+        {/* Orações favoritas (some se não houver nenhuma) */}
+        <OracoesFavoritas oracoes={TITULOS_ORACOES} ocultarSeVazio limite={4} className="px-5 md:px-16 pt-4 pb-2" />
 
         {/* Atalhos */}
         <section className="px-5 md:px-16 py-12">

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { Heart } from "lucide-react";
 import { SLUG_PARA_CAT, CONFIG_CAT, OracoesCategoriaPageProps } from "@/types/oracao";
 import { useOracoes } from "@/lib/client/hooks/oracoes/useOracoes";
+import { useFavoritos } from "@/lib/client/hooks/favoritos/useFavoritos";
 import { obterPrimeiraLetra } from "@/lib/client/hooks/utils/primeiraLetra";
 import OracoesSidebar from "./OracoesSidebar";
 import HeroCategoria from "./HeroCategoria";
@@ -53,12 +55,25 @@ export default function OracoesCategoriaPage({ slug }: OracoesCategoriaPageProps
 
   const [letraAtiva, setLetraAtiva] = useState<string | null>(null);
   const [indiceSelecionado, setIndiceSelecionado] = useState<number | null>(null);
+  const { favoritos, ehFavorito, alternar } = useFavoritos("oracoes");
+  /**
+   * Favoritas no momento em que o filtro foi ligado. Desfavoritar com o filtro ligado não
+   * faz o cartão (ou a oração aberta) sumir na hora; some ao desligar e ligar de novo.
+   */
+  const [filtroFavoritas, setFiltroFavoritas] = useState<Set<string> | null>(null);
 
   const visiveis = useMemo(() => {
-    return letraAtiva
-      ? oracoes.filter((o) => obterPrimeiraLetra(o.titulo) === letraAtiva)
-      : oracoes;
-  }, [oracoes, letraAtiva]);
+    return oracoes.filter(
+      (o) =>
+        (!letraAtiva || obterPrimeiraLetra(o.titulo) === letraAtiva) &&
+        (!filtroFavoritas || filtroFavoritas.has(o.slug))
+    );
+  }, [oracoes, letraAtiva, filtroFavoritas]);
+
+  const alternarFiltroFavoritas = () => {
+    setIndiceSelecionado(null);
+    setFiltroFavoritas((atual) => (atual ? null : new Set(favoritos)));
+  };
 
   const oracaoSelecionada =
     indiceSelecionado !== null ? visiveis[indiceSelecionado] : null;
@@ -85,6 +100,27 @@ export default function OracoesCategoriaPage({ slug }: OracoesCategoriaPageProps
               <OracoesLoadingSkeleton />
             ) : (
               <>
+                <div className="mb-6">
+                  <button
+                    type="button"
+                    onClick={alternarFiltroFavoritas}
+                    aria-pressed={filtroFavoritas !== null}
+                    className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-label-md font-bold transition-all border ${
+                      filtroFavoritas
+                        ? "bg-primary text-primary-foreground border-primary shadow-md"
+                        : "bg-surface-container-low text-on-surface-variant border-outline-variant/30 hover:border-secondary/40"
+                    }`}
+                  >
+                    <Heart size={16} aria-hidden="true" fill={filtroFavoritas ? "currentColor" : "none"} />
+                    Favoritas
+                  </button>
+                  {filtroFavoritas && visiveis.length === 0 && (
+                    <p className="mt-4 font-body-md text-on-surface-variant">
+                      Você ainda não favoritou nenhuma oração{letraAtiva ? " com esta inicial" : " desta categoria"}. Toque no
+                      coração de uma oração para guardá-la aqui.
+                    </p>
+                  )}
+                </div>
                 <FiltroLetra
                   letras={letras}
                   letraAtiva={letraAtiva}
@@ -96,6 +132,8 @@ export default function OracoesCategoriaPage({ slug }: OracoesCategoriaPageProps
                   visiveis={visiveis}
                   setIndiceSelecionado={setIndiceSelecionado}
                   config={config}
+                  ehFavorito={ehFavorito}
+                  aoFavoritar={alternar}
                 />
               </>
             )}
@@ -112,6 +150,8 @@ export default function OracoesCategoriaPage({ slug }: OracoesCategoriaPageProps
           aoProximo={irProxima}
           temAnterior={indiceSelecionado > 0}
           temProximo={indiceSelecionado < visiveis.length - 1}
+          favorito={ehFavorito(oracaoSelecionada.slug)}
+          aoFavoritar={() => alternar(oracaoSelecionada.slug)}
         />
       )}
     </div>

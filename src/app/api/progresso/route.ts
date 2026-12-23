@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
-import { lerProgresso, salvarProgresso, PADRAO_CHAVE_PROGRESSO } from "@/lib/server/services/progresso";
+import { lerProgresso, salvarProgresso, favoritosValidos, PADRAO_CHAVE_PROGRESSO } from "@/lib/server/services/progresso";
 import { verificarRateLimit } from "@/lib/server/utils/rateLimit";
 
-/** Progresso de uma devoção é pequeno (dias rezados, passo do terço); acima disso é abuso. */
-const TAMANHO_MAXIMO = 4_000;
+/** Progresso de uma devoção é pequeno (dias rezados, passo do terço, até 200 favoritos); acima disso é abuso. */
+const TAMANHO_MAXIMO = 8_000;
 
 export async function GET(request: NextRequest) {
   const bloqueado = verificarRateLimit(request, { limite: 60, janela: 60_000 });
@@ -60,6 +60,9 @@ export async function PUT(request: NextRequest) {
     const chave = typeof body.chave === "string" ? body.chave : "";
     const atualizadoEm = Number(body.atualizadoEm);
     if (!PADRAO_CHAVE_PROGRESSO.test(chave) || body.dados === undefined) {
+      return NextResponse.json({ error: "Dados inválidos." }, { status: 400 });
+    }
+    if (chave.startsWith("favoritos:") && !favoritosValidos(body.dados)) {
       return NextResponse.json({ error: "Dados inválidos." }, { status: 400 });
     }
     // Relógio do aparelho: aceita só datas plausíveis, sem permitir "travar" o registro no futuro.
