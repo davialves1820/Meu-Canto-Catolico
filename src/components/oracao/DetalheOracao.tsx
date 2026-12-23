@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, X, Book, Sparkles, Link2 } from "lucide-reac
 import { PropsDetalheOracao } from "@/types/oracao";
 import { useFocusTrap } from "@/lib/client/hooks/utils/useFocusTrap";
 import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
+import BotaoFavoritar from "@/components/shared/BotaoFavoritar";
 import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
 
 function TextoOracao({ text, title }: { text: string; title: string }) {
@@ -42,6 +43,8 @@ export default function DetalheOracao({
   aoProximo: onNext,
   temAnterior: hasPrev,
   temProximo: hasNext,
+  favorito,
+  aoFavoritar,
 }: PropsDetalheOracao) {
   // Focus trap: aprisiona foco dentro do modal enquanto aberto
   const modalRef = useFocusTrap<HTMLDivElement>(true);
@@ -121,6 +124,7 @@ export default function DetalheOracao({
             >
               <ChevronRight size={20} />
             </button>
+            <BotaoFavoritar favorito={favorito} aoAlternar={aoFavoritar} />
             <BotaoCompartilhar
               variante="icone"
               caminho={`/oracoes/${prayer.slug}`}

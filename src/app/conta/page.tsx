@@ -7,6 +7,8 @@ import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { pageMetadata } from "@/lib/shared/pageMetadata";
 import { RECURSOS } from "@/config/recursos";
 import ContaBanner from "@/components/auth/ContaBanner";
+import OracoesFavoritas from "@/components/oracao/OracoesFavoritas";
+import { TITULOS_ORACOES } from "@/lib/shared/titulosOracoes";
 
 export const metadata: Metadata = pageMetadata({
   title: "Meu Perfil",
@@ -37,6 +39,11 @@ export default async function ContaPage() {
             email={session.user.email ?? ""}
             avatarUrlInicial={session.user.image ?? null}
             membroDesde={membroDesde}
+          />
+
+          <OracoesFavoritas
+            oracoes={TITULOS_ORACOES}
+            className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8"
           />
 
           <div className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8">

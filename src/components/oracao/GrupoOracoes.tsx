@@ -4,9 +4,15 @@ import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { obterPrimeiraLetra } from "@/lib/client/hooks/utils/primeiraLetra";
 import { PropsGruposOracoes, Oracao } from "@/types/oracao";
+import BotaoFavoritar from "@/components/shared/BotaoFavoritar";
 
 
-export default function GruposOracoes({ visiveis: visible, setIndiceSelecionado: setSelectedIdx }: PropsGruposOracoes) {
+export default function GruposOracoes({
+    visiveis: visible,
+    setIndiceSelecionado: setSelectedIdx,
+    ehFavorito,
+    aoFavoritar,
+}: PropsGruposOracoes) {
     type Grupo = { letra: string; itens: { oracao: Oracao; idx: number }[] };
 
     const grupos = visible.reduce<Grupo[]>((acc, oracao, idx) => {
@@ -34,11 +40,11 @@ export default function GruposOracoes({ visiveis: visible, setIndiceSelecionado:
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         {grupo.itens.map(({ oracao, idx }: { oracao: Oracao, idx: number }) => (
+                            <div key={oracao.slug} className="relative">
                             <motion.button
-                                key={oracao.slug}
                                 whileTap={{ scale: 0.98 }}
                                 onClick={() => setSelectedIdx(idx)}
-                                className="flex items-center gap-6 p-6 text-left border border-outline-variant/30 rounded-2xl hover:border-secondary/40 hover:bg-white transition-all group shadow-sm bg-surface-container-lowest"
+                                className="w-full flex items-center gap-6 p-6 pr-20 text-left border border-outline-variant/30 rounded-2xl hover:border-secondary/40 hover:bg-white transition-all group shadow-sm bg-surface-container-lowest"
                             >
                                 <div className="w-14 h-14 rounded-xl flex items-center justify-center font-headline-sm text-primary bg-primary/5 border border-primary/10 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                                     {oracao.titulo.charAt(0).toUpperCase()}
@@ -53,6 +59,13 @@ export default function GruposOracoes({ visiveis: visible, setIndiceSelecionado:
 
                                 <ChevronRight className="w-4 h-4 text-outline-variant group-hover:text-secondary group-hover:translate-x-1 transition-all" />
                             </motion.button>
+                            {/* Fora do botão do cartão: um botão dentro de outro não é HTML válido. */}
+                            <BotaoFavoritar
+                                favorito={ehFavorito(oracao.slug)}
+                                aoAlternar={() => aoFavoritar(oracao.slug)}
+                                className="absolute top-1/2 -translate-y-1/2 right-12"
+                            />
+                            </div>
                         ))}
                     </div>
                 </div>
@@ -60,4 +73,4 @@ export default function GruposOracoes({ visiveis: visible, setIndiceSelecionado:
         </div>
     );
 }
-
+

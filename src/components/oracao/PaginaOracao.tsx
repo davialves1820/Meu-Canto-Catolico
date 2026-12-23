@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { CONFIG_CAT, Oracao } from "@/types/oracao";
 import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
 import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
+import BotaoFavoritarOracao from "./BotaoFavoritarOracao";
 
 interface PropsPaginaOracao {
   oracao: Oracao;
@@ -30,7 +31,8 @@ export default function PaginaOracao({ oracao, relacionadas }: PropsPaginaOracao
           <span className="font-label-sm">{oracao.categoria}</span>
         </div>
         <h1 className="font-headline-xl text-4xl md:text-headline-xl text-primary mb-6">{oracao.titulo}</h1>
-        <div className="mb-10">
+        <div className="mb-10 flex flex-wrap items-center gap-3">
+          <BotaoFavoritarOracao slug={oracao.slug} />
           <BotaoCompartilhar
             caminho={`/oracoes/${oracao.slug}`}
             titulo={oracao.titulo}

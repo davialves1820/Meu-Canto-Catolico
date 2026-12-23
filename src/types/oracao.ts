@@ -82,6 +82,8 @@ export interface PropsGruposOracoes {
     visiveis: Oracao[];
     setIndiceSelecionado: (idx: number | ((prev: number | null) => number | null)) => void;
     config: ConfiguracaoCategoria;
+    ehFavorito: (slug: string) => boolean;
+    aoFavoritar: (slug: string) => void;
 }
 
 export interface PropsDetalheOracao {
@@ -92,4 +94,6 @@ export interface PropsDetalheOracao {
     aoProximo: () => void;
     temAnterior: boolean;
     temProximo: boolean;
+    favorito: boolean;
+    aoFavoritar: () => void;
 }

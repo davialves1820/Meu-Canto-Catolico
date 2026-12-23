@@ -25,7 +25,8 @@ export default function PrivacidadePage() {
             </p>
             <p>
               Se você estiver conectado, guardamos também o seu progresso nas novenas e no Rosário (os
-              dias rezados e onde você parou), para que possa continuar em outro aparelho. Como revela a
+              dias rezados e onde você parou) e as orações que você favoritou, para que possa continuar
+              em outro aparelho. Como revela a
               sua prática religiosa, é um dado pessoal sensível: usamos apenas para mostrar o progresso a
               você, sem compartilhar com ninguém. Ele é apagado junto com a conta. Sem login, o
               progresso fica só no seu navegador; se você entrar na conta no mesmo aparelho, o que foi
