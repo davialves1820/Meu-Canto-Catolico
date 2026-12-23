@@ -26,6 +26,8 @@ model User {
   resetTokenHash      String?   @map("reset_token_hash")
   resetTokenExpiresAt DateTime? @map("reset_token_expires_at") @db.Timestamptz(6)
   progressos          ProgressoUsuario[]
+  historico           HistoricoOracao[]
+  metas               MetaOracao[]
 
   @@map("users")
 }
@@ -41,4 +43,39 @@ model ProgressoUsuario {
 
   @@id([userId, chave])
   @@map("progresso_usuario")
+}
+
+/// Orações que o usuário marcou como rezadas. `dia` é a data no fuso do usuário (AAAA-MM-DD).
+model HistoricoOracao {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  tipo        String
+  /// Identifica o que foi rezado, ex.: "ave-maria", "rosario:gozosos", "novena:santo-antonio:3".
+  referencia  String
+  nome        String
+  anotacao    String?
+  realizadoEm DateTime @default(now()) @map("realizado_em") @db.Timestamptz(6)
+  dia         String   @db.VarChar(10)
+  fuso        String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dia(sort: Desc), realizadoEm(sort: Desc)])
+  @@map("historico_oracao")
+}
+
+/// Metas de oração. O progresso não é guardado: sai do histórico.
+model MetaOracao {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  tipo       String
+  quantidade Int
+  frequencia String
+  inicio     String   @db.VarChar(10)
+  fim        String?  @db.VarChar(10)
+  pausada    Boolean  @default(false)
+  criadaEm   DateTime @default(now()) @map("criada_em") @db.Timestamptz(6)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("metas_oracao")
 }

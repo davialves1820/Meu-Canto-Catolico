@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { pageMetadata } from "@/lib/shared/pageMetadata";
 import { RECURSOS } from "@/config/recursos";
 import ContaBanner from "@/components/auth/ContaBanner";
+import { HandHeart, Target } from "lucide-react";
 import OracoesFavoritas from "@/components/oracao/OracoesFavoritas";
 import { TITULOS_ORACOES } from "@/lib/shared/titulosOracoes";
 
@@ -50,6 +51,25 @@ export default async function ContaPage() {
             <h2 className="font-headline-md text-primary mb-6">Explorar</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {RECURSOS.map(({ href, icone: Icone, titulo }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="flex flex-col items-center text-center gap-2 p-5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors"
+                >
+                  <Icone size={24} className="text-primary" aria-hidden="true" />
+                  <span className="font-label-sm text-xs text-on-surface uppercase tracking-wider">{titulo}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8">
+            <h2 className="font-headline-md text-primary mb-6">Minha caminhada</h2>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { href: "/historico", Icone: HandHeart, titulo: "Meu histórico" },
+                { href: "/metas", Icone: Target, titulo: "Minhas metas" },
+              ].map(({ href, Icone, titulo }) => (
                 <Link
                   key={href}
                   href={href}

@@ -9,6 +9,7 @@ import { useFocusTrap } from "@/lib/client/hooks/utils/useFocusTrap";
 import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
 import BotaoFavoritar from "@/components/shared/BotaoFavoritar";
 import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
+import BotaoMarcarRezado from "@/components/historico/BotaoMarcarRezado";
 
 function TextoOracao({ text, title }: { text: string; title: string }) {
   const paragraphs = text.split(/\n\n+/);
@@ -154,6 +155,7 @@ export default function DetalheOracao({
         <div className="flex-1 overflow-y-auto no-scrollbar scroll-smooth">
           <div className="px-6 md:px-16 py-10 md:py-20">
             <TextoOracao text={prayer.texto} title={prayer.titulo} />
+            <BotaoMarcarRezado tipo="oracao" referencia={prayer.slug} nome={prayer.titulo} className="mt-12" />
             <div className="mt-16 pt-12 border-t border-secondary/5 flex flex-col items-center text-center">
               <Sparkles className="text-secondary/20 mb-4" size={24} aria-hidden="true" />
               <p className="font-label-sm text-outline-variant italic">Ad Maiorem Dei Gloriam</p>

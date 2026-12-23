@@ -8,6 +8,7 @@ import PsalmSection from "./PsalmSection";
 import LiturgiaInsightsCard from "./LiturgiaInsightsCard";
 import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
 import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
+import BotaoMarcarRezado from "@/components/historico/BotaoMarcarRezado";
 
 const sectionVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -60,6 +61,11 @@ export default function LiturgiaView({ liturgia, insights }: { liturgia: Liturgi
                 texto={`Evangelho ${liturgia.evangelho.referencia}: “${resumirParaCompartilhar(liturgia.evangelho.texto)}”`}
               />
             </div>
+            <BotaoMarcarRezado
+              tipo="liturgia"
+              referencia={`liturgia:${liturgia.data.split("/").reverse().join("-")}`}
+              nome={`Liturgia Diária — ${liturgia.data}`}
+            />
           </motion.div>
 
           {/* Main grid */}

@@ -36,6 +36,13 @@ export default function PrivacidadePage() {
               O Exame de Consciência não é enviado nem guardado por nós.
             </p>
             <p>
+              Se você usar o histórico de oração e as metas, guardamos na sua conta o que você marcar
+              como rezado (o tipo, o nome, a data e a hora, e a anotação que você escrever) e as metas
+              que criar. São dados pessoais sensíveis: só você os acessa, não são compartilhados com
+              ninguém e você pode editá-los ou excluí-los a qualquer momento. Eles são apagados junto
+              com a conta.
+            </p>
+            <p>
               Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.
               Usamos um cookie de sessão para manter você conectado — ele é necessário para o login
               funcionar e não é usado para rastreamento entre sites.

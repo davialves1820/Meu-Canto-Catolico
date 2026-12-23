@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import BotaoMarcarRezado from "@/components/historico/BotaoMarcarRezado";
 import { AnimatePresence, motion } from "framer-motion";
 import { PartyPopper, Sparkles } from "lucide-react";
 import misteriosData from "@/data/misterios.json";
@@ -160,6 +161,12 @@ export function RosarioApp() {
             onAnterior={progresso.voltar}
             onConcluir={concluirTerco}
           />
+
+          <BotaoMarcarRezado
+            tipo="rosario"
+            referencia={`rosario:${grupoAtual.slug}`}
+            nome={`Santo Rosário — ${grupoAtual.nome}`}
+          />
         </div>
       </div>
 
@@ -187,6 +194,12 @@ export function RosarioApp() {
                 <Sparkles className="inline-block -mt-0.5 mr-1" size={14} aria-hidden="true" />
                 Que Nossa Senhora interceda por você. Deus vos abençoe.
               </p>
+              <BotaoMarcarRezado
+                tipo="rosario"
+                referencia={`rosario:${grupoAtual.slug}`}
+                nome={`Santo Rosário — ${grupoAtual.nome}`}
+                className="mb-4"
+              />
               <div className="flex flex-col gap-2">
                 <button
                   type="button"

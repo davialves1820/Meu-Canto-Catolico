@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import BotaoMarcarRezado from "@/components/historico/BotaoMarcarRezado";
 import { Check, ChevronLeft, ChevronRight, Flame, RotateCcw, Sparkles } from "lucide-react";
 import TextoNovena from "@/components/novena/TextoNovena";
 import { useProgressoNovena } from "@/lib/client/hooks/novenas/useProgressoNovena";
@@ -206,6 +207,12 @@ export default function LeitorNovena({ novena }: PropsLeitorNovena) {
             <Check size={16} aria-hidden="true" />
             {rezado ? `Dia ${dia} rezado` : `Marcar o dia ${dia} como rezado`}
           </button>
+
+          <BotaoMarcarRezado
+            tipo="novena"
+            referencia={`novena:${novena.slug}:${versao.id}:${dia}`}
+            nome={`${novena.titulo} — Dia ${dia}`}
+          />
 
           <nav className="flex w-full items-center justify-between" aria-label="Navegação entre os dias">
             <button
