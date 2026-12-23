@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { CONFIG_CAT, Oracao } from "@/types/oracao";
 import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
 import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
+import BotaoMarcarRezado from "@/components/historico/BotaoMarcarRezado";
 
 interface PropsPaginaOracao {
   oracao: Oracao;
@@ -52,7 +53,8 @@ export default function PaginaOracao({ oracao, relacionadas }: PropsPaginaOracao
             </p>
           ))}
         </div>
-        <p className="mt-16 pt-8 border-t border-secondary/10 text-sm text-on-surface-variant">
+        <BotaoMarcarRezado tipo="oracao" referencia={oracao.slug} nome={oracao.titulo} className="mt-12" />
+        <p className="mt-12 pt-8 border-t border-secondary/10 text-sm text-on-surface-variant">
           Fonte:{" "}
           <a href={oracao.url} target="_blank" rel="noopener noreferrer" className="text-primary underline hover:no-underline">
             Padre Paulo Ricardo
