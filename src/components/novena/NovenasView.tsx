@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Flame, Search, Sparkles, X } from "lucide-react";
+import { Flame, Heart, Search, Sparkles, X } from "lucide-react";
 import CartaoNovena from "@/components/novena/CartaoNovena";
 import { MESES, normalizarTexto } from "@/lib/shared/calendarioSantos";
 import { dataDaFesta, formatarDiaMes, hojeEmBrasilia, novenasDeHoje } from "@/lib/shared/novenas";
 import { PropsNovenasView } from "@/types/novena";
+import { useFavoritos } from "@/lib/client/hooks/favoritos/useFavoritos";
 
 const QUALQUER_EPOCA = "qualquer-epoca";
 
@@ -31,6 +32,8 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState<Filtro>(null);
   const [hoje, setHoje] = useState<string | null>(null);
+  const { ehFavorito, alternar } = useFavoritos("novenas");
+  const [soFavoritas, setSoFavoritas] = useState(false);
 
   // "Hoje" e o ?mes= da URL só existem no navegador: lidos após montar, a página continua estática.
   useEffect(() => {
@@ -61,9 +64,12 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
 
   const filtradas = useMemo(() => {
     const q = normalizarTexto(busca);
-    if (!q) return novenas;
-    return novenas.filter((n) => normalizarTexto(n.santo).includes(q) || normalizarTexto(n.titulo).includes(q));
-  }, [novenas, busca]);
+    return novenas.filter(
+      (n) =>
+        (!soFavoritas || ehFavorito(n.slug)) &&
+        (!q || normalizarTexto(n.santo).includes(q) || normalizarTexto(n.titulo).includes(q))
+    );
+  }, [novenas, busca, soFavoritas, ehFavorito]);
 
   const { porMes, semData } = useMemo(() => {
     const comData = filtradas
@@ -89,8 +95,23 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
   );
 
   const buscando = busca.trim() !== "";
-  // Destaques do dia só na visão geral: com busca ou mês escolhido, a lista mostra só o pedido.
-  const visaoGeral = !buscando && !filtro;
+  // Destaques do dia só na visão geral: com busca, mês ou favoritas, a lista mostra só o pedido.
+  const visaoGeral = !buscando && !filtro && !soFavoritas;
+  const favoritas = visaoGeral ? novenas.filter((n) => ehFavorito(n.slug)) : [];
+
+  // Avisos das favoritas: em andamento hoje ou começando nos próximos dias.
+  const avisos = visaoGeral
+    ? [
+        ...emAndamento.filter(({ novena }) => ehFavorito(novena.slug)).map(({ novena, dia }) => ({
+          novena,
+          texto: dia ? `Hoje é o ${dia}º dia (de ${novena.totalDias})` : "Hoje é domingo: não se conta",
+        })),
+        ...emBreve.filter(({ novena }) => ehFavorito(novena.slug)).map(({ novena, inicio }) => ({
+          novena,
+          texto: `Começa em ${formatarDiaMes(inicio)}`,
+        })),
+      ]
+    : [];
   const vazio = porMes.length === 0 && semData.length === 0;
 
   return (
@@ -116,6 +137,21 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
               <X size={18} />
             </button>
           )}
+        </div>
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => setSoFavoritas((v) => !v)}
+            aria-pressed={soFavoritas}
+            className={`inline-flex items-center gap-2 rounded-full border px-5 py-2 font-label-sm transition-colors ${
+              soFavoritas
+                ? "border-primary bg-primary text-on-primary"
+                : "border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary"
+            }`}
+          >
+            <Heart size={14} aria-hidden="true" fill={soFavoritas ? "currentColor" : "none"} />
+            Favoritas
+          </button>
         </div>
         <div className="py-2 overflow-x-auto" role="group" aria-label="Filtrar por mês da festa">
           <div className="flex items-center gap-1 min-w-max mx-auto w-fit">
@@ -147,6 +183,45 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
         </div>
       </div>
 
+      {avisos.length > 0 && (
+        <section
+          aria-label="Suas novenas favoritas"
+          role="status"
+          className="rounded-2xl border border-primary/30 bg-primary/5 p-5 md:p-6"
+        >
+          <div className="flex items-center gap-2 text-primary mb-3">
+            <Heart size={16} aria-hidden="true" fill="currentColor" />
+            <span className="font-label-sm">Suas favoritas</span>
+          </div>
+          <ul className="space-y-2">
+            {avisos.map(({ novena, texto }) => (
+              <li key={novena.slug}>
+                <a href={`/novenas/${novena.slug}`} className="font-body-md text-on-surface hover:text-primary">
+                  <strong className="text-primary">{novena.santo}</strong>: {texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {favoritas.length > 0 && (
+        <section>
+          <TituloSecao rotulo="Atalho" titulo="Minhas novenas favoritas" />
+          <Grade>
+            {favoritas.map((novena) => (
+              <CartaoNovena
+                key={novena.slug}
+                novena={novena}
+                detalhe={novena.festa ? `Festa: ${formatarDiaMes(dataDaFesta(novena.festa, ano))}` : "Qualquer época do ano"}
+                favorito
+                aoFavoritar={() => alternar(novena.slug)}
+              />
+            ))}
+          </Grade>
+        </section>
+      )}
+
       {visaoGeral && emAndamento.length > 0 && (
         <section className="bg-surface-container-lowest border border-secondary/10 p-6 md:p-12 rounded-2xl md:rounded-3xl shadow-sm">
           <div className="flex items-center gap-2 text-primary mb-2">
@@ -161,6 +236,8 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
                 novena={novena}
                 diaAtual={dia ?? undefined}
                 detalhe={dia ? `Dia ${dia} de ${novena.totalDias}` : "Domingo: não se conta"}
+                favorito={ehFavorito(novena.slug)}
+                aoFavoritar={() => alternar(novena.slug)}
               />
             ))}
           </Grade>
@@ -172,7 +249,13 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
           <TituloSecao rotulo="Prepare-se" titulo="Começam em breve" />
           <Grade>
             {emBreve.map(({ novena, inicio }) => (
-              <CartaoNovena key={novena.slug} novena={novena} detalhe={`Começa em ${formatarDiaMes(inicio)}`} />
+              <CartaoNovena
+                key={novena.slug}
+                novena={novena}
+                detalhe={`Começa em ${formatarDiaMes(inicio)}`}
+                favorito={ehFavorito(novena.slug)}
+                aoFavoritar={() => alternar(novena.slug)}
+              />
             ))}
           </Grade>
         </section>
@@ -188,11 +271,16 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
 
       {vazio && (
         <div className="py-20 text-center border border-dashed border-outline-variant">
-          <p className="text-on-surface-variant font-body-md">Nenhuma novena encontrada para os filtros selecionados.</p>
+          <p className="text-on-surface-variant font-body-md">
+            {soFavoritas && !buscando && !filtro
+              ? "Você ainda não favoritou nenhuma novena. Toque no coração de uma novena para guardá-la aqui."
+              : "Nenhuma novena encontrada para os filtros selecionados."}
+          </p>
           <button
             type="button"
             onClick={() => {
               setBusca("");
+              setSoFavoritas(false);
               if (filtro) escolherFiltro(filtro);
             }}
             className="text-secondary font-label-sm mt-4 inline-block uppercase tracking-widest hover:underline"
@@ -207,7 +295,13 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
           <TituloSecao rotulo="Festas de" titulo={capitalizar(MESES[mes])} />
           <Grade>
             {itens.map(({ novena, festa }) => (
-              <CartaoNovena key={novena.slug} novena={novena} detalhe={`Festa: ${formatarDiaMes(festa)}`} />
+              <CartaoNovena
+                key={novena.slug}
+                novena={novena}
+                detalhe={`Festa: ${formatarDiaMes(festa)}`}
+                favorito={ehFavorito(novena.slug)}
+                aoFavoritar={() => alternar(novena.slug)}
+              />
             ))}
           </Grade>
         </section>
@@ -218,7 +312,13 @@ export default function NovenasView({ novenas, ano }: PropsNovenasView) {
           <TituloSecao rotulo="Sem data marcada" titulo="Em qualquer época" />
           <Grade>
             {semData.map((novena) => (
-              <CartaoNovena key={novena.slug} novena={novena} detalhe="Qualquer época do ano" />
+              <CartaoNovena
+                key={novena.slug}
+                novena={novena}
+                detalhe="Qualquer época do ano"
+                favorito={ehFavorito(novena.slug)}
+                aoFavoritar={() => alternar(novena.slug)}
+              />
             ))}
           </Grade>
         </section>

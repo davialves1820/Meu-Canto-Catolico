@@ -3,8 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PropsGradeSantos, PropsCartaoSanto } from "@/types/santos";
+import BotaoFavoritar from "@/components/shared/BotaoFavoritar";
+import { useFavoritos, type Favoritos } from "@/lib/client/hooks/favoritos/useFavoritos";
 
+/** Grade de santos com o coração de favoritar nos cartões. */
 export default function GradeSantos({ santos }: PropsGradeSantos) {
+  const favoritos = useFavoritos("santos");
+  return <GradeComFavoritos santos={santos} favoritos={favoritos} />;
+}
+
+/** Quem já usa os favoritos de santos na tela (ex.: a lista de favoritos) repassa o mesmo estado. */
+export function GradeComFavoritos({ santos, favoritos }: PropsGradeSantos & { favoritos: Favoritos }) {
   if (santos.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-32 text-center">
@@ -23,13 +32,25 @@ export default function GradeSantos({ santos }: PropsGradeSantos) {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {santos.map((santo) => <CartaoSanto key={santo.slug} santo={santo} />)}
+      {santos.map((santo) => (
+        <CartaoSanto
+          key={santo.slug}
+          santo={santo}
+          favorito={favoritos.ehFavorito(santo.slug)}
+          aoFavoritar={() => favoritos.alternar(santo.slug)}
+        />
+      ))}
     </div>
   );
 }
 
-function CartaoSanto({ santo }: PropsCartaoSanto) {
+function CartaoSanto({
+  santo,
+  favorito,
+  aoFavoritar,
+}: PropsCartaoSanto & { favorito: boolean; aoFavoritar: () => void }) {
   return (
+    <div className="relative">
     <Link
       href={`/santos/${santo.slug}`}
       className="group cursor-pointer block"
@@ -59,5 +80,13 @@ function CartaoSanto({ santo }: PropsCartaoSanto) {
         {santo.resumo}
       </p>
     </Link>
+    {/* Fora do link: um botão dentro de um link não é HTML válido. */}
+    <BotaoFavoritar
+      item="santo"
+      favorito={favorito}
+      aoAlternar={aoFavoritar}
+      className="absolute top-2 right-2 bg-background/80 backdrop-blur-sm shadow-sm"
+    />
+    </div>
   );
 }

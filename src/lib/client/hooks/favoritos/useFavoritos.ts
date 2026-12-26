@@ -33,7 +33,10 @@ export function useFavoritos(tipo: TipoFavorito) {
     [slugs, gravar]
   );
 
-  return { favoritos: slugs, ehFavorito: (slug: string) => conjunto.has(slug), alternar, pronto };
+  // Estável enquanto os favoritos não mudam: pode entrar nas dependências de useMemo/useEffect.
+  const ehFavorito = useCallback((slug: string) => conjunto.has(slug), [conjunto]);
+
+  return { favoritos: slugs, ehFavorito, alternar, pronto };
 }
 
 export type Favoritos = ReturnType<typeof useFavoritos>;

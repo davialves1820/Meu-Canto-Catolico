@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PropsCartaoNovena } from "@/types/novena";
+import BotaoFavoritar from "@/components/shared/BotaoFavoritar";
 
-export default function CartaoNovena({ novena, detalhe, diaAtual }: PropsCartaoNovena) {
+export default function CartaoNovena({ novena, detalhe, diaAtual, favorito = false, aoFavoritar }: PropsCartaoNovena) {
   return (
-    // Sem prefetch: a lista tem mais de cem cartões, e cada um visível carregaria uma página do cache.
+    <div className="relative">
+    {/* Sem prefetch: a lista tem mais de cem cartões, e cada um visível carregaria uma página do cache. */}
     <Link
       href={`/novenas/${novena.slug}`}
       prefetch={false}
@@ -39,5 +41,15 @@ export default function CartaoNovena({ novena, detalhe, diaAtual }: PropsCartaoN
       </h3>
       <p className="text-xs text-on-surface-variant mt-2 line-clamp-2 font-body-md">{novena.descricao}</p>
     </Link>
+    {/* Fora do link: um botão dentro de um link não é HTML válido. Só nas telas que já têm os favoritos. */}
+    {aoFavoritar && (
+      <BotaoFavoritar
+        item="novena"
+        favorito={favorito}
+        aoAlternar={aoFavoritar}
+        className="absolute top-2 right-2 bg-background/80 backdrop-blur-sm shadow-sm"
+      />
+    )}
+    </div>
   );
 }

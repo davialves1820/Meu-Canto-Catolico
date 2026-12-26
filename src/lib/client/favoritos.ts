@@ -8,7 +8,8 @@ export type TipoFavorito = "oracoes" | "santos" | "novenas";
 
 export const MAXIMO_FAVORITOS = 200;
 
-const PADRAO_SLUG = /^[a-z0-9-]{1,120}$/;
+/** Slugs de orações e novenas usam hífen; os dos santos também usam underscore. */
+const PADRAO_SLUG = /^[a-z0-9_-]{1,120}$/;
 
 /** Mantém só slugs válidos, sem repetir, na ordem em que foram favoritados. */
 export function normalizarFavoritos(bruto: unknown): string[] {
@@ -38,4 +39,44 @@ export function configFavoritos(tipo: TipoFavorito): ConfigProgresso<string[]> {
     converterAntigo: () => null,
     mesclar: mesclarFavoritos,
   };
+}
+
+export interface AvisoFavorito {
+  tipo: "santo" | "novena";
+  slug: string;
+  href: string;
+  texto: string;
+}
+
+interface EntradaAvisos {
+  /** Santos cuja festa é hoje. */
+  santosDeHoje: { slug: string; nome: string }[];
+  /** Novenas em andamento hoje ou que começam em breve, com a frase pronta ("Hoje é o 3º dia"). */
+  novenasDoMomento: { slug: string; titulo: string; detalhe: string }[];
+}
+
+/** O que, entre o que acontece hoje, é favorito de quem está olhando: "Hoje é a festa de São …". */
+export function avisosDeFavoritos(
+  { santosDeHoje, novenasDoMomento }: EntradaAvisos,
+  santoFavorito: (slug: string) => boolean,
+  novenaFavorita: (slug: string) => boolean
+): AvisoFavorito[] {
+  return [
+    ...santosDeHoje
+      .filter((s) => santoFavorito(s.slug))
+      .map((s) => ({
+        tipo: "santo" as const,
+        slug: s.slug,
+        href: `/santos/${s.slug}`,
+        texto: `Hoje é a festa de ${s.nome}`,
+      })),
+    ...novenasDoMomento
+      .filter((n) => novenaFavorita(n.slug))
+      .map((n) => ({
+        tipo: "novena" as const,
+        slug: n.slug,
+        href: `/novenas/${n.slug}`,
+        texto: `${n.titulo}: ${n.detalhe}`,
+      })),
+  ];
 }

@@ -7,6 +7,7 @@ import { getNovenaPorSlug, getNovenasResumo } from "@/lib/server/services/novena
 import { getSantoPorSlug } from "@/lib/server/services/santos";
 import { SANTO_POR_NOVENA } from "@/config/santosNovenas";
 import LeitorNovena from "@/components/novena/LeitorNovena";
+import BotaoFavoritarItem from "@/components/shared/BotaoFavoritarItem";
 import { PropsPaginaDetalheNovena } from "@/types/novena";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -123,6 +124,9 @@ export default async function PaginaDetalheNovena({ params }: PropsPaginaDetalhe
             </div>
             <h1 className="font-headline-xl text-4xl md:text-headline-xl text-primary mb-6">{novena.titulo}</h1>
             <p className="font-body-lg text-on-surface-variant leading-relaxed">{novena.descricao}</p>
+            <div className="mt-6">
+              <BotaoFavoritarItem tipo="novenas" slug={novena.slug} item="novena" />
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
               {campos.map((c) => (
                 <div key={c.label} className="flex gap-3">

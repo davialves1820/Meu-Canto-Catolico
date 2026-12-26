@@ -5,6 +5,8 @@ import GradeSantos from "@/components/santos/SantosGrid";
 import FiltrosSantos from "@/components/santos/SantosFiltros";
 import BuscaSantos from "@/components/santos/BuscaSantos";
 import AlfabetoSantos from "@/components/santos/SantosAlfabeto";
+import FiltroFavoritosSantos from "@/components/santos/FiltroFavoritosSantos";
+import SantosFavoritos from "@/components/santos/SantosFavoritos";
 import { Metadata } from "next";
 import { CalendarDays, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { PropsPaginaSantos, PropsPaginacao } from "@/types/santos";
@@ -88,8 +90,12 @@ export default async function PaginaSantos({ searchParams }: PropsPaginaSantos) 
   const busca = params.busca ?? "";
   const pagina = Number(params.pagina ?? 1);
   const inicial = params.inicial ?? "";
+  const soFavoritos = params.favoritos === "1";
 
-  const { santos, total, totalPaginas } = await getSantos({ tipo, busca, pagina, inicial });
+  // Os favoritos moram no navegador: com o filtro ligado, quem lista é o SantosFavoritos.
+  const { santos, total, totalPaginas } = soFavoritos
+    ? { santos: [], total: 0, totalPaginas: 0 }
+    : await getSantos({ tipo, busca, pagina, inicial });
 
   return (
     <div className="max-w-4xl mx-auto px-margin-mobile md:px-6 py-12 md:py-24">
@@ -109,6 +115,7 @@ export default async function PaginaSantos({ searchParams }: PropsPaginaSantos) 
         <div className="mt-12 max-w-2xl mx-auto space-y-8">
           <BuscaSantos valorInicial={busca} />
           <FiltrosSantos tipos={["Todos", "Doutor", "Apostolo"]} tipoAtivo={tipo} />
+          <FiltroFavoritosSantos />
           <div className="border-t border-outline-variant/30 pt-4">
             <AlfabetoSantos inicialAtiva={inicial} />
           </div>
@@ -122,7 +129,9 @@ export default async function PaginaSantos({ searchParams }: PropsPaginaSantos) 
       </div>
 
       <div className="w-full">
-        {total === 0 ? (
+        {soFavoritos ? (
+          <SantosFavoritos busca={busca} tipo={tipo} inicial={inicial} />
+        ) : total === 0 ? (
           <div className="py-20 text-center border border-dashed border-outline-variant">
             <p className="text-on-surface-variant font-body-md">Nenhum santo encontrado para os filtros selecionados.</p>
             <Link href="/santos" className="text-secondary font-label-sm mt-4 inline-block uppercase tracking-widest hover:underline">

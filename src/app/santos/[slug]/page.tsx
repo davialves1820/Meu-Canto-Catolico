@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { pageMetadata } from "@/lib/shared/pageMetadata";
 import { siteConfig, absoluteUrl } from "@/config/site";
 import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
+import BotaoFavoritarItem from "@/components/shared/BotaoFavoritarItem";
 
 // Todos os slugs são conhecidos no build: sem isto, cada URL inventada grava um 404 no cache (ISR).
 export const dynamicParams = false;
@@ -114,12 +115,15 @@ export default async function PaginaDetalheSanto({ params }: PropsPaginaDetalheS
                 <span className="font-label-sm">{santo.tipo}</span>
               </div>
               <h1 className="font-headline-xl text-headline-xl text-primary mb-6">{santo.nome}</h1>
-              <BotaoCompartilhar
-                caminho={`/santos/${santo.slug}`}
-                titulo={santo.nome}
-                texto={`${santo.nome} — ${santo.tipo}`}
-                className="py-2 px-4"
-              />
+              <div className="flex flex-wrap items-center gap-3">
+                <BotaoFavoritarItem tipo="santos" slug={santo.slug} item="santo" />
+                <BotaoCompartilhar
+                  caminho={`/santos/${santo.slug}`}
+                  titulo={santo.nome}
+                  texto={`${santo.nome} — ${santo.tipo}`}
+                  className="py-2 px-4"
+                />
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
                 {campos.slice(0, 4).map((c) => (
                   <div key={c.label} className="flex gap-3">

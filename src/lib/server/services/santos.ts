@@ -5,8 +5,14 @@ import { Santo, OpcoesBuscaSantos } from "@/types/santos";
 const TODOS = (santosData as { santos: Santo[] }).santos;
 const POR_PAGINA_PADRAO = 24;
 
-export async function getSantos({ tipo = "Todos", busca = "", pagina = 1, porPagina = POR_PAGINA_PADRAO, inicial = "", }: OpcoesBuscaSantos = {}) {
+export async function getSantos({ tipo = "Todos", busca = "", pagina = 1, porPagina = POR_PAGINA_PADRAO, inicial = "", slugs, }: OpcoesBuscaSantos = {}) {
   let lista = [...TODOS];
+
+  // Favoritos: só os slugs pedidos, antes dos demais filtros (busca, tipo e inicial valem dentro deles).
+  if (slugs) {
+    const pedidos = new Set(slugs);
+    lista = lista.filter((s) => pedidos.has(s.slug));
+  }
 
   // Filtro por tipo
   if (tipo && tipo !== "Todos") {
