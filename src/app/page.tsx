@@ -3,13 +3,15 @@ import Image from "next/image";
 import { getLiturgiaDiaria } from "@/lib/server/services/liturgia";
 import { buscarNoticias } from "@/lib/server/services/noticias";
 import { getNovenasResumo } from "@/lib/server/services/novenas";
+import { getSantosDoDia } from "@/lib/server/services/santoDoDia";
+import { formatarDiaMes, hojeEmBrasilia, novenasDeHoje } from "@/lib/shared/novenas";
 import { TODAS_AS_FONTES } from "@/config/feeds";
 import NoticiaCard from "@/components/noticias/NoticiaCard";
 import SantoDoDia from "@/components/santos/SantoDoDia";
 import NovenasDoDia from "@/components/novena/NovenasDoDia";
 import ExegeseButton from "@/components/liturgia/ExegeseButton";
 import ContinuarLeitura from "@/components/home/ContinuarLeitura";
-import OracoesFavoritas from "@/components/oracao/OracoesFavoritas";
+import MeusFavoritos from "@/components/favoritos/MeusFavoritos";
 import { TITULOS_ORACOES } from "@/lib/shared/titulosOracoes";
 import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
 import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
@@ -40,12 +42,30 @@ export default async function Home() {
   const monthNumeric = (brDate.getMonth() + 1).toString();
   const year = brDate.getFullYear().toString();
 
-  const [liturgia, noticiasBrutas, novenasResumo] = await Promise.all([
+  const [liturgia, noticiasBrutas, novenasResumo, santosDeHoje] = await Promise.all([
     getLiturgiaDiaria(day.toString(), monthNumeric, year),
     buscarNoticias(TODAS_AS_FONTES, 3),
     getNovenasResumo(),
+    getSantosDoDia(),
   ]);
   // Só o necessário para o "Continuar de onde parei" (identifica a novena em andamento).
+  // O que é favorito do visitante e acontece hoje (festa de santo, novena em andamento ou prestes a começar).
+  const { emAndamento, emBreve } = novenasDeHoje(novenasResumo, hojeEmBrasilia());
+  const hojeParaFavoritos = {
+    santosDeHoje: santosDeHoje.map(({ slug, nome }) => ({ slug, nome })),
+    novenasDoMomento: [
+      ...emAndamento.map(({ novena, dia }) => ({
+        slug: novena.slug,
+        titulo: novena.titulo,
+        detalhe: dia ? `hoje é o ${dia}º dia` : "hoje é domingo, não se conta",
+      })),
+      ...emBreve.map(({ novena, inicio }) => ({
+        slug: novena.slug,
+        titulo: novena.titulo,
+        detalhe: `começa em ${formatarDiaMes(inicio)}`,
+      })),
+    ],
+  };
   const novenasBasicas = novenasResumo.map(({ slug, titulo, totalDias }) => ({ slug, titulo, totalDias }));
   // buscarNoticias busca até 3 por fonte antes de misturar — corta pra exatamente
   // 3 no total, pra manter a grade de destaque da home em 3 colunas.
@@ -124,8 +144,15 @@ export default async function Home() {
         {/* Retomar a última leitura (some se o visitante nunca leu nada) */}
         <ContinuarLeitura novenas={novenasBasicas} />
 
-        {/* Orações favoritas (some se não houver nenhuma) */}
-        <OracoesFavoritas oracoes={TITULOS_ORACOES} ocultarSeVazio limite={4} className="px-5 md:px-16 pt-4 pb-2" />
+        {/* Favoritos: orações, santos e novenas (some se não houver nenhum) */}
+        <MeusFavoritos
+          oracoes={TITULOS_ORACOES}
+          novenas={novenasResumo.map(({ slug, titulo }) => ({ slug, titulo }))}
+          hoje={hojeParaFavoritos}
+          ocultarSeVazio
+          limite={4}
+          className="px-5 md:px-16 pt-4 pb-2"
+        />
 
         {/* Atalhos */}
         <section className="px-5 md:px-16 py-12">

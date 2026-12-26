@@ -21,10 +21,12 @@ export interface OpcoesBuscaSantos {
   pagina?: number;
   porPagina?: number;
   inicial?: string;
+  /** Só estes santos (os favoritos de quem pediu). */
+  slugs?: string[];
 }
 
 export interface PropsPaginaSantos {
-  searchParams: Promise<{ tipo?: string; busca?: string; pagina?: string; inicial?: string }>;
+  searchParams: Promise<{ tipo?: string; busca?: string; pagina?: string; inicial?: string; favoritos?: string }>;
 }
 
 export interface PropsPaginacao {

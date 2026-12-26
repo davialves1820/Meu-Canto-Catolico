@@ -8,8 +8,9 @@ import { pageMetadata } from "@/lib/shared/pageMetadata";
 import { RECURSOS } from "@/config/recursos";
 import ContaBanner from "@/components/auth/ContaBanner";
 import { HandHeart, Target } from "lucide-react";
-import OracoesFavoritas from "@/components/oracao/OracoesFavoritas";
+import MeusFavoritos from "@/components/favoritos/MeusFavoritos";
 import { TITULOS_ORACOES } from "@/lib/shared/titulosOracoes";
+import { getNovenasResumo } from "@/lib/server/services/novenas";
 
 export const metadata: Metadata = pageMetadata({
   title: "Meu Perfil",
@@ -24,7 +25,7 @@ export default async function ContaPage() {
     redirect("/entrar?callbackUrl=/conta");
   }
 
-  const criadoEm = await buscarDataCadastro(session.user.id);
+  const [criadoEm, novenas] = await Promise.all([buscarDataCadastro(session.user.id), getNovenasResumo()]);
   const membroDesde = criadoEm
     ? new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" }).format(criadoEm)
     : "";
@@ -42,8 +43,9 @@ export default async function ContaPage() {
             membroDesde={membroDesde}
           />
 
-          <OracoesFavoritas
+          <MeusFavoritos
             oracoes={TITULOS_ORACOES}
+            novenas={novenas.map(({ slug, titulo }) => ({ slug, titulo }))}
             className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8"
           />
 

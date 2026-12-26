@@ -77,6 +77,9 @@ export interface PropsCartaoNovena {
   detalhe?: string;
   /** Dia em andamento hoje (1-based), quando a novena está sendo rezada. */
   diaAtual?: number;
+  /** Com `aoFavoritar`, mostra o coração de favoritar no cartão. */
+  favorito?: boolean;
+  aoFavoritar?: () => void;
 }
 
 export interface PropsLeitorNovena {

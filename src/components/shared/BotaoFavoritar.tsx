@@ -7,12 +7,17 @@ interface PropsBotaoFavoritar {
   aoAlternar: () => void;
   /** "rotulo" mostra o texto ao lado do ícone; "icone" só o coração. */
   variante?: "rotulo" | "icone";
+  /** O que é favoritado, para o rótulo: "Favoritar oração" (padrão), "Favoritar santo"… */
+  item?: string;
+  /** Nome do que é favoritado, para distinguir vários botões iguais numa lista. */
+  nome?: string;
   className?: string;
 }
 
 /** Botão de coração para favoritar; o estado é lido por leitores de tela via aria-pressed. */
-export default function BotaoFavoritar({ favorito, aoAlternar, variante = "icone", className = "" }: PropsBotaoFavoritar) {
-  const rotulo = favorito ? "Remover dos favoritos" : "Favoritar oração";
+export default function BotaoFavoritar({ favorito, aoAlternar, variante = "icone", item = "oração", nome, className = "" }: PropsBotaoFavoritar) {
+  const base = favorito ? "Remover dos favoritos" : `Favoritar ${item}`;
+  const rotulo = nome ? `${base}: ${nome}` : base;
   return (
     <button
       type="button"
