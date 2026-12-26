@@ -40,7 +40,8 @@ export default function PrivacidadePage() {
               como rezado (o tipo, o nome, a data e a hora, e a anotação que você escrever) e as metas
               que criar. São dados pessoais sensíveis: só você os acessa, não são compartilhados com
               ninguém e você pode editá-los ou excluí-los a qualquer momento. Eles são apagados junto
-              com a conta.
+              com a conta. O mesmo vale para o histórico de leitura (os capítulos da Bíblia e do
+              Catecismo que você marcar como lidos, com data, hora e anotação) e para as metas de leitura.
             </p>
             <p>
               Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.

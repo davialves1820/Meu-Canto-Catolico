@@ -17,6 +17,8 @@ import SumarioCatecismo from "./SumarioCatecismo";
 import IrParaParagrafo from "./IrParaParagrafo";
 import ItemCabecalho from "./ItemCabecalho";
 import ItemParagrafo from "./ItemParagrafo";
+import BotaoMarcarLido from "@/components/historico/BotaoMarcarLido";
+import { referenciaCatecismo } from "@/lib/shared/leitura";
 
 const CHAVE_NOTAS = "catecismo-exibir-notas";
 
@@ -161,6 +163,12 @@ export default function LeitorCatecismo({ dados, indice, totalParagrafos, paragr
           {semRepetidos(capitulo.apendice).map((item, i) => (
             <ItemCabecalho key={i} item={item} idNotas="nota-apendice" t={t} exibirNotas={exibirNotas} />
           ))}
+          <BotaoMarcarLido
+            tipo="catecismo"
+            referencia={referenciaCatecismo(capitulo.slug)}
+            rotulo="Marcar capítulo como lido"
+            className="mt-12"
+          />
         </motion.div>
       </div>
 
