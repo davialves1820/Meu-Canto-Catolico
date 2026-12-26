@@ -12,6 +12,8 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { pageMetadata } from "@/lib/shared/pageMetadata";
 import { siteConfig, absoluteUrl } from "@/config/site";
 import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
+import BotaoMarcarLido from "@/components/historico/BotaoMarcarLido";
+import { referenciaSanto } from "@/lib/shared/leitura";
 
 // Todos os slugs são conhecidos no build: sem isto, cada URL inventada grava um 404 no cache (ISR).
 export const dynamicParams = false;
@@ -120,6 +122,7 @@ export default async function PaginaDetalheSanto({ params }: PropsPaginaDetalheS
                 texto={`${santo.nome} — ${santo.tipo}`}
                 className="py-2 px-4"
               />
+              <BotaoMarcarLido tipo="santo" referencia={referenciaSanto(santo.slug)} className="items-start mt-4" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
                 {campos.slice(0, 4).map((c) => (
                   <div key={c.label} className="flex gap-3">

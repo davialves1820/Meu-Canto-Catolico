@@ -13,6 +13,8 @@ import BuscaVersiculo from "@/components/biblia/leitor-biblia/BuscaVersiculo";
 import PainelConfiguracoes from "@/components/biblia/leitor-biblia/PainelConfiguracoes";
 import ConteudoCapitulo from "@/components/biblia/leitor-biblia/ConteudoCapitulo";
 import RodapeNavegacao from "@/components/biblia/leitor-biblia/RodapeNavegacao";
+import BotaoMarcarLido from "@/components/historico/BotaoMarcarLido";
+import { referenciaBiblia, slugLivro } from "@/lib/shared/leitura";
 
 export default function LeitorBiblia({
   livro,
@@ -127,6 +129,13 @@ export default function LeitorBiblia({
           refsVersiculo={refsVersiculo}
         />
       </div>
+
+      <BotaoMarcarLido
+        tipo="biblia"
+        referencia={referenciaBiblia(slugLivro(livro.nome), capituloAtual.capitulo)}
+        rotulo={`Marcar ${livro.nome} ${capituloAtual.capitulo} como lido`}
+        className="px-5 pb-10"
+      />
 
       {modoLeitura === "paginado" && (
         <RodapeNavegacao
