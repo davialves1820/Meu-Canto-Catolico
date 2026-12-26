@@ -15,7 +15,7 @@ export class ErroApi extends Error {
   }
 }
 
-async function chamar<T>(url: string, init?: RequestInit): Promise<T> {
+export async function chamar<T>(url: string, init?: RequestInit): Promise<T> {
   let resposta: Response;
   try {
     resposta = await fetch(url, {
@@ -32,7 +32,7 @@ async function chamar<T>(url: string, init?: RequestInit): Promise<T> {
   return corpo as T;
 }
 
-const json = (corpo: unknown) => JSON.stringify(corpo);
+export const json = (corpo: unknown) => JSON.stringify(corpo);
 
 export const registrarOracao = (dados: { tipo: TipoOracao; referencia: string; nome: string; anotacao?: string }) =>
   chamar<{ registro: RegistroHistorico; duplicado: boolean }>("/api/historico", {
