@@ -41,8 +41,7 @@ export default function PrivacidadePage() {
               que criar. São dados pessoais sensíveis: só você os acessa, não são compartilhados com
               ninguém e você pode editá-los ou excluí-los a qualquer momento. Eles são apagados junto
               com a conta. O mesmo vale para o histórico de leitura (os capítulos da Bíblia e do
-              Catecismo, as liturgias e os santos que você marcar como lidos, com data, hora e
-              anotação) e para as metas de leitura.
+              Catecismo que você marcar como lidos, com data, hora e anotação) e para as metas de leitura.
             </p>
             <p>
               Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.

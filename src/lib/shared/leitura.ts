@@ -11,22 +11,18 @@ import {
  * formato de progresso do histórico de oração (dia no fuso do usuário, semana de domingo a sábado).
  */
 
-export const TIPOS_LEITURA = ["biblia", "catecismo", "liturgia", "santo"] as const;
+export const TIPOS_LEITURA = ["biblia", "catecismo"] as const;
 export type TipoLeitura = (typeof TIPOS_LEITURA)[number];
 
 export const ROTULO_LEITURA: Record<TipoLeitura, string> = {
   biblia: "Bíblia",
   catecismo: "Catecismo",
-  liturgia: "Liturgia Diária",
-  santo: "Santoral",
 };
 
 /** Como a meta fala de uma unidade de cada conteúdo, ex.: "3 capítulos da Bíblia por dia". */
 export const UNIDADE_LEITURA: Record<TipoLeitura, { singular: string; plural: string; de: string }> = {
   biblia: { singular: "capítulo", plural: "capítulos", de: "da Bíblia" },
   catecismo: { singular: "capítulo", plural: "capítulos", de: "do Catecismo" },
-  liturgia: { singular: "liturgia", plural: "liturgias", de: "" },
-  santo: { singular: "santo", plural: "santos", de: "" },
 };
 
 export const FREQUENCIAS_LEITURA = ["diaria", "semanal", "prazo"] as const;
@@ -60,8 +56,6 @@ export function slugLivro(nome: string): string {
 
 export const referenciaBiblia = (livroSlug: string, capitulo: number) => `biblia:${livroSlug}:${capitulo}`;
 export const referenciaCatecismo = (capituloSlug: string) => `catecismo:${capituloSlug}`;
-export const referenciaLiturgia = (dia: string) => `liturgia:${dia}`;
-export const referenciaSanto = (slug: string) => `santo:${slug}`;
 
 /** "biblia:joao:3" → { livro: "joao", capitulo: 3 }; null se não for desse formato. */
 export function lerReferenciaBiblia(referencia: string): { livro: string; capitulo: number } | null {

@@ -22,7 +22,7 @@ const CONFIG: ConfigHistorico = {
   vazio: {
     titulo: "Nenhuma leitura registrada",
     semFiltro:
-      "Quando você marcar um capítulo da Bíblia, um capítulo do Catecismo, a liturgia do dia ou um santo como lidos, eles aparecem aqui.",
+      "Quando você marcar um capítulo da Bíblia ou do Catecismo como lido, ele aparece aqui.",
     link: { href: "/biblia", rotulo: "Começar pela Bíblia" },
   },
 };

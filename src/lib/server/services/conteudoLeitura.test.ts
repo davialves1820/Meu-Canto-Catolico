@@ -20,12 +20,9 @@ describe("conteúdo de leitura (dados reais)", () => {
     expect(await resolverLeitura("biblia", "oracao:joao:1")).toBeNull();
   });
 
-  it("valida liturgia, Catecismo e santos", async () => {
-    expect((await resolverLeitura("liturgia", "liturgia:2026-12-26"))?.nome).toBe("Liturgia Diária — 26/12/2026");
-    expect(await resolverLeitura("liturgia", "liturgia:2026-02-30")).toBeNull();
+  it("valida os capítulos do Catecismo e recusa outros conteúdos", async () => {
     expect(await resolverLeitura("catecismo", "catecismo:nao-existe")).toBeNull();
-    expect(await resolverLeitura("santo", "santo:nao_existe_mesmo")).toBeNull();
-    expect((await resolverLeitura("santo", "santo:achilles_puchala"))?.nome).toBeTruthy();
+    expect(await resolverLeitura("catecismo", "liturgia:2026-12-26")).toBeNull();
   });
 
   it("aponta o capítulo seguinte da Bíblia, passando de livro quando preciso", async () => {

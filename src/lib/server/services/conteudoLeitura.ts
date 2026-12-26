@@ -1,8 +1,7 @@
 import { cache } from "react";
 import { getDadosBiblia } from "./biblia";
 import { getIndiceCatecismo } from "./catecismo";
-import { getSantoPorSlug } from "./santos";
-import { diaValido, formatarDia, LIMITES } from "@/lib/shared/historico";
+import { LIMITES } from "@/lib/shared/historico";
 import {
   lerReferenciaBiblia,
   proximoCapituloBiblia,
@@ -51,15 +50,6 @@ export async function resolverLeitura(
       const slug = /^catecismo:([a-z0-9-]+)$/.exec(referencia)?.[1];
       const cap = slug ? (await capitulosCatecismo()).find((c) => c.slug === slug) : undefined;
       return cap ? { nome: limitar(`Catecismo — ${cap.titulo} (§${cap.inicio}–${cap.fim})`), grupo: null } : null;
-    }
-    case "liturgia": {
-      const dia = /^liturgia:(\d{4}-\d{2}-\d{2})$/.exec(referencia)?.[1];
-      return dia && diaValido(dia) ? { nome: `Liturgia Diária — ${formatarDia(dia)}`, grupo: null } : null;
-    }
-    case "santo": {
-      const slug = /^santo:([a-z0-9_-]+)$/.exec(referencia)?.[1];
-      const santo = slug ? await getSantoPorSlug(slug) : null;
-      return santo ? { nome: limitar(santo.nome), grupo: null } : null;
     }
   }
 }

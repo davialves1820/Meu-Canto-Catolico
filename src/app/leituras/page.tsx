@@ -7,7 +7,7 @@ import LeiturasView from "@/components/leituras/LeiturasView";
 
 export const metadata: Metadata = pageMetadata({
   title: "Minhas leituras",
-  description: "O que você leu na Bíblia, no Catecismo, na liturgia e no Santoral.",
+  description: "O que você leu na Bíblia e no Catecismo.",
   path: "/leituras",
   noIndex: true,
 });

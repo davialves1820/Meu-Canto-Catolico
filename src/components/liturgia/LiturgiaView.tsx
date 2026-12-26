@@ -9,8 +9,6 @@ import LiturgiaInsightsCard from "./LiturgiaInsightsCard";
 import BotaoCompartilhar from "@/components/shared/BotaoCompartilhar";
 import { resumirParaCompartilhar } from "@/lib/shared/compartilhar";
 import BotaoMarcarRezado from "@/components/historico/BotaoMarcarRezado";
-import BotaoMarcarLido from "@/components/historico/BotaoMarcarLido";
-import { referenciaLiturgia } from "@/lib/shared/leitura";
 
 const sectionVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -68,7 +66,6 @@ export default function LiturgiaView({ liturgia, insights }: { liturgia: Liturgi
               referencia={`liturgia:${liturgia.data.split("/").reverse().join("-")}`}
               nome={`Liturgia Diária — ${liturgia.data}`}
             />
-            <BotaoMarcarLido tipo="liturgia" referencia={referenciaLiturgia(liturgia.data.split("/").reverse().join("-"))} />
           </motion.div>
 
           {/* Main grid */}

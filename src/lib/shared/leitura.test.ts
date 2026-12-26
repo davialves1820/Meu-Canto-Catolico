@@ -118,7 +118,7 @@ describe("validarMetaLeitura", () => {
   });
 
   it("livro específico é só da Bíblia; data final não pode ser anterior à inicial", () => {
-    expect(validarMetaLeitura(meta({ tipo: "liturgia", livro: "joao" }))).toMatch(/Só a Bíblia/);
+    expect(validarMetaLeitura(meta({ tipo: "catecismo", livro: "joao" }))).toMatch(/Só a Bíblia/);
     expect(validarMetaLeitura(meta({ inicio: "2026-12-10", fim: "2026-12-09" }))).toMatch(/anterior/);
   });
 });
@@ -161,8 +161,8 @@ describe("calcularProgressoLeitura", () => {
   });
 
   it("separa por tipo de conteúdo", () => {
-    const registros = [ler("liturgia:2026-12-23", "2026-12-23", null, "liturgia")];
-    expect(calcularProgressoLeitura(meta({ tipo: "liturgia", quantidade: 1 }), registros, "2026-12-23").concluida).toBe(true);
+    const registros = [ler("catecismo:o-credo", "2026-12-23", null, "catecismo")];
+    expect(calcularProgressoLeitura(meta({ tipo: "catecismo", quantidade: 1 }), registros, "2026-12-23").concluida).toBe(true);
     expect(calcularProgressoLeitura(meta(), registros, "2026-12-23").feito).toBe(0);
   });
 
