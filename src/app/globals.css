@@ -80,6 +80,18 @@
   --color-saint-light: hsl(var(--saint-light));
 }
 
+/* Altura da barra de navegação inferior (components/shared/BarraInferior.tsx); 0 no desktop.
+   Tudo que fica fixo no rodapé do celular soma esta variável para não ficar atrás dela. */
+:root {
+  --barra-inferior: 0px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --barra-inferior: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
 @layer base {
 
   :root {
@@ -462,6 +474,18 @@
 
   .page-enter {
     animation: page-enter 220ms ease-out backwards;
+  }
+
+  /* Toasts (components/shared/ToastHost.tsx): só animam para quem não pediu menos movimento. */
+  @keyframes toast-entrada {
+    from { opacity: 0; transform: translateY(-0.5rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toast-entrada {
+      animation: toast-entrada 180ms ease-out backwards;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

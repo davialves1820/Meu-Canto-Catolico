@@ -99,3 +99,75 @@ export async function enviarEmailRedefinicaoSenha({
     ),
   });
 }
+
+export async function enviarEmailConfirmacaoLiturgia({
+  para,
+  linkConfirmacao,
+}: {
+  para: string;
+  linkConfirmacao: string;
+}): Promise<boolean> {
+  return enviar({
+    para,
+    assunto: "Confirme para receber a liturgia diária — Meu Canto Católico",
+    html: layout(
+      "Confirme seu e-mail",
+      `
+        <p>Recebemos um pedido para enviar a liturgia diária (leituras, salmo e Evangelho) para este endereço.</p>
+        <p style="text-align: center; margin: 32px 0;">
+          <a href="${linkConfirmacao}" style="background: #755b00; color: #fbf9f4; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
+            Confirmar e receber a liturgia
+          </a>
+        </p>
+        <p style="font-size: 13px; color: #4d4540;">Se não foi você, ignore este e-mail: sem a confirmação, nada será enviado e o endereço é descartado.</p>
+      `,
+    ),
+  });
+}
+
+export interface EmailLiturgiaParaEnviar {
+  para: string;
+  assunto: string;
+  corpo: string;
+  /** Vai no rodapé e nos cabeçalhos List-Unsubscribe (cancelar com um clique no próprio e-mail). */
+  linkCancelar: string;
+  /** Endpoint que aceita o cancelamento por POST (RFC 8058). */
+  linkCancelarUmClique: string;
+}
+
+/** Envia até 100 e-mails por chamada (limite do Resend). true = o lote inteiro foi aceito. */
+export async function enviarLiturgiaEmLote(emails: EmailLiturgiaParaEnviar[]): Promise<boolean> {
+  const resend = getClient();
+  if (!resend || !REMETENTE) {
+    console.error("[email] RESEND_API_KEY ou RESEND_FROM_EMAIL não configurados.");
+    return false;
+  }
+  if (emails.length === 0) return true;
+
+  try {
+    const { error } = await resend.batch.send(
+      emails.map((e) => ({
+        from: REMETENTE,
+        to: e.para,
+        subject: e.assunto,
+        html: layout(
+          "Liturgia de hoje",
+          `${e.corpo}
+           <p style="font-size: 12px; color: #4d4540; margin-top: 32px;">Você recebe este e-mail porque pediu a liturgia diária. <a href="${e.linkCancelar}" style="color: #755b00;">Cancelar assinatura</a></p>`,
+        ),
+        headers: {
+          "List-Unsubscribe": `<${e.linkCancelarUmClique}>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
+      })),
+    );
+    if (error) {
+      console.error("[email] Falha no envio em lote via Resend:", error);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error("[email] Erro no envio em lote:", error);
+    return false;
+  }
+}

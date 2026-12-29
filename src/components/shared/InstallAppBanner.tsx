@@ -82,7 +82,7 @@ export function InstallAppBanner() {
     <div
       role="dialog"
       aria-label="Instalar aplicativo"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-start gap-4 rounded-2xl border border-[#c9a84c]/30 bg-card p-4 shadow-xl md:inset-x-auto md:right-6 md:left-auto"
+      className="fixed inset-x-4 bottom-[calc(var(--barra-inferior)+1rem)] z-50 mx-auto flex max-w-md items-start gap-4 rounded-2xl border border-[#c9a84c]/30 bg-card p-4 shadow-xl md:inset-x-auto md:right-6 md:left-auto"
     >
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#c9a84c]/10 text-primary">
         <Download size={20} aria-hidden="true" />

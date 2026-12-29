@@ -1,0 +1,3 @@
+{
+  "crons": [{ "path": "/api/cron/liturgia-email", "schedule": "0 9 * * *" }]
+}

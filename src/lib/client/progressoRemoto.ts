@@ -9,6 +9,8 @@
  * em outra aba), o servidor recusa em vez de misturar as contas.
  */
 
+import { toast } from "@/lib/client/toast";
+
 const ESPERA_MS = 1_000;
 const TIMEOUT_MS = 6_000;
 
@@ -61,6 +63,11 @@ function ouvirSaida() {
   });
 }
 
+/** O toast repetido só reinicia o tempo, então várias falhas seguidas viram um único aviso. */
+function avisarFalhaDeSincronia() {
+  toast.info("Não foi possível sincronizar com a sua conta. Seu progresso está salvo neste aparelho.");
+}
+
 /** Agrupa cliques seguidos (ex.: marcar vários dias) num único envio por chave. */
 export function salvarProgressoRemoto<T>(usuario: string, chave: string, dados: T, atualizadoEm: number): void {
   ouvirSaida();
@@ -70,15 +77,17 @@ export function salvarProgressoRemoto<T>(usuario: string, chave: string, dados: 
 
   const enviar = async () => {
     try {
-      await fetch("/api/progresso", {
+      const resposta = await fetch("/api/progresso", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ usuario, chave, dados, atualizadoEm }),
         // Permite que o envio termine mesmo com a página já fechando.
         keepalive: true,
       });
+      if (!resposta.ok) avisarFalhaDeSincronia();
     } catch {
       // sem rede — o registro local, mais recente, sobe na próxima visita
+      avisarFalhaDeSincronia();
     }
   };
 

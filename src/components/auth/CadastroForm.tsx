@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
+import { toast } from "@/lib/client/toast";
 import { Loader2, Mail, Lock, Eye, EyeOff, User, Camera, Check, ArrowRight } from "lucide-react";
 import { AVATAR_TAMANHO_MAXIMO_BYTES, AVATAR_TIPOS_PERMITIDOS } from "@/lib/shared/avatar";
 
@@ -128,6 +129,7 @@ export default function CadastroForm() {
         return;
       }
 
+      toast("Conta criada. Bem-vindo(a)!");
       router.push("/conta");
       router.refresh();
     } catch {
