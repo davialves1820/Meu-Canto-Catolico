@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Share2 } from "lucide-react";
+import { toast } from "@/lib/client/toast";
 import { urlParaCompartilhar } from "@/lib/shared/compartilhar";
 
 interface Props {
@@ -54,8 +55,10 @@ export default function BotaoCompartilhar({ titulo, texto, caminho, variante = "
     try {
       await navigator.clipboard.writeText(url);
       avisar("copiado");
+      toast("Link copiado");
     } catch {
       avisar("erro");
+      toast.erro("Não foi possível copiar o link");
     }
   };
 

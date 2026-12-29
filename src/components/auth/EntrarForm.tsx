@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
+import { toast } from "@/lib/client/toast";
 import { Loader2, Mail, Lock, Eye, EyeOff, ArrowRight, CircleCheck } from "lucide-react";
 
 export default function EntrarForm() {
@@ -33,6 +34,7 @@ export default function EntrarForm() {
     }
 
     const callbackUrl = searchParams.get("callbackUrl") || "/conta";
+    toast("Você entrou na sua conta");
     router.push(callbackUrl);
     router.refresh();
   };

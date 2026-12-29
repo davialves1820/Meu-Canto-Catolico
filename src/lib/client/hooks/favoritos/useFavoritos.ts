@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { useProgressoSincronizado } from "@/lib/client/hooks/utils/useProgressoSincronizado";
+import { toast } from "@/lib/client/toast";
 import {
   alternarFavorito,
   configFavoritos,
@@ -29,6 +30,7 @@ export function useFavoritos(tipo: TipoFavorito) {
       const novo = alternarFavorito(slugs, slug);
       setSlugs(novo);
       gravar(novo);
+      toast(novo.includes(slug) ? "Adicionado aos favoritos" : "Removido dos favoritos");
     },
     [slugs, gravar]
   );

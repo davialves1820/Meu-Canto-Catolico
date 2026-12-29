@@ -5,6 +5,7 @@ import BotaoMarcarRezado from "@/components/historico/BotaoMarcarRezado";
 import { Check, ChevronLeft, ChevronRight, Flame, RotateCcw, Sparkles } from "lucide-react";
 import TextoNovena from "@/components/novena/TextoNovena";
 import { useProgressoNovena } from "@/lib/client/hooks/novenas/useProgressoNovena";
+import { toast } from "@/lib/client/toast";
 import { diaDaNovena, formatarPeriodo, hojeEmBrasilia, type DiaEmAndamento } from "@/lib/shared/novenas";
 import { PropsLeitorNovena } from "@/types/novena";
 
@@ -195,7 +196,10 @@ export default function LeitorNovena({ novena }: PropsLeitorNovena) {
         <div className="mt-12 pt-8 border-t border-secondary/10 flex flex-col items-center gap-6">
           <button
             type="button"
-            onClick={() => alternar(dia)}
+            onClick={() => {
+              alternar(dia);
+              toast(rezado ? `Dia ${dia} desmarcado` : `Dia ${dia} marcado como rezado`);
+            }}
             disabled={!pronto}
             aria-pressed={rezado}
             className={`inline-flex items-center gap-2 px-8 py-3 rounded-full font-label-md transition-all disabled:opacity-60 ${

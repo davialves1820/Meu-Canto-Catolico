@@ -7,6 +7,7 @@ import { User, Camera, SquarePen, LockKeyhole, LogOut } from "lucide-react";
 import Modal from "@/components/shared/Modal";
 import PerfilForm from "@/components/auth/PerfilForm";
 import AlterarSenhaForm from "@/components/auth/AlterarSenhaForm";
+import { toastNaProximaPagina } from "@/lib/client/toast";
 import { descarregarProgressoPendente } from "@/lib/client/progressoRemoto";
 
 interface Props {
@@ -31,6 +32,8 @@ export default function ContaBanner({ nomeInicial, email, avatarUrlInicial, memb
   // senão o site continuaria achando que esta pessoa está logada.
   const sair = async () => {
     await descarregarProgressoPendente();
+    // A saída recarrega a página: o aviso espera na sessão do navegador e aparece na seguinte.
+    toastNaProximaPagina("Você saiu da conta");
     await signOut({ redirectTo: "/" });
   };
 

@@ -464,6 +464,18 @@
     animation: page-enter 220ms ease-out backwards;
   }
 
+  /* Toasts (components/shared/ToastHost.tsx): só animam para quem não pediu menos movimento. */
+  @keyframes toast-entrada {
+    from { opacity: 0; transform: translateY(-0.5rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toast-entrada {
+      animation: toast-entrada 180ms ease-out backwards;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .page-enter {
       animation: none;
