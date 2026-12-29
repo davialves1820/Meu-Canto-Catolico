@@ -119,3 +119,17 @@ model MetaLeitura {
   @@index([userId])
   @@map("metas_leitura")
 }
+
+/// Quem recebe a liturgia do dia por e-mail. Só recebe depois de confirmar (confirmadaEm);
+/// cancelar apaga a linha, então o e-mail não fica guardado.
+model AssinaturaLiturgia {
+  id                   String    @id @default(uuid()) @db.Uuid
+  email                String    @unique
+  confirmadaEm         DateTime? @map("confirmada_em") @db.Timestamptz(6)
+  criadaEm             DateTime  @default(now()) @map("criada_em") @db.Timestamptz(6)
+  confirmacaoEnviadaEm DateTime? @map("confirmacao_enviada_em") @db.Timestamptz(6)
+  /// Dia (America/Sao_Paulo, AAAA-MM-DD) do último envio: garante um e-mail por dia.
+  ultimoEnvio          String?   @map("ultimo_envio") @db.VarChar(10)
+
+  @@map("assinaturas_liturgia")
+}

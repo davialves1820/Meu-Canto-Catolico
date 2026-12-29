@@ -33,6 +33,12 @@ export default function PrivacidadePage() {
               feito sem login é juntado a ela.
             </p>
             <p>
+              Se você pedir para receber a liturgia por e-mail, guardamos apenas o endereço informado e a
+              data do último envio, para mandar uma mensagem por dia. Nada é enviado antes de você confirmar
+              pelo link que mandamos, e cancelar (por um link em cada mensagem) apaga o endereço. Pedidos não
+              confirmados são descartados depois de sete dias. O envio é feito pelo Resend.
+            </p>
+            <p>
               O Exame de Consciência não é enviado nem guardado por nós.
             </p>
             <p>

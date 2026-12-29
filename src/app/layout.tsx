@@ -191,8 +191,8 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <BarraInferior />
         </AuthProvider>
-        <BarraInferior />
         <ToastHost />
         <PWARegister />
         <InstallAppBanner />

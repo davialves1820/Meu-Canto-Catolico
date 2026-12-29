@@ -7,6 +7,7 @@ import DateSelector from "../../components/liturgia/DateSelector";
 import { Suspense } from "react";
 import { type PropsPaginaLiturgia } from "@/types/liturgia";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
+import { AssinarLiturgiaEmail } from "@/components/liturgia/AssinarLiturgiaEmail";
 import { pageMetadata } from "@/lib/shared/pageMetadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -62,6 +63,7 @@ export default async function LiturgiaPage({ searchParams }: PropsPaginaLiturgia
         <Suspense fallback={<LiturgiaSkeleton />}>
           <LiturgiaContent dia={dia} mes={mes} ano={ano} />
         </Suspense>
+        <AssinarLiturgiaEmail />
       </div>
     </div>
   );
