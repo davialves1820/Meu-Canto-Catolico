@@ -80,6 +80,18 @@
   --color-saint-light: hsl(var(--saint-light));
 }
 
+/* Altura da barra de navegação inferior (components/shared/BarraInferior.tsx); 0 no desktop.
+   Tudo que fica fixo no rodapé do celular soma esta variável para não ficar atrás dela. */
+:root {
+  --barra-inferior: 0px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --barra-inferior: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
 @layer base {
 
   :root {

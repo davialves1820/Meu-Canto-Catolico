@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { PWARegister } from "@/components/shared/PWARegister";
+import { BarraInferior } from "@/components/shared/BarraInferior";
 import { ToastHost } from "@/components/shared/ToastHost";
 import { InstallAppBanner } from "@/components/shared/InstallAppBanner";
 import Header from "@/components/shared/Header";
@@ -170,7 +171,7 @@ export default function RootLayout({
         {/* Tema claro/escuro: também antes da pintura. Sem escolha salva, segue o sistema. */}
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA_ESCURO }} />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${ebGaramond.variable} ${montserrat.variable} ${crimsonText.variable} antialiased bg-background text-foreground min-h-screen flex flex-col`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${ebGaramond.variable} ${montserrat.variable} ${crimsonText.variable} antialiased bg-background text-foreground min-h-screen flex flex-col pb-[var(--barra-inferior)]`}>
         <a
           href="#conteudo"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-strong focus:px-4 focus:py-2 focus:font-semibold focus:text-on-strong"
@@ -191,6 +192,7 @@ export default function RootLayout({
           </main>
           <Footer />
         </AuthProvider>
+        <BarraInferior />
         <ToastHost />
         <PWARegister />
         <InstallAppBanner />

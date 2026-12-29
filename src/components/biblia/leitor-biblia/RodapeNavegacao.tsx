@@ -12,7 +12,7 @@ export default function RodapeNavegacao({
 }: PropsRodapeNavegacao) {
   return (
     <div
-      className={`flex items-center justify-between px-6 py-4 border-t sticky bottom-0 backdrop-blur-md z-30 ${t.barraFerramentas}`}
+      className={`flex items-center justify-between px-6 py-4 border-t sticky bottom-[var(--barra-inferior)] backdrop-blur-md z-30 ${t.barraFerramentas}`}
     >
       <button
         onClick={aoAnterior}

@@ -174,7 +174,7 @@ export default function LeitorCatecismo({ dados, indice, totalParagrafos, paragr
 
       <nav
         aria-label="Navegação entre capítulos"
-        className={`flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-t sticky bottom-0 backdrop-blur-md z-30 ${t.barraFerramentas}`}
+        className={`flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-t sticky bottom-[var(--barra-inferior)] backdrop-blur-md z-30 ${t.barraFerramentas}`}
       >
         <button
           onClick={() => navegar(-1)}
