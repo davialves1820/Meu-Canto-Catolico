@@ -133,3 +133,21 @@ model AssinaturaLiturgia {
 
   @@map("assinaturas_liturgia")
 }
+
+/// Última liturgia válida de cada dia (AAAA-MM-DD): se a API externa cair, a página e o
+/// e-mail diário usam esta cópia em vez de mostrar erro.
+model LiturgiaDia {
+  dia          String   @id @db.VarChar(10)
+  dados        Json
+  atualizadoEm DateTime @map("atualizado_em") @db.Timestamptz(6)
+
+  @@map("liturgia_dia")
+}
+
+/// Quando cada alerta ao responsável foi enviado pela última vez, para não repetir o mesmo aviso.
+model AlertaEnviado {
+  chave     String   @id
+  enviadoEm DateTime @map("enviado_em") @db.Timestamptz(6)
+
+  @@map("alertas_enviados")
+}

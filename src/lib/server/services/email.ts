@@ -171,3 +171,18 @@ export async function enviarLiturgiaEmLote(emails: EmailLiturgiaParaEnviar[]): P
     return false;
   }
 }
+
+/** Aviso para o responsável pelo site (destino em ALERTA_EMAIL). false se não há destino ou o envio falhou. */
+export async function enviarEmailAlerta({ assunto, mensagem }: { assunto: string; mensagem: string }): Promise<boolean> {
+  const destino = process.env.ALERTA_EMAIL;
+  if (!destino) {
+    console.error("[email] ALERTA_EMAIL não configurado: alerta não enviado:", assunto);
+    return false;
+  }
+  const texto = mensagem.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return enviar({
+    para: destino,
+    assunto: `[Meu Canto Católico] ${assunto}`,
+    html: layout(assunto, `<p style="white-space: pre-line;">${texto}</p>`),
+  });
+}
