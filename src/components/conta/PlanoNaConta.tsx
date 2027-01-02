@@ -13,7 +13,7 @@ import { LinhaCapitulo, rotuloItem } from "@/components/biblia/planos/LinhaCapit
 /** O plano de leitura em andamento na página do usuário, com a leitura de hoje; sem plano, convida a começar um. */
 export default function PlanoNaConta({ livros, className = "" }: { livros: LivroDoPlano[]; className?: string }) {
   const { status } = useSession();
-  const { estado, definicao, capitulos, pronto, alternarLido } = usePlanoLeitura(livros);
+  const { estado, definicao, capitulos, pronto, alternarLido, abandonar } = usePlanoLeitura(livros);
 
   const resumo = estado && definicao ? resumirPlano(definicao, capitulos, estado, hojeEmBrasilia()) : null;
 
@@ -94,9 +94,20 @@ export default function PlanoNaConta({ livros, className = "" }: { livros: Livro
         </p>
       )}
 
-      <Link href="/biblia/planos" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-        Abrir o plano <ArrowRight size={16} aria-hidden="true" />
-      </Link>
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <Link href="/biblia/planos" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+          Abrir o plano <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+        {resumo.concluido && (
+          <button
+            type="button"
+            onClick={() => abandonar(hojeEmBrasilia())}
+            className="text-sm font-semibold text-primary underline hover:no-underline"
+          >
+            Começar outro plano
+          </button>
+        )}
+      </div>
     </section>
   );
 }

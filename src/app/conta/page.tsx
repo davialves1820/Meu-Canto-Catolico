@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/shared/pageMetadata";
 import { RECURSOS } from "@/config/recursos";
 import ContaBanner from "@/components/auth/ContaBanner";
 import { BookCheck, HandHeart, Target } from "lucide-react";
+import PlanosConcluidosLista from "@/components/biblia/planos/PlanosConcluidosLista";
 import PlanoNaConta from "@/components/conta/PlanoNaConta";
 import { livrosParaPlanos } from "@/lib/server/services/planosLeitura";
 import LembretesNovena from "@/components/conta/LembretesNovena";
@@ -54,6 +55,10 @@ export default async function ContaPage() {
           <div className="grid items-start gap-8 lg:grid-cols-2">
             <PlanoNaConta livros={livros} className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8" />
             <LembretesNovena className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8" />
+            <PlanosConcluidosLista
+              titulo="Planos de leitura concluídos"
+              className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8 lg:col-span-2"
+            />
             <MeusFavoritos
               oracoes={TITULOS_ORACOES}
               novenas={novenas.map(({ slug, titulo }) => ({ slug, titulo }))}

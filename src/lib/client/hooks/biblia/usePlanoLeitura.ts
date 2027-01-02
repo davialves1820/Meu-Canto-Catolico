@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
+import { usePlanosConcluidos } from "./usePlanosConcluidos";
+import { hojeEmBrasilia } from "@/lib/shared/novenas";
+import { lidosParaConjunto } from "@/lib/shared/planoLeitura";
 import { useProgressoSincronizado } from "@/lib/client/hooks/utils/useProgressoSincronizado";
 import { listarLeituras } from "@/lib/client/leituraApi";
 import type { ConfigProgresso } from "@/lib/client/progressoLocal";
@@ -47,6 +50,8 @@ export function usePlanoLeitura(livros: LivroDoPlano[]) {
     setEstado(normalizarEstado(registro?.dados))
   );
 
+  const { registrar, pronto: concluidosProntos } = usePlanosConcluidos();
+
   const definicao = useMemo(() => (estado ? definicaoDoEstado(estado) : null), [estado]);
   const capitulos = useMemo(() => (definicao ? capitulosDoPlano(definicao, livros) : []), [definicao, livros]);
 
@@ -80,6 +85,20 @@ export function usePlanoLeitura(livros: LivroDoPlano[]) {
       cancelado = true;
     };
   }, [pronto, status, idPlano, inicio, capitulos, marcarVarios]);
+
+  // Ao ler o último capítulo, o plano vai para o histórico de planos concluídos (uma vez só).
+  const concluido =
+    !!estado && capitulos.length > 0 && [...lidosParaConjunto(estado.lidos)].filter((p) => p < capitulos.length).length >= capitulos.length;
+  useEffect(() => {
+    if (!concluido || !estado || !definicao || !pronto || !concluidosProntos) return;
+    registrar({
+      plano: estado.plano,
+      nome: definicao.nome,
+      inicio: estado.inicio,
+      concluidoEm: hojeEmBrasilia(),
+      capitulos: capitulos.length,
+    });
+  }, [concluido, estado, definicao, capitulos.length, pronto, concluidosProntos, registrar]);
 
   const iniciar = useCallback(
     (slug: string, dia: string) => {

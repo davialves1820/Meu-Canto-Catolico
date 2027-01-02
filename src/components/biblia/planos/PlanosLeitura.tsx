@@ -7,6 +7,7 @@ import { registrarLeitura } from "@/lib/client/leituraApi";
 import { toast } from "@/lib/client/toast";
 import { hojeEmBrasilia } from "@/lib/shared/novenas";
 import { PLANOS, resumirPlano, type ItemDoDia, type LivroDoPlano } from "@/lib/shared/planoLeitura";
+import PlanosConcluidosLista from "./PlanosConcluidosLista";
 import FormPlanoPersonalizado from "./FormPlanoPersonalizado";
 import { LinhaCapitulo, rotuloItem } from "./LinhaCapitulo";
 
@@ -77,6 +78,8 @@ export default function PlanosLeitura({ livros }: { livros: LivroDoPlano[] }) {
             }}
           />
         )}
+
+        <PlanosConcluidosLista />
       </div>
     );
   }
@@ -145,18 +148,29 @@ export default function PlanosLeitura({ livros }: { livros: LivroDoPlano[] }) {
         )}
       </div>
 
-      <button
-        type="button"
-        onClick={() => {
-          if (window.confirm("Abandonar este plano? Seu progresso nele será perdido.")) {
-            abandonar(hoje);
-            toast("Plano abandonado");
-          }
-        }}
-        className="text-sm text-on-surface-variant underline hover:text-on-surface"
-      >
-        Abandonar este plano
-      </button>
+      {resumo.concluido ? (
+        // O plano já foi para o histórico de planos concluídos: nada a perder ao passar para outro.
+        <button
+          type="button"
+          onClick={() => abandonar(hoje)}
+          className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary/90"
+        >
+          Começar outro plano
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            if (window.confirm("Abandonar este plano? Seu progresso nele será perdido.")) {
+              abandonar(hoje);
+              toast("Plano abandonado");
+            }
+          }}
+          className="text-sm text-on-surface-variant underline hover:text-on-surface"
+        >
+          Abandonar este plano
+        </button>
+      )}
     </div>
   );
 }

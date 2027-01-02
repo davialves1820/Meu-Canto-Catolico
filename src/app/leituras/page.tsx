@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { VoltarParaPerfil } from "@/components/shared/VoltarParaPerfil";
 import { pageMetadata } from "@/lib/shared/pageMetadata";
+import PlanosConcluidosLista from "@/components/biblia/planos/PlanosConcluidosLista";
 import LeiturasView from "@/components/leituras/LeiturasView";
 
 export const metadata: Metadata = pageMetadata({
@@ -25,6 +26,7 @@ export default async function LeiturasPage() {
           <VoltarParaPerfil className="mb-4" />
           <h1 className="font-headline-xl text-primary mb-2">Minhas leituras</h1>
           <p className="font-body-lg text-on-surface-variant mb-10">O que você marcou como lido.</p>
+          <PlanosConcluidosLista className="mb-10" />
           <LeiturasView />
         </div>
       </div>
