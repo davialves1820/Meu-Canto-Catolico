@@ -1,9 +1,9 @@
 import { getPrisma } from "@/lib/server/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 
-/** "rosario", "novena:<slug>:<versao>" ou "favoritos:<tipo>". */
+/** "rosario", "novena:<slug>:<versao>", "favoritos:<tipo>" ou "plano-biblia". */
 export const PADRAO_CHAVE_PROGRESSO =
-  /^(rosario|novena:[a-z0-9-]{1,80}:[a-z0-9_-]{1,40}|favoritos:(oracoes|santos|novenas))$/;
+  /^(rosario|novena:[a-z0-9-]{1,80}:[a-z0-9_-]{1,40}|favoritos:(oracoes|santos|novenas)|plano-biblia|planos-concluidos)$/;
 
 /** Favoritos são uma lista de slugs; qualquer outra coisa é recusada. */
 export function favoritosValidos(dados: unknown): boolean {

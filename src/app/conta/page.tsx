@@ -8,6 +8,10 @@ import { pageMetadata } from "@/lib/shared/pageMetadata";
 import { RECURSOS } from "@/config/recursos";
 import ContaBanner from "@/components/auth/ContaBanner";
 import { BookCheck, HandHeart, Target } from "lucide-react";
+import PlanosConcluidosLista from "@/components/biblia/planos/PlanosConcluidosLista";
+import PlanoNaConta from "@/components/conta/PlanoNaConta";
+import { livrosParaPlanos } from "@/lib/server/services/planosLeitura";
+import LembretesNovena from "@/components/conta/LembretesNovena";
 import MeusFavoritos from "@/components/favoritos/MeusFavoritos";
 import { TITULOS_ORACOES } from "@/lib/shared/titulosOracoes";
 import { getNovenasResumo } from "@/lib/server/services/novenas";
@@ -25,7 +29,11 @@ export default async function ContaPage() {
     redirect("/entrar?callbackUrl=/conta");
   }
 
-  const [criadoEm, novenas] = await Promise.all([buscarDataCadastro(session.user.id), getNovenasResumo()]);
+  const [criadoEm, novenas, livros] = await Promise.all([
+    buscarDataCadastro(session.user.id),
+    getNovenasResumo(),
+    livrosParaPlanos(),
+  ]);
   const membroDesde = criadoEm
     ? new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" }).format(criadoEm)
     : "";
@@ -43,11 +51,20 @@ export default async function ContaPage() {
             membroDesde={membroDesde}
           />
 
-          <MeusFavoritos
-            oracoes={TITULOS_ORACOES}
-            novenas={novenas.map(({ slug, titulo }) => ({ slug, titulo }))}
-            className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8"
-          />
+          {/* Lado a lado no desktop: o plano ao lado dos lembretes e os favoritos na largura toda. */}
+          <div className="grid items-start gap-8 lg:grid-cols-2">
+            <PlanoNaConta livros={livros} className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8" />
+            <LembretesNovena className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8" />
+            <PlanosConcluidosLista
+              titulo="Planos de leitura concluídos"
+              className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8 lg:col-span-2"
+            />
+            <MeusFavoritos
+              oracoes={TITULOS_ORACOES}
+              novenas={novenas.map(({ slug, titulo }) => ({ slug, titulo }))}
+              className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8 lg:col-span-2"
+            />
+          </div>
 
           <div className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8">
             <h2 className="font-headline-md text-primary mb-6">Explorar</h2>

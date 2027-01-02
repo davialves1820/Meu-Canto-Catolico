@@ -171,3 +171,63 @@ export async function enviarLiturgiaEmLote(emails: EmailLiturgiaParaEnviar[]): P
     return false;
   }
 }
+
+/** Aviso para o responsável pelo site (destino em ALERTA_EMAIL). false se não há destino ou o envio falhou. */
+export async function enviarEmailAlerta({ assunto, mensagem }: { assunto: string; mensagem: string }): Promise<boolean> {
+  const destino = process.env.ALERTA_EMAIL;
+  if (!destino) {
+    console.error("[email] ALERTA_EMAIL não configurado: alerta não enviado:", assunto);
+    return false;
+  }
+  const texto = mensagem.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return enviar({
+    para: destino,
+    assunto: `[Meu Canto Católico] ${assunto}`,
+    html: layout(assunto, `<p style="white-space: pre-line;">${texto}</p>`),
+  });
+}
+
+export interface LembreteNovenaParaEnviar {
+  para: string;
+  assunto: string;
+  corpo: string;
+  linkCancelar: string;
+  linkCancelarUmClique: string;
+}
+
+/** Até 100 por chamada (limite do Resend). true = o lote inteiro foi aceito. */
+export async function enviarLembretesNovenaEmLote(emails: LembreteNovenaParaEnviar[]): Promise<boolean> {
+  const resend = getClient();
+  if (!resend || !REMETENTE) {
+    console.error("[email] RESEND_API_KEY ou RESEND_FROM_EMAIL não configurados.");
+    return false;
+  }
+  if (emails.length === 0) return true;
+
+  try {
+    const { error } = await resend.batch.send(
+      emails.map((e) => ({
+        from: REMETENTE,
+        to: e.para,
+        subject: e.assunto,
+        html: layout(
+          "Lembrete de novena",
+          `${e.corpo}
+           <p style="font-size: 12px; color: #4d4540; margin-top: 32px;">Você recebe este lembrete porque ativou os avisos de novena na sua conta. <a href="${e.linkCancelar}" style="color: #755b00;">Desativar lembretes</a></p>`,
+        ),
+        headers: {
+          "List-Unsubscribe": `<${e.linkCancelarUmClique}>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
+      })),
+    );
+    if (error) {
+      console.error("[email] Falha no envio de lembretes via Resend:", error);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error("[email] Erro no envio de lembretes:", error);
+    return false;
+  }
+}

@@ -13,7 +13,7 @@ export function normalizarEmail(valor: unknown): string | null {
   return email;
 }
 
-export type AcaoToken = "confirmar" | "cancelar";
+export type AcaoToken = "confirmar" | "cancelar" | "lembrete-novena";
 
 /**
  * Links de confirmar/cancelar não precisam de tabela de tokens: o token é um HMAC do id da

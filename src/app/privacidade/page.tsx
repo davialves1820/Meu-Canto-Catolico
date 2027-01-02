@@ -25,7 +25,7 @@ export default function PrivacidadePage() {
             </p>
             <p>
               Se você estiver conectado, guardamos também o seu progresso nas novenas e no Rosário (os
-              dias rezados e onde você parou) e as orações, os santos e as novenas que você favoritou, para que possa continuar
+              dias rezados e onde você parou) e as orações, os santos e as novenas que você favoritou, e o plano de leitura da Bíblia que você escolheu (com os capítulos já lidos), para que possa continuar
               em outro aparelho. Como revela a
               sua prática religiosa, é um dado pessoal sensível: usamos apenas para mostrar o progresso a
               você, sem compartilhar com ninguém. Ele é apagado junto com a conta. Sem login, o
@@ -37,6 +37,16 @@ export default function PrivacidadePage() {
               data do último envio, para mandar uma mensagem por dia. Nada é enviado antes de você confirmar
               pelo link que mandamos, e cancelar (por um link em cada mensagem) apaga o endereço. Pedidos não
               confirmados são descartados depois de sete dias. O envio é feito pelo Resend.
+            </p>
+            <p>
+              Se você ativar os lembretes de novena na sua conta, usamos o seu e-mail e a lista de novenas
+              favoritas para avisar, um dia antes, que uma delas vai começar, e guardamos quais avisos já
+              foram enviados para não repetir. Vem desativado por padrão e pode ser desligado na conta ou
+              pelo link em cada e-mail.
+            </p>
+            <p>
+              Para o funcionamento do site, guardamos uma cópia da liturgia de cada dia (é conteúdo público,
+              sem dados de ninguém) para que ela continue disponível se a fonte externa sair do ar.
             </p>
             <p>
               O Exame de Consciência não é enviado nem guardado por nós.

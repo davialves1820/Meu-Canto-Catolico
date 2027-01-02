@@ -78,7 +78,7 @@ function Grupo({
   return (
     <div>
       <h3 className="mb-3 font-label-md text-secondary">{titulo}</h3>
-      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <ul className="grid grid-cols-1 gap-3">
         {visiveis.map((i) => (
           <li
             key={i.slug}
@@ -177,7 +177,7 @@ export default function MeusFavoritos({ oracoes, novenas, hoje, ocultarSeVazio =
           </p>
         </div>
       ) : (
-        <div className="space-y-8">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] items-start gap-x-6 gap-y-8">
           <Grupo
             titulo="Orações"
             itens={listas.oracoes}
