@@ -19,6 +19,7 @@ const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[numb
   { path: "/liturgia", changeFrequency: "daily", priority: 0.9 },
   { path: "/biblia", changeFrequency: "weekly", priority: 0.9 },
   { path: "/biblia/pesquisa", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/biblia/planos", changeFrequency: "monthly", priority: 0.7 },
   { path: "/catecismo", changeFrequency: "monthly", priority: 0.8 },
   { path: "/catecismo/pesquisa", changeFrequency: "monthly", priority: 0.5 },
   { path: "/santos", changeFrequency: "weekly", priority: 0.9 },
@@ -32,7 +33,10 @@ const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[numb
   { path: "/confissao", changeFrequency: "monthly", priority: 0.6 },
   { path: "/rosario", changeFrequency: "monthly", priority: 0.6 },
   { path: "/novenas", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/historia-da-salvacao", changeFrequency: "monthly", priority: 0.7 },
   { path: "/sobre", changeFrequency: "yearly", priority: 0.4 },
+  { path: "/privacidade", changeFrequency: "yearly", priority: 0.2 },
+  { path: "/termos", changeFrequency: "yearly", priority: 0.2 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
