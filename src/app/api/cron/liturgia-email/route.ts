@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buscarLiturgiaDaApi, getLiturgiaDiaria } from "@/lib/server/services/liturgia";
+import { notificarIndexNow } from "@/lib/server/services/indexNow";
 import { alertar } from "@/lib/server/services/alertas";
 import { enviarLiturgiaEmLote } from "@/lib/server/services/email";
 import {
@@ -48,6 +49,9 @@ export async function GET(request: NextRequest) {
       `Não foi possível buscar a liturgia de ${hoje} na API externa.\n\nErro: ${error instanceof Error ? error.message : String(error)}\n\nEnquanto isso o site usa a última cópia guardada de cada dia, e o e-mail diário tenta de novo mais tarde.`,
     );
   }
+
+  // Páginas que mudam todo dia: avisa o Bing e companhia (o Google segue o sitemap). Falha não atrapalha.
+  if (saudavel) await notificarIndexNow(["/", "/liturgia", "/noticias"]);
 
   const destinatarios = await listarParaEnvio(hoje);
   if (destinatarios.length === 0) return NextResponse.json({ ok: saudavel, enviados: 0, descartadas, lembretes: lembretes.enviados });

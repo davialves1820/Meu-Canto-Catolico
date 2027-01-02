@@ -1,3 +1,4 @@
+import { tituloNovena } from "@/lib/shared/seo";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: PropsPaginaDetalheNovena): Pr
   if (!novena) return { title: "Novena não encontrada" };
 
   return pageMetadata({
-    title: novena.titulo,
+    title: tituloNovena(novena),
     description: `${novena.descricao} Reze os ${novena.versoes[0].dias.length} dias com as orações inicial e final.`.slice(0, 300),
     path: `/novenas/${novena.slug}`,
     image: novena.imagem_url,

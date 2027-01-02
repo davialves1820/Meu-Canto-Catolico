@@ -1,3 +1,4 @@
+import { descricaoOracao } from "@/lib/shared/seo";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import {
@@ -51,7 +52,7 @@ export async function generateMetadata({
 
     return pageMetadata({
         title: oracao.titulo,
-        description: `${oracao.texto.replace(/\s+/g, " ").slice(0, 150).trim()}…`,
+        description: descricaoOracao(oracao.titulo, oracao.texto),
         path: `/oracoes/${slug}`,
         type: "article",
         keywords: [oracao.titulo, `oração ${oracao.titulo}`, oracao.categoria, "orações católicas"],

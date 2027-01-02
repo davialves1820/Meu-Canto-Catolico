@@ -6,14 +6,17 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 import { type PropsPaginaCapitulo } from "@/types/biblia";
 import { Breadcrumb } from "@/components/shared/Breadcrumb";
+import { descricaoCapituloBiblia } from "@/lib/shared/seo";
 import { pageMetadata } from "@/lib/shared/pageMetadata";
 
 export async function generateMetadata({ params }: PropsPaginaCapitulo): Promise<Metadata> {
   const { book: bookSlug, chapter: chapterStr } = await params;
   const bookName = decodeURIComponent(bookSlug);
+  const livro = await getLivro(bookName);
+  const capitulo = livro?.capitulos.find((c) => c.capitulo === parseInt(chapterStr, 10));
   return pageMetadata({
     title: `${bookName} ${chapterStr} | Bíblia Sagrada`,
-    description: `Leia o capítulo ${chapterStr} do livro de ${bookName} na tradução Ave Maria, com navegação por versículos.`,
+    description: descricaoCapituloBiblia(bookName, chapterStr, capitulo?.versiculos.map((v) => v.texto) ?? []),
     path: `/biblia/${encodeURIComponent(bookName)}/${chapterStr}`,
     keywords: [bookName, `${bookName} ${chapterStr}`, "bíblia sagrada", "bíblia ave maria"],
   });
