@@ -52,6 +52,11 @@ export const PLANOS: DefinicaoPlano[] = [
 
 export const planoPorSlug = (slug: string) => PLANOS.find((p) => p.slug === slug) ?? null;
 
+/** Plano montado pela própria pessoa: livros e prazo escolhidos por ela, guardados no estado. */
+export const PLANO_PERSONALIZADO = "personalizado";
+export const DIAS_MAXIMO_PERSONALIZADO = 1_000;
+export const NOME_MAXIMO_PERSONALIZADO = 60;
+
 /** Todos os capítulos do plano, na ordem de leitura. */
 export function capitulosDoPlano(plano: DefinicaoPlano, livros: LivroDoPlano[]): CapituloDoPlano[] {
   return plano
@@ -75,7 +80,14 @@ export function diaDoPlano(inicio: string, hoje: string): number {
 // --- Estado guardado -------------------------------------------------------------------
 
 export interface EstadoPlano {
+  /** Slug de um plano pronto, ou "personalizado". */
   plano: string;
+  /** Só no plano personalizado: nome dado pela pessoa. */
+  nome?: string;
+  /** Só no plano personalizado: slugs dos livros escolhidos (a ordem de leitura é a da Bíblia). */
+  livros?: string[];
+  /** Só no plano personalizado: em quantos dias concluir. */
+  dias?: number;
   /** AAAA-MM-DD em que a pessoa começou. */
   inicio: string;
   /** Posições lidas, em intervalos: "0-14,20,22-30". Compacto para caber no limite do progresso. */
@@ -106,29 +118,80 @@ export function conjuntoParaLidos(conjunto: ReadonlySet<number>): string {
   return partes.join(",");
 }
 
+const PADRAO_SLUG_LIVRO = /^[a-z0-9-]{1,40}$/;
+
+function limparNome(bruto: unknown): string | null {
+  if (typeof bruto !== "string") return null;
+  const nome = bruto.replace(/[\u0000-\u001f]/g, " ").trim();
+  return nome.length >= 1 && nome.length <= NOME_MAXIMO_PERSONALIZADO ? nome : null;
+}
+
+function livrosValidos(bruto: unknown): string[] | null {
+  if (!Array.isArray(bruto) || bruto.length === 0 || bruto.length > 80) return null;
+  if (!bruto.every((l) => typeof l === "string" && PADRAO_SLUG_LIVRO.test(l))) return null;
+  return [...new Set(bruto as string[])];
+}
+
+const diasValidos = (d: unknown): d is number =>
+  typeof d === "number" && Number.isInteger(d) && d >= 1 && d <= DIAS_MAXIMO_PERSONALIZADO;
+
 /** O que veio do navegador ou da conta, só se for um estado válido de um plano que existe. */
 export function normalizarEstado(bruto: unknown): EstadoPlano | null {
   if (!bruto || typeof bruto !== "object") return null;
-  const { plano, inicio, lidos } = bruto as Record<string, unknown>;
-  if (typeof plano !== "string" || !planoPorSlug(plano)) return null;
-  if (!diaValido(inicio)) return null;
+  const { plano, inicio, lidos, nome, livros, dias } = bruto as Record<string, unknown>;
+  if (typeof plano !== "string" || !diaValido(inicio)) return null;
   const texto = typeof lidos === "string" && (lidos === "" || PADRAO_LIDOS.test(lidos)) ? lidos : "";
+
+  if (plano === PLANO_PERSONALIZADO) {
+    const nomeLimpo = limparNome(nome);
+    const livrosLimpos = livrosValidos(livros);
+    if (!nomeLimpo || !livrosLimpos || !diasValidos(dias)) return null;
+    return { plano, inicio, lidos: texto, nome: nomeLimpo, livros: livrosLimpos, dias };
+  }
+
+  if (!planoPorSlug(plano)) return null;
   return { plano, inicio, lidos: texto };
 }
 
 /** Dados de `plano-biblia` aceitos pelo servidor (mesmas regras, sem depender de o plano existir no cliente). */
 export function estadoPlanoValido(dados: unknown): boolean {
   if (!dados || typeof dados !== "object") return false;
-  const { plano, inicio, lidos } = dados as Record<string, unknown>;
-  return (
+  const { plano, inicio, lidos, nome, livros, dias } = dados as Record<string, unknown>;
+  const base =
     typeof plano === "string" &&
     /^[a-z0-9-]{1,40}$/.test(plano) &&
     diaValido(inicio) &&
     typeof lidos === "string" &&
     lidos.length <= 4_000 &&
-    (lidos === "" || PADRAO_LIDOS.test(lidos))
-  );
+    (lidos === "" || PADRAO_LIDOS.test(lidos));
+  if (!base) return false;
+  if (plano === PLANO_PERSONALIZADO) return !!limparNome(nome) && !!livrosValidos(livros) && diasValidos(dias);
+  return nome === undefined && livros === undefined && dias === undefined;
 }
+
+/** Definição do plano em andamento: um dos prontos ou o personalizado montado a partir do estado. */
+export function definicaoDoEstado(estado: EstadoPlano): DefinicaoPlano | null {
+  if (estado.plano !== PLANO_PERSONALIZADO) return planoPorSlug(estado.plano);
+  if (!estado.livros || !estado.dias || !estado.nome) return null;
+  const escolhidos = new Set(estado.livros);
+  return {
+    slug: PLANO_PERSONALIZADO,
+    nome: estado.nome,
+    descricao: "Plano personalizado.",
+    dias: estado.dias,
+    escolher: (livros) => livros.filter((l) => escolhidos.has(l.slug)),
+  };
+}
+
+export function criarEstadoPersonalizado(
+  dados: { nome: string; livros: string[]; dias: number },
+  inicio: string
+): EstadoPlano | null {
+  return normalizarEstado({ plano: PLANO_PERSONALIZADO, inicio, lidos: "", ...dados });
+}
+
+/** Em quantos dias se lê `total` capítulos no ritmo de `porDia` (no mínimo 1 dia). */
+export const diasParaRitmo = (total: number, porDia: number) => Math.max(1, Math.ceil(total / Math.max(1, porDia)));
 
 export function alternarLidoNoEstado(estado: EstadoPlano, posicao: number): EstadoPlano {
   const conjunto = lidosParaConjunto(estado.lidos);
@@ -139,9 +202,27 @@ export function alternarLidoNoEstado(estado: EstadoPlano, posicao: number): Esta
 
 /** Une dois estados do mesmo plano (lidos de ambos, início mais antigo); o outro plano vale o mais recente. */
 export function mesclarEstados(a: EstadoPlano, aMaisRecente: boolean, b: EstadoPlano): EstadoPlano {
-  if (a.plano !== b.plano) return aMaisRecente ? a : b;
+  const mesmoPlano = a.plano === b.plano && a.livros?.join(",") === b.livros?.join(",") && a.dias === b.dias;
+  if (!mesmoPlano) return aMaisRecente ? a : b;
   const lidos = new Set([...lidosParaConjunto(a.lidos), ...lidosParaConjunto(b.lidos)]);
-  return { plano: a.plano, inicio: a.inicio < b.inicio ? a.inicio : b.inicio, lidos: conjuntoParaLidos(lidos) };
+  return { ...a, inicio: a.inicio < b.inicio ? a.inicio : b.inicio, lidos: conjuntoParaLidos(lidos) };
+}
+
+/** Marca de uma vez várias posições (ex.: o que a pessoa leu pelo leitor da Bíblia). Devolve o mesmo estado se nada mudou. */
+export function marcarVariosNoEstado(estado: EstadoPlano, posicoes: number[]): EstadoPlano {
+  const conjunto = lidosParaConjunto(estado.lidos);
+  const antes = conjunto.size;
+  posicoes.forEach((p) => conjunto.add(p));
+  return conjunto.size === antes ? estado : { ...estado, lidos: conjuntoParaLidos(conjunto) };
+}
+
+/** Posições do plano cujos capítulos aparecem no histórico de leitura (referências "biblia:livro:cap"). */
+export function posicoesLidasNoHistorico(capitulos: CapituloDoPlano[], referencias: ReadonlySet<string>): number[] {
+  const posicoes: number[] = [];
+  capitulos.forEach((c, i) => {
+    if (referencias.has(referenciaBiblia(c.livro, c.capitulo))) posicoes.push(i);
+  });
+  return posicoes;
 }
 
 // --- Resumo para a tela --------------------------------------------------------------------

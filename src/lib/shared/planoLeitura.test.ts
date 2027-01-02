@@ -4,6 +4,11 @@ import {
   alternarLidoNoEstado,
   capitulosDoPlano,
   conjuntoParaLidos,
+  criarEstadoPersonalizado,
+  definicaoDoEstado,
+  diasParaRitmo,
+  marcarVariosNoEstado,
+  posicoesLidasNoHistorico,
   diaDoPlano,
   estadoPlanoValido,
   faixaDoDia,
@@ -148,5 +153,63 @@ describe("resumirPlano", () => {
     const tarde = resumirPlano(p, caps, estado, "2027-03-01");
     expect(tarde.passouDoPrazo).toBe(true);
     expect(tarde.dia).toBe(30);
+  });
+});
+
+describe("plano personalizado", () => {
+  const dados = { nome: "Salmos e Evangelhos", livros: ["mateus", "joao"], dias: 10 };
+
+  it("cria o estado e monta a definição com os livros escolhidos", () => {
+    const estado = criarEstadoPersonalizado(dados, "2027-01-01")!;
+    expect(estado.plano).toBe("personalizado");
+    const def = definicaoDoEstado(estado)!;
+    expect(def.dias).toBe(10);
+    const caps = capitulosDoPlano(def, livros);
+    expect(new Set(caps.map((c) => c.livro))).toEqual(new Set(["mateus", "joao"]));
+    expect(caps).toHaveLength(6);
+  });
+
+  it("recusa nome vazio, sem livros e prazos fora do limite", () => {
+    expect(criarEstadoPersonalizado({ ...dados, nome: "  " }, "2027-01-01")).toBeNull();
+    expect(criarEstadoPersonalizado({ ...dados, livros: [] }, "2027-01-01")).toBeNull();
+    expect(criarEstadoPersonalizado({ ...dados, dias: 0 }, "2027-01-01")).toBeNull();
+    expect(criarEstadoPersonalizado({ ...dados, dias: 5_000 }, "2027-01-01")).toBeNull();
+    expect(criarEstadoPersonalizado({ ...dados, livros: ["<x>"] }, "2027-01-01")).toBeNull();
+  });
+
+  it("o servidor aceita o personalizado completo e recusa campos soltos nos planos prontos", () => {
+    const estado = criarEstadoPersonalizado(dados, "2027-01-01")!;
+    expect(estadoPlanoValido(estado)).toBe(true);
+    expect(estadoPlanoValido({ plano: "personalizado", inicio: "2027-01-01", lidos: "" })).toBe(false);
+    expect(estadoPlanoValido({ plano: "evangelhos-30-dias", inicio: "2027-01-01", lidos: "", livros: ["x"] })).toBe(false);
+  });
+
+  it("planos personalizados diferentes não se misturam ao mesclar", () => {
+    const a = criarEstadoPersonalizado(dados, "2027-01-01")!;
+    const b = criarEstadoPersonalizado({ ...dados, dias: 20 }, "2027-01-01")!;
+    expect(mesclarEstados(a, true, b)).toBe(a);
+    expect(mesclarEstados(a, false, b)).toBe(b);
+  });
+
+  it("calcula os dias a partir do ritmo", () => {
+    expect(diasParaRitmo(100, 3)).toBe(34);
+    expect(diasParaRitmo(1, 50)).toBe(1);
+  });
+});
+
+describe("leituras feitas fora da tela do plano", () => {
+  const caps = capitulosDoPlano(plano("evangelhos-30-dias"), livros);
+  const base = { plano: "evangelhos-30-dias", inicio: "2027-01-01", lidos: "" };
+
+  it("acha no histórico os capítulos do plano", () => {
+    const refs = new Set(["biblia:mateus:2", "biblia:joao:1", "biblia:genesis:1"]);
+    const posicoes = posicoesLidasNoHistorico(caps, refs);
+    expect(posicoes.map((p) => `${caps[p].livro}:${caps[p].capitulo}`)).toEqual(["mateus:2", "joao:1"]);
+  });
+
+  it("marcar vários une ao que já estava e não muda nada se não há novidade", () => {
+    const comUm = { ...base, lidos: "0" };
+    expect(marcarVariosNoEstado(comUm, [0, 2, 3]).lidos).toBe("0,2-3");
+    expect(marcarVariosNoEstado(comUm, [0])).toBe(comUm);
   });
 });
