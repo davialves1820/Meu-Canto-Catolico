@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/shared/pageMetadata";
 import { RECURSOS } from "@/config/recursos";
 import ContaBanner from "@/components/auth/ContaBanner";
 import { BookCheck, HandHeart, Target } from "lucide-react";
+import LembretesNovena from "@/components/conta/LembretesNovena";
 import MeusFavoritos from "@/components/favoritos/MeusFavoritos";
 import { TITULOS_ORACOES } from "@/lib/shared/titulosOracoes";
 import { getNovenasResumo } from "@/lib/server/services/novenas";
@@ -48,6 +49,8 @@ export default async function ContaPage() {
             novenas={novenas.map(({ slug, titulo }) => ({ slug, titulo }))}
             className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8"
           />
+
+          <LembretesNovena className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8" />
 
           <div className="bg-surface-container-lowest border border-secondary/10 rounded-2xl p-6 sm:p-8">
             <h2 className="font-headline-md text-primary mb-6">Explorar</h2>

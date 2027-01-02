@@ -186,3 +186,48 @@ export async function enviarEmailAlerta({ assunto, mensagem }: { assunto: string
     html: layout(assunto, `<p style="white-space: pre-line;">${texto}</p>`),
   });
 }
+
+export interface LembreteNovenaParaEnviar {
+  para: string;
+  assunto: string;
+  corpo: string;
+  linkCancelar: string;
+  linkCancelarUmClique: string;
+}
+
+/** Até 100 por chamada (limite do Resend). true = o lote inteiro foi aceito. */
+export async function enviarLembretesNovenaEmLote(emails: LembreteNovenaParaEnviar[]): Promise<boolean> {
+  const resend = getClient();
+  if (!resend || !REMETENTE) {
+    console.error("[email] RESEND_API_KEY ou RESEND_FROM_EMAIL não configurados.");
+    return false;
+  }
+  if (emails.length === 0) return true;
+
+  try {
+    const { error } = await resend.batch.send(
+      emails.map((e) => ({
+        from: REMETENTE,
+        to: e.para,
+        subject: e.assunto,
+        html: layout(
+          "Lembrete de novena",
+          `${e.corpo}
+           <p style="font-size: 12px; color: #4d4540; margin-top: 32px;">Você recebe este lembrete porque ativou os avisos de novena na sua conta. <a href="${e.linkCancelar}" style="color: #755b00;">Desativar lembretes</a></p>`,
+        ),
+        headers: {
+          "List-Unsubscribe": `<${e.linkCancelarUmClique}>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
+      })),
+    );
+    if (error) {
+      console.error("[email] Falha no envio de lembretes via Resend:", error);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error("[email] Erro no envio de lembretes:", error);
+    return false;
+  }
+}

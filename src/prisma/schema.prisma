@@ -8,28 +8,31 @@ datasource db {
 }
 
 model LiturgiaInsight {
-  data      DateTime @id @db.Date
-  insights  Json
-  criadoEm  DateTime @default(now()) @map("criado_em") @db.Timestamptz(6)
+  data     DateTime @id @db.Date
+  insights Json
+  criadoEm DateTime @default(now()) @map("criado_em") @db.Timestamptz(6)
 
   @@map("liturgia_insights")
 }
 
 model User {
-  id                  String    @id @db.Uuid
-  name                String
-  email               String    @unique
-  passwordHash        String    @map("password_hash")
-  criadoEm            DateTime  @default(now()) @map("criado_em") @db.Timestamptz(6)
-  termsAcceptedAt     DateTime? @map("terms_accepted_at") @db.Timestamptz(6)
-  avatarUrl           String?   @map("avatar_url")
-  resetTokenHash      String?   @map("reset_token_hash")
-  resetTokenExpiresAt DateTime? @map("reset_token_expires_at") @db.Timestamptz(6)
-  progressos          ProgressoUsuario[]
-  historico           HistoricoOracao[]
-  metas               MetaOracao[]
-  historicoLeitura    HistoricoLeitura[]
-  metasLeitura        MetaLeitura[]
+  id                      String                  @id @db.Uuid
+  name                    String
+  email                   String                  @unique
+  passwordHash            String                  @map("password_hash")
+  criadoEm                DateTime                @default(now()) @map("criado_em") @db.Timestamptz(6)
+  termsAcceptedAt         DateTime?               @map("terms_accepted_at") @db.Timestamptz(6)
+  avatarUrl               String?                 @map("avatar_url")
+  resetTokenHash          String?                 @map("reset_token_hash")
+  resetTokenExpiresAt     DateTime?               @map("reset_token_expires_at") @db.Timestamptz(6)
+  /// Quer receber e-mail um dia antes de começar uma novena favoritada. Desligado por padrão.
+  lembretesNovena         Boolean                 @default(false) @map("lembretes_novena")
+  progressos              ProgressoUsuario[]
+  historico               HistoricoOracao[]
+  metas                   MetaOracao[]
+  historicoLeitura        HistoricoLeitura[]
+  metasLeitura            MetaLeitura[]
+  lembretesNovenaEnviados LembreteNovenaEnviado[]
 
   @@map("users")
 }
@@ -150,4 +153,16 @@ model AlertaEnviado {
   enviadoEm DateTime @map("enviado_em") @db.Timestamptz(6)
 
   @@map("alertas_enviados")
+}
+
+/// Lembretes de novena já enviados: um por pessoa, novena e início, para não repetir se o cron rodar de novo.
+model LembreteNovenaEnviado {
+  userId    String   @map("user_id") @db.Uuid
+  novena    String
+  inicio    String   @db.VarChar(10)
+  enviadoEm DateTime @default(now()) @map("enviado_em") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, novena, inicio])
+  @@map("lembretes_novena_enviados")
 }

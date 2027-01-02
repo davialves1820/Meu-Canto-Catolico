@@ -39,6 +39,16 @@ export default function PrivacidadePage() {
               confirmados são descartados depois de sete dias. O envio é feito pelo Resend.
             </p>
             <p>
+              Se você ativar os lembretes de novena na sua conta, usamos o seu e-mail e a lista de novenas
+              favoritas para avisar, um dia antes, que uma delas vai começar, e guardamos quais avisos já
+              foram enviados para não repetir. Vem desativado por padrão e pode ser desligado na conta ou
+              pelo link em cada e-mail.
+            </p>
+            <p>
+              Para o funcionamento do site, guardamos uma cópia da liturgia de cada dia (é conteúdo público,
+              sem dados de ninguém) para que ela continue disponível se a fonte externa sair do ar.
+            </p>
+            <p>
               O Exame de Consciência não é enviado nem guardado por nós.
             </p>
             <p>

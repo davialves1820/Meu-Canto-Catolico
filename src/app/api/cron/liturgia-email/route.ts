@@ -10,6 +10,7 @@ import {
   removerPendentesAntigas,
   urlBase,
 } from "@/lib/server/services/assinaturaLiturgia";
+import { enviarLembretesDeNovena } from "@/lib/server/services/lembretesNovena";
 import { montarEmailLiturgia } from "@/lib/server/utils/emailLiturgia";
 import { hojeEmBrasilia } from "@/lib/shared/novenas";
 
@@ -28,6 +29,12 @@ export async function GET(request: NextRequest) {
   const hoje = hojeEmBrasilia();
   const descartadas = await removerPendentesAntigas();
 
+  // Mesma rotina diária: lembretes de novenas favoritas que começam amanhã (idempotente).
+  const lembretes = await enviarLembretesDeNovena(hoje).catch((error) => {
+    console.error("[cron] Lembretes de novena falharam:", error);
+    return { enviados: 0 };
+  });
+
   // Verifica a API mesmo sem assinantes: é aqui que a falha da liturgia é notada e avisada.
   const [ano, mes, dia] = hoje.split("-");
   let saudavel = true;
@@ -43,7 +50,7 @@ export async function GET(request: NextRequest) {
   }
 
   const destinatarios = await listarParaEnvio(hoje);
-  if (destinatarios.length === 0) return NextResponse.json({ ok: saudavel, enviados: 0, descartadas });
+  if (destinatarios.length === 0) return NextResponse.json({ ok: saudavel, enviados: 0, descartadas, lembretes: lembretes.enviados });
 
   // Se a API caiu, getLiturgiaDiaria devolve a cópia do dia (quando já foi vista antes).
   const liturgia = await getLiturgiaDiaria(String(Number(dia)), String(Number(mes)), ano);
@@ -70,5 +77,5 @@ export async function GET(request: NextRequest) {
     enviados += lote.length;
   }
 
-  return NextResponse.json({ ok: enviados === destinatarios.length, enviados, total: destinatarios.length, descartadas });
+  return NextResponse.json({ ok: enviados === destinatarios.length, enviados, total: destinatarios.length, descartadas, lembretes: lembretes.enviados });
 }
