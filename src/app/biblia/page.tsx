@@ -3,6 +3,7 @@ import { type Livro, type ResumoLivro } from "@/types/biblia";
 import { BibleIndexSkeleton } from "@/components/ui/skeletons";
 import { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
 import { BibleSearchBar } from "@/components/biblia/BibleSearchBar";
 import { BooksGrid } from "@/components/biblia/BooksGrid";
 import { CanonArchitecture } from "@/components/biblia/CanonArchitecture";
@@ -38,6 +39,12 @@ async function ConteudoBiblia() {
         {/* Prominent Search Bar (Client Component) */}
         <div className="w-full flex flex-col items-center">
           <BibleSearchBar />
+          <Link
+            href="/biblia/planos"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl border border-primary/40 px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+          >
+            Planos de leitura: Bíblia em um ano e mais
+          </Link>
         </div>
       </section>
 

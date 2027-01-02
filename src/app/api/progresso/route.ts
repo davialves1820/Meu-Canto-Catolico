@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { lerProgresso, salvarProgresso, favoritosValidos, PADRAO_CHAVE_PROGRESSO } from "@/lib/server/services/progresso";
+import { estadoPlanoValido } from "@/lib/shared/planoLeitura";
 import { verificarRateLimit } from "@/lib/server/utils/rateLimit";
 
 /** Progresso de uma devoção é pequeno (dias rezados, passo do terço, até 200 favoritos); acima disso é abuso. */
@@ -63,6 +64,9 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: "Dados inválidos." }, { status: 400 });
     }
     if (chave.startsWith("favoritos:") && !favoritosValidos(body.dados)) {
+      return NextResponse.json({ error: "Dados inválidos." }, { status: 400 });
+    }
+    if (chave === "plano-biblia" && !estadoPlanoValido(body.dados)) {
       return NextResponse.json({ error: "Dados inválidos." }, { status: 400 });
     }
     // Relógio do aparelho: aceita só datas plausíveis, sem permitir "travar" o registro no futuro.

@@ -1,0 +1,209 @@
+import { diaValido } from "./historico";
+import { referenciaBiblia, type LivroCatalogo } from "./leitura";
+
+/**
+ * Planos de leitura da Bíblia: uma lista fixa de capítulos repartida igualmente pelos dias do
+ * plano. Tudo puro (sem banco nem rede); o progresso fica num estado pequeno e compacto.
+ */
+
+export interface LivroDoPlano extends LivroCatalogo {
+  /** Novo Testamento? */
+  nt: boolean;
+}
+
+export interface CapituloDoPlano {
+  livro: string;
+  nome: string;
+  capitulo: number;
+}
+
+export interface DefinicaoPlano {
+  slug: string;
+  nome: string;
+  descricao: string;
+  dias: number;
+  escolher: (livros: LivroDoPlano[]) => LivroDoPlano[];
+}
+
+export const PLANOS: DefinicaoPlano[] = [
+  {
+    slug: "biblia-em-um-ano",
+    nome: "Bíblia em um ano",
+    descricao: "A Bíblia inteira, do Gênesis ao Apocalipse, em 365 dias.",
+    dias: 365,
+    escolher: (livros) => livros,
+  },
+  {
+    slug: "novo-testamento-90-dias",
+    nome: "Novo Testamento em 90 dias",
+    descricao: "Do Evangelho de Mateus ao Apocalipse, em três meses.",
+    dias: 90,
+    escolher: (livros) => livros.filter((l) => l.nt),
+  },
+  {
+    slug: "evangelhos-30-dias",
+    nome: "Os quatro Evangelhos em 30 dias",
+    descricao: "Mateus, Marcos, Lucas e João em um mês.",
+    dias: 30,
+    // Os quatro primeiros livros do Novo Testamento.
+    escolher: (livros) => livros.filter((l) => l.nt).slice(0, 4),
+  },
+];
+
+export const planoPorSlug = (slug: string) => PLANOS.find((p) => p.slug === slug) ?? null;
+
+/** Todos os capítulos do plano, na ordem de leitura. */
+export function capitulosDoPlano(plano: DefinicaoPlano, livros: LivroDoPlano[]): CapituloDoPlano[] {
+  return plano
+    .escolher(livros)
+    .flatMap((l) => l.capitulos.map((capitulo) => ({ livro: l.slug, nome: l.nome, capitulo })));
+}
+
+/** Posições (0-based) dos capítulos do dia `dia` (1-based): a lista é repartida por igual entre os dias. */
+export function faixaDoDia(total: number, dias: number, dia: number): [number, number] {
+  if (dia < 1 || dia > dias) return [0, 0];
+  return [Math.floor(((dia - 1) * total) / dias), Math.floor((dia * total) / dias)];
+}
+
+/** Dia do plano em `hoje` (1 = o dia em que começou); 0 se ainda não começou. Passa de `dias` quando atrasou. */
+export function diaDoPlano(inicio: string, hoje: string): number {
+  if (hoje < inicio) return 0;
+  const ms = Date.parse(`${hoje}T00:00:00Z`) - Date.parse(`${inicio}T00:00:00Z`);
+  return Math.round(ms / 86_400_000) + 1;
+}
+
+// --- Estado guardado -------------------------------------------------------------------
+
+export interface EstadoPlano {
+  plano: string;
+  /** AAAA-MM-DD em que a pessoa começou. */
+  inicio: string;
+  /** Posições lidas, em intervalos: "0-14,20,22-30". Compacto para caber no limite do progresso. */
+  lidos: string;
+}
+
+const PADRAO_LIDOS = /^(\d{1,4}(-\d{1,4})?)(,\d{1,4}(-\d{1,4})?)*$/;
+
+export function lidosParaConjunto(lidos: string): Set<number> {
+  const conjunto = new Set<number>();
+  if (!PADRAO_LIDOS.test(lidos)) return conjunto;
+  for (const parte of lidos.split(",")) {
+    const [a, b] = parte.split("-").map(Number);
+    for (let i = a; i <= (b ?? a); i++) conjunto.add(i);
+  }
+  return conjunto;
+}
+
+export function conjuntoParaLidos(conjunto: ReadonlySet<number>): string {
+  const ordenados = [...conjunto].sort((a, b) => a - b);
+  const partes: string[] = [];
+  for (let i = 0; i < ordenados.length; ) {
+    let j = i;
+    while (j + 1 < ordenados.length && ordenados[j + 1] === ordenados[j] + 1) j++;
+    partes.push(j === i ? `${ordenados[i]}` : `${ordenados[i]}-${ordenados[j]}`);
+    i = j + 1;
+  }
+  return partes.join(",");
+}
+
+/** O que veio do navegador ou da conta, só se for um estado válido de um plano que existe. */
+export function normalizarEstado(bruto: unknown): EstadoPlano | null {
+  if (!bruto || typeof bruto !== "object") return null;
+  const { plano, inicio, lidos } = bruto as Record<string, unknown>;
+  if (typeof plano !== "string" || !planoPorSlug(plano)) return null;
+  if (!diaValido(inicio)) return null;
+  const texto = typeof lidos === "string" && (lidos === "" || PADRAO_LIDOS.test(lidos)) ? lidos : "";
+  return { plano, inicio, lidos: texto };
+}
+
+/** Dados de `plano-biblia` aceitos pelo servidor (mesmas regras, sem depender de o plano existir no cliente). */
+export function estadoPlanoValido(dados: unknown): boolean {
+  if (!dados || typeof dados !== "object") return false;
+  const { plano, inicio, lidos } = dados as Record<string, unknown>;
+  return (
+    typeof plano === "string" &&
+    /^[a-z0-9-]{1,40}$/.test(plano) &&
+    diaValido(inicio) &&
+    typeof lidos === "string" &&
+    lidos.length <= 4_000 &&
+    (lidos === "" || PADRAO_LIDOS.test(lidos))
+  );
+}
+
+export function alternarLidoNoEstado(estado: EstadoPlano, posicao: number): EstadoPlano {
+  const conjunto = lidosParaConjunto(estado.lidos);
+  if (conjunto.has(posicao)) conjunto.delete(posicao);
+  else conjunto.add(posicao);
+  return { ...estado, lidos: conjuntoParaLidos(conjunto) };
+}
+
+/** Une dois estados do mesmo plano (lidos de ambos, início mais antigo); o outro plano vale o mais recente. */
+export function mesclarEstados(a: EstadoPlano, aMaisRecente: boolean, b: EstadoPlano): EstadoPlano {
+  if (a.plano !== b.plano) return aMaisRecente ? a : b;
+  const lidos = new Set([...lidosParaConjunto(a.lidos), ...lidosParaConjunto(b.lidos)]);
+  return { plano: a.plano, inicio: a.inicio < b.inicio ? a.inicio : b.inicio, lidos: conjuntoParaLidos(lidos) };
+}
+
+// --- Resumo para a tela --------------------------------------------------------------------
+
+export interface ItemDoDia extends CapituloDoPlano {
+  posicao: number;
+  lido: boolean;
+  referencia: string;
+}
+
+export interface ResumoPlano {
+  total: number;
+  lidos: number;
+  /** Dia atual do plano (1..dias), limitado ao último. */
+  dia: number;
+  dias: number;
+  naoComecou: boolean;
+  /** O prazo do plano passou e ainda há capítulos por ler. */
+  passouDoPrazo: boolean;
+  concluido: boolean;
+  /** Capítulos de dias anteriores ainda não lidos. */
+  atrasados: number;
+  hoje: ItemDoDia[];
+  /** Os atrasados mais antigos primeiro (para "pôr a leitura em dia"). */
+  pendentes: ItemDoDia[];
+}
+
+export function resumirPlano(
+  plano: DefinicaoPlano,
+  capitulos: CapituloDoPlano[],
+  estado: EstadoPlano,
+  hoje: string
+): ResumoPlano {
+  const total = capitulos.length;
+  const lidosSet = lidosParaConjunto(estado.lidos);
+  const lidos = [...lidosSet].filter((p) => p < total).length;
+  const diaBruto = diaDoPlano(estado.inicio, hoje);
+  const dia = Math.min(Math.max(diaBruto, 1), plano.dias);
+
+  const item = (posicao: number): ItemDoDia => ({
+    ...capitulos[posicao],
+    posicao,
+    lido: lidosSet.has(posicao),
+    referencia: referenciaBiblia(capitulos[posicao].livro, capitulos[posicao].capitulo),
+  });
+
+  const [de, ate] = diaBruto === 0 ? [0, 0] : faixaDoDia(total, plano.dias, dia);
+  const hojeItens = Array.from({ length: ate - de }, (_, i) => item(de + i));
+
+  const pendentes: ItemDoDia[] = [];
+  for (let p = 0; p < de; p++) if (!lidosSet.has(p)) pendentes.push(item(p));
+
+  return {
+    total,
+    lidos,
+    dia,
+    dias: plano.dias,
+    naoComecou: diaBruto === 0,
+    passouDoPrazo: diaBruto > plano.dias && lidos < total,
+    concluido: lidos >= total,
+    atrasados: pendentes.length,
+    hoje: hojeItens,
+    pendentes,
+  };
+}
